@@ -2,7 +2,7 @@
 
 With this guide, we'll be creating the following effect:
 
-![Firebolt missing and then hitting](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/firebolt.gif)
+![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/firebolt.gif)
 
 For this guide to work, you'll need the following modules installed:
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol/)
@@ -13,13 +13,13 @@ For this guide to work, you'll need the following modules installed:
 
 ### Enable: `Midi QOL` ➜` Workflow Settings` ➜ `Workflow` ➜ `Add macro to call on use ☑️`️
    
-![MidiQOL workflow settings 1](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img.png)
+![MidiQOL workflow settings 1](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img.png)
 
-![MidiQOL workflow settings 2](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_1.png)
+![MidiQOL workflow settings 2](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_1.png)
 
 ### 0.7.x only - Enable `Advanced Macros ☑️` under The Furnace's settings:
 
-![The Furnace Advanced macros](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_2.png)
+![The Furnace Advanced macros](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_2.png)
 
 # Macro Setup
 
@@ -29,7 +29,7 @@ When you've set this up, you'll see that each item will have a `On Use Macro` se
 
 The item has to have an **Action Type** for this to visible.
 
-![On use macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_3.png)
+![On use macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_3.png)
 
 When you insert the name of a macro (case-sensitive), it will be called when the item finishes its action. Let's set up a Fire Bolt.
 
@@ -37,7 +37,7 @@ When you insert the name of a macro (case-sensitive), it will be called when the
 
 Let's set up the Fire Bolt item itself. Just fill in these details, like you would with a normal spell:
 
-![Firebolt Item](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_4.png)
+![Firebolt Item](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_4.png)
 
 As you can see at the bottom, I've already put in the name of a macro called `Firebolt`, even though it doesn't exist yet.
 
@@ -47,7 +47,7 @@ Let's create that now!
 
 Click on an empty space in the hotbar and create a new macro. First, let's start off by setting it to be a `Script`, and then add `console.log(args)` to the content.
 
-![Firebolt Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_5.png)
+![Firebolt Macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_5.png)
 
 When an item/spell/ability calls a macro through MidiQOL and Advanced Macros, it will send a bunch of useful information to the macro in the form of a variable called `args`.
 
@@ -59,11 +59,11 @@ If you press F12, you'll open the console - this is where the `console` will `lo
 
 If you set up a quick test scene with the token who has the Firebolt spell and place another random token and target it, once you attack the target and damage/miss it, you can look in the console for something like this:
 
-![Console.log(args)](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_6.png)
+![Console.log(args)](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_6.png)
 
 If you open it up, you'll see a whole lot more stuff:
 
-![Args contents](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/img_7.png)
+![Args contents](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/img_7.png)
 
 As you can see, all of these are very useful to help us determine the who, what, when, and where!
 
@@ -201,4 +201,4 @@ new Sequence()
 
 Now target a token, attack it, and ta-da! You have a Fire Bolt!
 
-![Firebolt missing and then hitting](https://github.com/fantasycalendar/FoundryVTT-Sequencer/tree/master/guides/images/firebolt.gif)
+![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/guides/images/firebolt.gif)
