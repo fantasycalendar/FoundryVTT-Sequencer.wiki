@@ -13,8 +13,6 @@
 - [File](#file)
 - [Volume](#volume)
 
-## Sound methods
-
 ### File
 
 `.file(string)` or `.file(array)`
