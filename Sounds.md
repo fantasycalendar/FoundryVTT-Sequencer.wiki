@@ -1,5 +1,5 @@
 # Table of Contents
-## - Core Methods -
+## Core Methods
 - [Wait Until Finished](DOCS.md#wait-until-finished)
 - [Async](DOCS.md#async)
 - [Repeats](DOCS.md#repeats)
@@ -9,7 +9,7 @@
 - [Fade out](DOCS.md#fade-out)
 - [Duration](DOCS.md#duration)
 
-## - Sound methods -
+## Sound methods
 - [File](#file)
 - [Volume](#volume)
 
