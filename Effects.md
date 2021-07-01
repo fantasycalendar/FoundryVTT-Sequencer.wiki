@@ -1,5 +1,5 @@
 # Table of Contents 
-## - Core Methods -
+## Core Methods
 - [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#wait-until-finished)
 - [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#async)
 - [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#repeats)
@@ -10,7 +10,7 @@
 - [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
 - [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#opacity)
 
-## - Effect Methods -
+## Effect Methods
 - [Base folder](#base-folder)
 - [File](#file)
 - [At location](#at-location)
