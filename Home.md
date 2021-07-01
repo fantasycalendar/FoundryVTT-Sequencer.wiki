@@ -178,21 +178,29 @@ This will delay the section from being played for a set amount of milliseconds. 
 
 ### Fade in
 
-`.fadeIn(duration, options = {ease: "linear", delay: 0})`
+`.fadeIn(duration, options)`
 
 `.fadeIn(500)` or `.fadeIn(250, {ease: "easeOutQuint"})` or `.fadeIn(400, {ease: "easeOutCirc", delay: 100})`
 
-Causes the animation target or effect to fade in when played
+Causes the animation target or effect to fade in when played.
+
+A third options parameter can set the ease of the fade, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
 ### Fade out
 
-`.fadeOut(duration, options = {ease: "linear"})`
+`.fadeOut(duration, options)`
 
 `.fadeOut(500)` or `.fadeOut(250, {ease: "easeOutQuint"})`
 
-Causes the animation target or effect to fade out when it has finished playing
+Causes the animation target or effect to fade out when it has finished playing.
+
+A third options parameter can set the ease of the fade.
+
+Default parameters: `{ ease: "linear" }`
 
 Check out what easings are available here: https://easings.net/
 
