@@ -1,6 +1,6 @@
 # Table of Contents
 
-## - Core Methods -
+## Core Methods
 - [Then do](#then-do)
 - [Macro](#macro)
 - [Wait](#wait)
@@ -9,7 +9,7 @@
 - [Sound](#sound)
 - [Sequence](#sequence)
 
-## - Generic Functions (animations, effects, and sounds) -
+## Generic Functions (animations, effects, and sounds)
 - [Wait Until Finished](#wait-until-finished)
 - [Async](#async)
 - [Repeats](#repeats)
@@ -20,7 +20,7 @@
 - [Duration](#duration)
 - [Opacity](#opacity)
 
-## - [Animation Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods) -
+## [Animation Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods)
 - [On](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#on)
 - [Move Towards](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#move-towards)
 - [Rotate Towards](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate-towards)
@@ -31,7 +31,7 @@
 - [Rotate In](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate-in)
 - [Rotate Out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate-out)
 
-## - [Effect Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods) -
+## [Effect Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods)
 - [Base folder](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#base-folder)
 - [File](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#file)
 - [At location](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#at-location)
@@ -63,7 +63,7 @@
 - [Below tiles](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#below-tiles)
 - [Z-Index](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#z-index)
 
-## - [Sound Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#sound-methods) -
+## [Sound Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#sound-methods)
 - [File](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#file)
 - [Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#volume)
 
