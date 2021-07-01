@@ -32,13 +32,17 @@ Sets the target object to be animated. Accepts a token or a tile.
 
 ### Move Towards
 
-`.moveTowards(target, options = { ease: "linear", delay: 0 })`
+`.moveTowards(target, options)`
 
 `.moveTowards(inToken)` or `.moveTowards(inTile)` or `.moveTowards({ x: 0, y: 0 })`
 
 Sets the location to move the target object to over the course of the duration.
 
 If no duration has been set, the target object will move towards the location at the default foundry speed.
+
+A second options parameter can set the ease of the rotation, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -50,13 +54,15 @@ Sets the speed of the animation if `.moveTowards()` has been called
 
 ### Rotate Towards
 
-`.rotateTowards(target, options = { duration: 0, ease: "linear", delay: 0, offset: 0 })`
+`.rotateTowards(target, options)`
 
 `.rotateTowards(inToken)` or `.rotateTowards(inTile)` or `.rotateTowards({ x: 0, y: 0 })`
 
 Causes the target object to rotate towards a given target.
 
-A second options parameter can set the duration of the rotation (0 is instant), the ease, the delay before it starts, and any given offset. 
+A second options parameter can set the duration of the rotation (0 is instant), the ease, the delay before it starts, and any given offset.
+
+Default parameters: `{ duration: 0, ease: "linear", delay: 0, offset: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -67,6 +73,10 @@ Check out what easings are available here: https://easings.net/
 `.teleportTo(inToken)` or `.teleportTo(inTile)` or `.teleportTo({ x: 0, y: 0 })`
 
 Sets the location to teleport the target object to
+
+A second options parameter can set the delay before it starts.
+
+Default parameters: `{ delay: 0 }`
 
 ### Offset
 
@@ -88,20 +98,28 @@ Sets the rotation of the animation, which is added on top of the calculated rota
 
 ### Rotate In
 
-`.rotateIn(degrees, duration, options = {ease: "linear", delay: 0})`
+`.rotateIn(degrees, duration, options)`
 
-`.rotateIn(0.5, 250)` or `.rotateIn({ x: 0.5, y: 0.2 }, 500)` or `.rotateIn(0, 500, {ease: "easeOutCubic"})`
+`.rotateIn(90, 250)` or `.rotateIn(-90, 500, {ease: "easeOutCubic"})`
 
-Causes the target object to rotate when it starts playing
+Causes the target object to rotate when it starts playing.
+
+A third options parameter can set the ease of of the rotation, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
 ### Rotate Out
 
-`.rotateOut(degrees, duration, options = {ease: "linear"})`
+`.rotateOut(degrees, duration, options)`
 
-`.rotateOut(0.5, 250)` or `.rotateOut({ x: 0.5, y: 0.2 }, 500)` or `.rotateOut(0, 500, {ease: "easeOutCubic"})`
+`.rotateOut(90, 250)` or `.rotateOut(-90, 500, {ease: "easeOutCubic"})`
 
-Causes the target object to rotate when it finishes playing
+Causes the target object to rotate when it finishes playing.
+
+A third options parameter can set the ease of of the rotation.
+
+Default parameters: `{ ease: "linear" }`
 
 Check out what easings are available here: https://easings.net/
