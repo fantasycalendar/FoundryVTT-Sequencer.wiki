@@ -43,8 +43,6 @@
 - [Below tiles](#below-tiles)
 - [Z-Index](#z-index)
 
-## Effect Methods
-
 ### Base folder
 
 `.baseFolder(inPath)`
