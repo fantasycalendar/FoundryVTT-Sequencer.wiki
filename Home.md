@@ -4,6 +4,7 @@
 - [Basic Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Basic-Macro)
 
 ## Core Methods
+- [Play](#play)
 - [Then do](#then-do)
 - [Macro](#macro)
 - [Wait](#wait)
@@ -71,6 +72,12 @@
 - [Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#volume)
 
 ## Core Methods
+
+### Play
+
+`.play()`
+
+Causes the Sequence to play through all of its sections.
 
 ### Then do
 
