@@ -1,5 +1,8 @@
 # Table of Contents
 
+## Tutorials
+- [Basic Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Basic-Macro)
+
 ## Core Methods
 - [Then do](#then-do)
 - [Macro](#macro)
