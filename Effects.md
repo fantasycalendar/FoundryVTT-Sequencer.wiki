@@ -87,8 +87,9 @@ Causes the effect to be rotated **and stretched** towards the given token, templ
 
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [Name](#name)).
 
-Second parameter options:
-`{ease: "linear"}`
+A third options parameter can set the ease of the movement.
+
+Default parameters: `{ ease: "linear" }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -209,10 +210,11 @@ A method that can take the following:
 
 `.scaleIn(0.5, 250)` or `.scaleIn({ x: 0.5, y: 0.2 }, 500)` or `.scaleIn(0, 500, {ease: "easeOutCubic"})`
 
-Causes the effect to scale in when it starts playing
+Causes the effect to scale in when it starts playing.
 
-Second parameter options:
-`{ease: "linear", delay: 0}`
+A third options parameter can set the ease of the scale, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -222,10 +224,11 @@ Check out what easings are available here: https://easings.net/
 
 `.scaleOut(0.5, 250)` or `.scaleOut({ x: 0.5, y: 0.2 }, 500)` or `.scaleOut(0, 500, {ease: "easeOutCubic"})`
 
-Causes the effect to scale out when it finishes playing
+Causes the effect to scale out when it finishes playing.
 
-Second parameter options:
-`{ease: "linear"}`
+A third options parameter can set the ease of the scale.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -287,10 +290,11 @@ Sets the rotation of the effect, which is added on top of the calculated rotatio
 
 `.rotateIn(0.5, 250)` or `.rotateIn({ x: 0.5, y: 0.2 }, 500)` or `.rotateIn(0, 500, {ease: "easeOutCubic"})`
 
-Causes the effect to rotate when it starts playing
+Causes the effect to rotate when it starts playing.
 
-Last parameter options:
-`{ease: "linear", delay: 0}`
+A third options parameter can set the ease of the rotation, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -302,8 +306,9 @@ Check out what easings are available here: https://easings.net/
 
 Causes the effect to rotate when it finishes playing
 
-Last parameter options:
-`{ease: "linear", delay: 0}`
+A third options parameter can set the ease of the rotation.
+
+Default parameters: `{ ease: "linear" }`
 
 Check out what easings are available here: https://easings.net/
 
