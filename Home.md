@@ -3,6 +3,8 @@
 ## Tutorials
 - [Basic Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Basic-Macro)
 
+![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt.gif)
+
 ## Core Methods
 - [Play](#play)
 - [Then do](#then-do)
