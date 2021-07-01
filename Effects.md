@@ -1,14 +1,14 @@
 # Table of Contents 
 ## - Core Methods -
-- [Wait Until Finished](DOCS.md#wait-until-finished)
-- [Async](DOCS.md#async)
-- [Repeats](DOCS.md#repeats)
-- [Play if](DOCS.md#play-if)
-- [Delay](DOCS.md#delay)
-- [Fade in](DOCS.md#fade-in)
-- [Fade out](DOCS.md#fade-out)
-- [Duration](DOCS.md#duration)
-- [Opacity](DOCS.md#opacity)
+- [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#wait-until-finished)
+- [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#async)
+- [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#repeats)
+- [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#play-if)
+- [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#delay)
+- [Fade in](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
+- [Fade out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
+- [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
+- [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#opacity)
 
 ## - Effect Methods -
 - [Base folder](#base-folder)
