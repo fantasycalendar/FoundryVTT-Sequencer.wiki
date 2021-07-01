@@ -1,6 +1,6 @@
-## Table of Contents
+# Table of Contents
 
-### - Core Methods -
+## - Core Methods -
 - [Then do](#then-do)
 - [Macro](#macro)
 - [Wait](#wait)
@@ -9,7 +9,7 @@
 - [Sound](#sound)
 - [Sequence](#sequence)
 
-### - Generic Functions (animations, effects, and sounds) -
+## - Generic Functions (animations, effects, and sounds) -
 - [Wait Until Finished](#wait-until-finished)
 - [Async](#async)
 - [Repeats](#repeats)
@@ -20,7 +20,7 @@
 - [Duration](#duration)
 - [Opacity](#opacity)
 
-### - [Animation Methods](animations.md#animation-methods) -
+## - [Animation Methods](animations.md#animation-methods) -
 - [On](animations.md#on)
 - [Move Towards](animations.md#move-towards)
 - [Rotate Towards](animations.md#rotate-towards)
@@ -31,7 +31,7 @@
 - [Rotate In](animations.md#rotate-in)
 - [Rotate Out](animations.md#rotate-out)
 
-### - [Effect Methods](effects.md#effect-methods) -
+## - [Effect Methods](effects.md#effect-methods) -
 - [Base folder](effects.md#base-folder)
 - [File](effects.md#file)
 - [At location](effects.md#at-location)
@@ -63,7 +63,7 @@
 - [Below tiles](effects.md#below-tiles)
 - [Z-Index](effects.md#z-index)
 
-### - [Sound Methods](sounds.md#sound-methods) -
+## - [Sound Methods](sounds.md#sound-methods) -
 - [File](sounds.md#file)
 - [Volume](sounds.md#volume)
 
