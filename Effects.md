@@ -83,11 +83,12 @@ Causes the effect to be rotated **and stretched** towards the given token, templ
 
 ### Move Towards
 
-`.moveTowards(target, options = {ease: "linear"})`
-
 `.moveTowards(token)` or`.moveTowards(template)` or`.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
 
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [Name](#name)).
+
+Second parameter options:
+`{ease: "linear"}`
 
 Check out what easings are available here: https://easings.net/
 
@@ -96,7 +97,6 @@ Check out what easings are available here: https://easings.net/
 `.moveSpeed(500)`
 
 Sets the speed of the effect if `.moveTowards()` has been called
-
 
 ### Name
 
@@ -205,21 +205,27 @@ A method that can take the following:
 
 ### Scale In
 
-`.scaleIn(scale, duration, options = {ease: "linear", delay: 0})`
+`.scaleIn(scale, duration, options)`
 
 `.scaleIn(0.5, 250)` or `.scaleIn({ x: 0.5, y: 0.2 }, 500)` or `.scaleIn(0, 500, {ease: "easeOutCubic"})`
 
 Causes the effect to scale in when it starts playing
 
+Second parameter options:
+`{ease: "linear", delay: 0}`
+
 Check out what easings are available here: https://easings.net/
 
 ### Scale Out
 
-`.scaleOut(scale, duration, options = {ease: "linear"})`
+`.scaleOut(scale, duration, options)`
 
 `.scaleOut(0.5, 250)` or `.scaleOut({ x: 0.5, y: 0.2 }, 500)` or `.scaleOut(0, 500, {ease: "easeOutCubic"})`
 
 Causes the effect to scale out when it finishes playing
+
+Second parameter options:
+`{ease: "linear"}`
 
 Check out what easings are available here: https://easings.net/
 
@@ -277,21 +283,27 @@ Sets the rotation of the effect, which is added on top of the calculated rotatio
 
 ### Rotate In
 
-`.rotateIn(degrees, duration, options = {ease: "linear", delay: 0})`
+`.rotateIn(degrees, duration, options)`
 
 `.rotateIn(0.5, 250)` or `.rotateIn({ x: 0.5, y: 0.2 }, 500)` or `.rotateIn(0, 500, {ease: "easeOutCubic"})`
 
 Causes the effect to rotate when it starts playing
 
+Last parameter options:
+`{ease: "linear", delay: 0}`
+
 Check out what easings are available here: https://easings.net/
 
 ### Rotate Out
 
-`.rotateOut(degrees, duration, options = {ease: "linear"})`
+`.rotateOut(degrees, duration, options)`
 
 `.rotateOut(0.5, 250)` or `.rotateOut({ x: 0.5, y: 0.2 }, 500)` or `.rotateOut(0, 500, {ease: "easeOutCubic"})`
 
 Causes the effect to rotate when it finishes playing
+
+Last parameter options:
+`{ease: "linear", delay: 0}`
 
 Check out what easings are available here: https://easings.net/
 
