@@ -104,7 +104,7 @@ Sets the rotation of the animation, which is added on top of the calculated rota
 
 Causes the target object to rotate when it starts playing.
 
-A third options parameter can set the ease of of the rotation, and the delay before it starts.
+A third options parameter can set the ease of the rotation, and the delay before it starts.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
 
@@ -118,7 +118,7 @@ Check out what easings are available here: https://easings.net/
 
 Causes the target object to rotate when it finishes playing.
 
-A third options parameter can set the ease of of the rotation.
+A third options parameter can set the ease of the rotation.
 
 Default parameters: `{ ease: "linear" }`
 
