@@ -1,4 +1,4 @@
-# Table Of Contents
+# Table of Contents
 ## - Core Methods -
 - [Wait Until Finished](DOCS.md#wait-until-finished)
 - [Async](DOCS.md#async)
