@@ -18,6 +18,7 @@
 - [Reach Towards](#reach-towards)
 - [Move Towards](#move-towards)
 - [Move Speed](#move-speed)
+- [Offset](#offset)
 - [Name](#name)
 - [Missed](#missed)
 - [Add override](#add-override)
@@ -96,6 +97,18 @@ Check out what easings are available here: https://easings.net/
 `.moveSpeed(500)`
 
 Sets the speed of the effect if `.moveTowards()` has been called
+
+### Offset
+
+`.offset(inOffset, options)`
+
+`.offset({ x: 100, y: -50 })` or `.offset({ y: 500 }, { local: true })` or `.offset({ x: 50, y: -250 }, { local: true })`
+
+Causes the effect to be offset relative to its location based on a given vector.
+
+A second options parameter can set whether the effect should take the rotation of the target into account.
+
+Default parameters: `{ local: false }`
 
 ### Name
 
