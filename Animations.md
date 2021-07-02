@@ -18,6 +18,7 @@
 - [Teleport To](#teleport-to)
 - [Offset](#offset)
 - [Closest Square](#closest-square)
+- [Snap to Square](#snap-to-square)
 - [Rotate](#rotate)
 - [Rotate In](#rotate-in)
 - [Rotate Out](#rotate-out)
@@ -87,6 +88,12 @@ Causes the movement or teleportation to be offset in the X and/or Y axis
 `.closestSquare()` or `.closestSquare(boolean)`
 
 Causes the movement or teleportation to pick the closest non-intersecting square as the target location
+
+### Snap to Square
+
+`.snapToSquare()` or `.snapToSquare(boolean)`
+
+Causes the final location to be snapped to its square
 
 ### Rotate
 
