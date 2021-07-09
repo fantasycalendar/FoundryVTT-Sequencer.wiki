@@ -5,10 +5,13 @@
 - [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#repeats)
 - [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#play-if)
 - [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#delay)
-- [Fade in](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
-- [Fade out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
+- [Fade In](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
+- [Fade Out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
 - [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
 - [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#opacity)
+- [Audio Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
+- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
+- [Audio Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
 
 ## Animation Methods
 - [On](#on)
