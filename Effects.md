@@ -222,7 +222,7 @@ A method that can take the following:
 
 `.scaleIn(scale, duration, options)`
 
-`.scaleIn(0.5, 250)` or `.scaleIn({ x: 0.5, y: 0.2 }, 500)` or `.scaleIn(0, 500, {ease: "easeOutCubic"})`
+`.scaleIn(0.5, 250)` or `.scaleIn({ x: 0.5, y: 0.2 }, 500)` or `.scaleIn(0, 500, {ease: "easeOutCubic"})` or `.scaleIn(0, 500, {ease: "easeOutCubic", delay: 100})`
 
 Causes the effect to scale in when it starts playing.
 
@@ -236,11 +236,11 @@ Check out what easings are available here: https://easings.net/
 
 `.scaleOut(scale, duration, options)`
 
-`.scaleOut(0.5, 250)` or `.scaleOut({ x: 0.5, y: 0.2 }, 500)` or `.scaleOut(0, 500, {ease: "easeOutCubic"})`
+`.scaleOut(0.5, 250)` or `.scaleOut({ x: 0.5, y: 0.2 }, 500)` or `.scaleOut(0, 500, {ease: "easeOutCubic"})` or `.scaleOut(0, 500, {ease: "easeOutCubic", delay: -100})`
 
 Causes the effect to scale out when it finishes playing.
 
-A third options parameter can set the ease of the scale.
+A third options parameter can set the ease of the scale, and a delay before it ends. E.g. a delay of -500 means the scale will finish 500ms before the end.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
 
@@ -302,7 +302,7 @@ Sets the rotation of the effect, which is added on top of the calculated rotatio
 
 `.rotateIn(degrees, duration, options)`
 
-`.rotateIn(0.5, 250)` or `.rotateIn({ x: 0.5, y: 0.2 }, 500)` or `.rotateIn(0, 500, {ease: "easeOutCubic"})`
+`.rotateIn(0.5, 250)` or `.rotateIn({ x: 0.5, y: 0.2 }, 500)` or `.rotateIn(0, 500, {ease: "easeOutCubic"})` or `.rotateIn(0, 500, {ease: "easeOutCubic", delay: 100})`
 
 Causes the effect to rotate when it starts playing.
 
@@ -316,13 +316,13 @@ Check out what easings are available here: https://easings.net/
 
 `.rotateOut(degrees, duration, options)`
 
-`.rotateOut(0.5, 250)` or `.rotateOut({ x: 0.5, y: 0.2 }, 500)` or `.rotateOut(0, 500, {ease: "easeOutCubic"})`
+`.rotateOut(0.5, 250)` or `.rotateOut({ x: 0.5, y: 0.2 }, 500)` or `.rotateOut(0, 500, {ease: "easeOutCubic"})` or `.rotateOut(0, 500, {ease: "easeOutCubic", delay: -200})`
 
 Causes the effect to rotate when it finishes playing
 
-A third options parameter can set the ease of the rotation.
+A third options parameter can set the ease of the rotation, and a delay before it ends. E.g. a delay of -500 means the rotation will finish 500ms before the end.
 
-Default parameters: `{ ease: "linear" }`
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
