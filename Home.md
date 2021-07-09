@@ -26,6 +26,11 @@
 - [Duration](#duration)
 - [Opacity](#opacity)
 
+## [Animation](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods) & [Effect](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods) specific methods
+- [Audio Volume](#audio-volume)
+- [Fade In Audio](#fade-in-audio) (Effects & Animations - Sounds use [fade in](#fade-in))
+- [Audio Out Audio](#fade-out-audio) (Effects & Animations - Sounds use [fade out](#fade-out))
+
 ## [Animation Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods)
 - [On](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#on)
 - [Move Towards](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#move-towards)
@@ -74,6 +79,8 @@
 ## [Sound Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#sound-methods)
 - [File](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#file)
 - [Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#volume)
+
+
 
 ## Core Methods
 
@@ -196,7 +203,7 @@ This will delay the section from being played for a set amount of milliseconds. 
 
 `.fadeIn(500)` or `.fadeIn(250, {ease: "easeOutQuint"})` or `.fadeIn(400, {ease: "easeOutCirc", delay: 100})`
 
-Causes the animation target or effect to fade in when played.
+Causes the animation target, effect, or sound to fade in when played.
 
 A third options parameter can set the ease of the fade, and the delay before it starts.
 
@@ -208,13 +215,13 @@ Check out what easings are available here: https://easings.net/
 
 `.fadeOut(duration, options)`
 
-`.fadeOut(500)` or `.fadeOut(250, {ease: "easeOutQuint"})`
+`.fadeOut(500)` or `.fadeOut(250, {ease: "easeOutQuint"})` or `.fadeOut(400, {ease: "easeOutCirc", delay: -100})`
 
-Causes the animation target or effect to fade out when it has finished playing.
+Causes the animation target, effect, or sound to fade out when it has finished playing.
 
-A third options parameter can set the ease of the fade.
+A third options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
 
-Default parameters: `{ ease: "linear" }`
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -233,3 +240,38 @@ If called on an effect or sound, it overrides its original duration, potentially
 `.opacity(0.5)`
 
 Sets the opacity of the animation target or effect. If used with `.fadeIn()` and/or `.fadeOut()`, this defines what it will fade to/from.
+
+### Audio Volume
+
+`.volume(0.5)`
+
+A normalized value between `0.0` and `1.0` which determines the volume of the sound. Defaults to `0.0`.
+
+### Fade In Audio
+
+`.fadeInAudio(duration, options)`
+
+`.fadeInAudio(500)` or `.fadeInAudio(250, {ease: "easeOutQuint"})` or `.fadeInAudio(400, {ease: "easeOutCirc", delay: 100})`
+
+Causes the audio on the given animation target or effect fade in when played.
+
+A third options parameter can set the ease of the fade, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Fade Out Audio
+
+`.fadeOutAudio(duration, options)`
+
+`.fadeOutAudio(500)` or `.fadeOutAudio(250, {ease: "easeOutQuint"})` or `.fadeOutAudio(400, {ease: "easeOutCirc", delay: -100})`
+
+Causes the animation target, effect, or sound to fade out when it has finished playing.
+
+A third options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
