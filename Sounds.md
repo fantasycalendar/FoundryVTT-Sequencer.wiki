@@ -8,10 +8,16 @@
 - [Fade in](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
 - [Fade out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
 - [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
+- [Volume](#volume)
 
 ## Sound methods
 - [File](#file)
-- [Volume](#volume)
+
+### Volume
+
+`.volume(0.5)`
+
+A normalized value between `0.0` and `1.0` which determines the volume of the sound. Defaults to `0.8`.
 
 ### File
 
@@ -20,9 +26,3 @@
 This declares which sound to be played, but you can also do that when first initializing the sound.
 
 This may also be an array of paths, which will be randomly picked from each time the effect is played.
-
-### Volume
-
-`.volume(0.5)`
-
-A normalized value between `0.0` and `1.0` which determines the volume of the sound. Defaults to `0.8`.
