@@ -253,7 +253,7 @@ A normalized value between `0.0` and `1.0` which determines the volume of the so
 
 `.fadeInAudio(500)` or `.fadeInAudio(250, {ease: "easeOutQuint"})` or `.fadeInAudio(400, {ease: "easeOutCirc", delay: 100})`
 
-Causes the audio on the given animation target or effect fade in when played.
+Causes the audio on the given section fade in when played.
 
 A third options parameter can set the ease of the fade, and the delay before it starts.
 
@@ -267,7 +267,7 @@ Check out what easings are available here: https://easings.net/
 
 `.fadeOutAudio(500)` or `.fadeOutAudio(250, {ease: "easeOutQuint"})` or `.fadeOutAudio(400, {ease: "easeOutCirc", delay: -100})`
 
-Causes the animation target, effect, or sound to fade out when it has finished playing.
+Causes the section to fade out its audio as it finishes playing.
 
 A third options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
 
