@@ -44,7 +44,7 @@ Hooks.on("sequencer.ready", () => {
 
 The `data` variable is your structure, which can be set up in any way you want, as long as it eventually ends up at a file path, or an array (a list) of file paths.
 
-In the above example, I registered one explosion effect and three sounds, which means that if users has both the Sequencer and your module installed can use your files like this:
+In the above example, I registered one explosion effect and three sounds, which means that if users has both the Sequencer and your module installed, they can use your files like this:
 
 ```js
 new Sequence()
