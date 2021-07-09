@@ -108,7 +108,7 @@ Sets the rotation of the animation, which is added on top of the calculated rota
 
 `.rotateIn(degrees, duration, options)`
 
-`.rotateIn(90, 250)` or `.rotateIn(-90, 500, {ease: "easeOutCubic"})`
+`.rotateIn(90, 250)` or `.rotateIn(-90, 500, {ease: "easeOutCubic"})` or `.rotateIn(-90, 500, {ease: "easeOutCubic", delay: 100})`
 
 Causes the target object to rotate when it starts playing.
 
@@ -122,12 +122,12 @@ Check out what easings are available here: https://easings.net/
 
 `.rotateOut(degrees, duration, options)`
 
-`.rotateOut(90, 250)` or `.rotateOut(-90, 500, {ease: "easeOutCubic"})`
+`.rotateOut(90, 250)` or `.rotateOut(-90, 500, {ease: "easeOutCubic"})` or `.rotateOut(-90, 500, {ease: "easeOutCubic", delay: -100})`
 
 Causes the target object to rotate when it finishes playing.
 
-A third options parameter can set the ease of the rotation.
+A third options parameter can set the ease of the rotation, and a delay before it ends. E.g. a delay of -500 means the rotation will finish 500ms before the end.
 
-Default parameters: `{ ease: "linear" }`
+Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
