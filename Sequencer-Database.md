@@ -11,7 +11,7 @@ All of the methods are listed in the [Sequencer Database methods wiki article](h
 
 While the Sequencer is powerful, it's not _particularly_ user friendly, which means it's important to make it easier for users who want to utilize your effects and sounds.
 
-You can register your files on the Sequencer database, and users can then easily access your effects and sounds without having to go digging through the folder structure to find them.
+You can register your files on the Sequencer database, and users can then easily access your effects and sounds without having to go digging through your module's folders to find them.
 
 This also means that if you rename your files or move them to a different directory but keep the data structure the same, all of the users' macros and scripts will still work!
 
