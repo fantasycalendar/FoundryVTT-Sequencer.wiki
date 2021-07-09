@@ -1,4 +1,11 @@
-# Table of Contents 
+# Table of Contents
+
+* [Method Definitions](#method-definitions)
+* [Why does the sequencer need a database?](#why-does-the-sequencer-need-a-database?)
+* [How to register your files](#how-to-register-your-files)
+
+## Method Definitions
+All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
 
 ## Why does the sequencer need a database?
 
@@ -8,7 +15,7 @@ You can register your files on the Sequencer database, and users can then easily
 
 This also means that if you rename your files or move them to a different directory but keep the data structure the same, all of the users' macros and scripts will still work!
 
-## How to register files
+## How to register your files
 
 Registering files is as easy as shown below:
 
