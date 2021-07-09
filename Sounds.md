@@ -5,19 +5,13 @@
 - [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#repeats)
 - [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#play-if)
 - [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#delay)
-- [Fade In](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
-- [Fade Out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
 - [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
 - [Volume](#volume)
+- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in-audio)
+- [Fade Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out-audio)
 
 ## Sound methods
 - [File](#file)
-
-### Volume
-
-`.volume(0.5)`
-
-A normalized value between `0.0` and `1.0` which determines the volume of the sound. Defaults to `0.8`.
 
 ### File
 
