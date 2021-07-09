@@ -22,7 +22,7 @@ Hooks.on("sequencer.ready", () => {
 });
 ```
 
-Registers a set of entries to the database on the given module name.
+This registers a set of entries to the database on the given module name.
 
 The `entries` parameter is expected to be an object in a structure like this:
 
