@@ -62,4 +62,4 @@ In addition, if you define your structure like this:
     }
 }
 ```
-If you then pass `your_module_name.fire_bolt.dark_red` to an effect in the Sequencer, it will find the best one to use, in order to stretch between the source and target.
+This will make it so that if you pass `your_module_name.fire_bolt.dark_red` to an effect in the Sequencer, and the effect has a source and a target, the Sequencer will determine the best one to use for the distance between the source and the target.
