@@ -61,6 +61,10 @@ Declares which .webm to be played, but you can also do that when first initializ
 
 This may also be an array of paths, which will be randomly picked from each time the effect is played.
 
+In addition, if the effect has been registered on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database), you can reference database files with a dot-notation like so: `your_module_name.effects.generic.explosions`
+
+We recommend users and creators alike read the documentation on the Sequencer database.
+
 ### At location
 
 `.atLocation(token)` or`.atLocation(template)` or`.atLocation("stored_name")` or `.atLocation({ x: 0, y: 0 })`
