@@ -30,8 +30,6 @@
 - [Fade out](#fade-out)
 - [Duration](#duration)
 - [Opacity](#opacity)
-
-## [Animation](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods) & [Effect](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods) specific methods
 - [Audio Volume](#audio-volume)
 - [Fade In Audio](#fade-in-audio) (Effects & Animations - Sounds use [fade in](#fade-in))
 - [Audio Out Audio](#fade-out-audio) (Effects & Animations - Sounds use [fade out](#fade-out))
