@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [Method Definitions](#method-definitions)
-* [Why does the sequencer need a database?](#why-does-the-sequencer-need-a-database?)
+* [Why does the sequencer need a database?](#why-does-the-sequencer-need-a-database)
 * [How to register your files](#how-to-register-your-files)
 
 ## Method Definitions
