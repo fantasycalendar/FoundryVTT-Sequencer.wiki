@@ -91,7 +91,11 @@
 
 `.play()`
 
-Causes the Sequence to play through all of its sections.
+Returns `Promise`
+
+Causes the Sequence to play through all of its sections. Returns a `Promise` which resolves when all sections have played.
+
+The promise might resolve before all effects and sounds have finished playing, as you might need to force those sections to [`.waitUntilFinished()`](#wait-until-finished)
 
 ### Then do
 
