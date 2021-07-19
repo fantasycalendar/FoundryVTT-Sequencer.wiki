@@ -89,11 +89,13 @@ Causes the effect to be rotated **and stretched** towards the given token, templ
 
 ### Move Towards
 
-`.moveTowards(token)` or`.moveTowards(template)` or`.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
+`.moveTowards(object, options={})
+
+`.moveTowards(Token)` or`.moveTowards(Template)` or`.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
 
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [Name](#name)).
 
-A third options parameter can set the ease of the movement.
+A second options parameter can set the ease of the movement.
 
 Default parameters: `{ ease: "linear" }`
 
@@ -230,6 +232,10 @@ A method that can take the following:
 
 Causes the effect to scale in when it starts playing.
 
+The first parameter is the scale to scale from, which can be a number for uniform scale, or an object containing `x` and `y` parameters for the scale.
+
+The second parameter is how many milliseconds the scale in will take.
+
 A third options parameter can set the ease of the scale, and the delay before it starts.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
@@ -243,6 +249,10 @@ Check out what easings are available here: https://easings.net/
 `.scaleOut(0.5, 250)` or `.scaleOut({ x: 0.5, y: 0.2 }, 500)` or `.scaleOut(0, 500, {ease: "easeOutCubic"})` or `.scaleOut(0, 500, {ease: "easeOutCubic", delay: -100})`
 
 Causes the effect to scale out when it finishes playing.
+
+The first parameter is the scale to scale to, which can be a number for uniform scale, or an object containing `x` and `y` parameters for the scale.
+
+The second parameter is how many milliseconds the scale out will take.
 
 A third options parameter can set the ease of the scale, and a delay before it ends. E.g. a delay of -500 means the scale will finish 500ms before the end.
 
@@ -306,9 +316,13 @@ Sets the rotation of the effect, which is added on top of the calculated rotatio
 
 `.rotateIn(degrees, duration, options)`
 
-`.rotateIn(0.5, 250)` or `.rotateIn({ x: 0.5, y: 0.2 }, 500)` or `.rotateIn(0, 500, {ease: "easeOutCubic"})` or `.rotateIn(0, 500, {ease: "easeOutCubic", delay: 100})`
+`.rotateIn(90, 250)` or `.rotateIn(180, 500)` or `.rotateIn(45, 500, {ease: "easeOutCubic"})` or `.rotateIn(90, 500, {ease: "easeOutCubic", delay: 100})`
 
 Causes the effect to rotate when it starts playing.
+
+The first parameter is the degrees from which to start the rotation.
+
+The second parameter is how many milliseconds the rotation will take.
 
 A third options parameter can set the ease of the rotation, and the delay before it starts.
 
@@ -320,9 +334,13 @@ Check out what easings are available here: https://easings.net/
 
 `.rotateOut(degrees, duration, options)`
 
-`.rotateOut(0.5, 250)` or `.rotateOut({ x: 0.5, y: 0.2 }, 500)` or `.rotateOut(0, 500, {ease: "easeOutCubic"})` or `.rotateOut(0, 500, {ease: "easeOutCubic", delay: -200})`
+`.rotateOut(90, 250)` or `.rotateOut(180, 500)` or `.rotateOut(45, 500, {ease: "easeOutCubic"})` or `.rotateOut(-90, 500, {ease: "easeOutCubic", delay: -200})`
 
-Causes the effect to rotate when it finishes playing
+Causes the effect to rotate when it finishes playing.
+
+The first parameter is how many degrees the animation will do.
+
+The second parameter is how many milliseconds the rotation will take.
 
 A third options parameter can set the ease of the rotation, and a delay before it ends. E.g. a delay of -500 means the rotation will finish 500ms before the end.
 
