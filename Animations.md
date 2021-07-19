@@ -112,6 +112,10 @@ Sets the rotation of the animation, which is added on top of the calculated rota
 
 Causes the target object to rotate when it starts playing.
 
+The first parameter is the degrees from which to start the rotation.
+
+The second parameter is how many milliseconds the rotation will take.
+
 A third options parameter can set the ease of the rotation, and the delay before it starts.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
@@ -125,6 +129,10 @@ Check out what easings are available here: https://easings.net/
 `.rotateOut(90, 250)` or `.rotateOut(-90, 500, {ease: "easeOutCubic"})` or `.rotateOut(-90, 500, {ease: "easeOutCubic", delay: -100})`
 
 Causes the target object to rotate when it finishes playing.
+
+The first parameter is how many degrees the animation will do.
+
+The second parameter is how many milliseconds the rotation will take.
 
 A third options parameter can set the ease of the rotation, and a delay before it ends. E.g. a delay of -500 means the rotation will finish 500ms before the end.
 
