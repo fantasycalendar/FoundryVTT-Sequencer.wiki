@@ -210,9 +210,9 @@ This will delay the section from being played for a set amount of milliseconds. 
 
 `.fadeIn(500)` or `.fadeIn(250, {ease: "easeOutQuint"})` or `.fadeIn(400, {ease: "easeOutCirc", delay: 100})`
 
-Causes the animation target, effect, or sound to fade in when played.
+Causes the animation target, effect, or sound to fade in its opacity/alpha when played.
 
-A third options parameter can set the ease of the fade, and the delay before it starts.
+A second options parameter can set the ease of the fade, and the delay before it starts.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
 
@@ -224,9 +224,9 @@ Check out what easings are available here: https://easings.net/
 
 `.fadeOut(500)` or `.fadeOut(250, {ease: "easeOutQuint"})` or `.fadeOut(400, {ease: "easeOutCirc", delay: -100})`
 
-Causes the animation target, effect, or sound to fade out when it has finished playing.
+Causes the animation target, effect, or sound to fade out its opacity/alpha when it has finished playing.
 
-A third options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
 
@@ -262,7 +262,7 @@ A normalized value between `0.0` and `1.0` which determines the volume of the so
 
 Causes the audio on the given section fade in when played.
 
-A third options parameter can set the ease of the fade, and the delay before it starts.
+A second options parameter can set the ease of the fade, and the delay before it starts.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
 
@@ -276,7 +276,7 @@ Check out what easings are available here: https://easings.net/
 
 Causes the section to fade out its audio as it finishes playing.
 
-A third options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
 
 Default parameters: `{ ease: "linear", delay: 0 }`
 
