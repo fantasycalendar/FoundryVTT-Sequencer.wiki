@@ -74,19 +74,19 @@ A smart method that can take:
 - Reference to a token
 - Reference to a template
 - Direct coordinate on the canvas
-- String reference (see [Name](#name))
+- String reference (see [`.name()`](#name))
 
 ### Rotate Towards
 
 `.rotateTowards(token)` or`.rotateTowards(template)` or`.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
 
-Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [Name](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
+Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
 
 ### Reach Towards
 
 `.reachTowards(token)` or`.reachTowards(template)` or`.reachTowards("stored_name")` or `.reachTowards({ x: 0, y: 0 })`
 
-Causes the effect to be rotated **and stretched** towards the given token, template, coordinates, or a string reference (see [Name](#name)). This effectively calculates the proper X scale for the effect to reach the target.
+Causes the effect to be rotated **and stretched** towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to reach the target.
 
 ### Move Towards
 
@@ -94,7 +94,7 @@ Causes the effect to be rotated **and stretched** towards the given token, templ
 
 `.moveTowards(Token)` or`.moveTowards(Template)` or`.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
 
-Causes the effect to move towards the given token, template, coordinates, or a string reference (see [Name](#name)).
+Causes the effect to move towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)).
 
 A second options parameter can set the ease of the movement.
 
@@ -106,7 +106,7 @@ Check out what easings are available here: https://easings.net/
 
 `.moveSpeed(500)`
 
-Sets the speed of the effect if `.moveTowards()` has been called
+Sets the speed of the effect if [`.moveTowards()`](#move-towards) has been called
 
 ### Offset
 
@@ -124,7 +124,7 @@ Default parameters: `{ local: false }`
 
 `.name(inString)`
 
-Causes the effect's position to be stored and can then be used  with `.atLocation()`, `.reachTowards()`, `.rotateTowards()`, and `.moveTowards()` to refer to previous effects' locations
+Causes the effect's position to be stored and can then be used  with [`.atLocation()`](#at-location), [`.reachTowards()`](#reach-towards), [`.rotateTowards()`](#rotate-towards), and [`.moveTowards()`](#move-towards) to refer to previous effects' locations
 
 ### Missed
 
@@ -132,7 +132,7 @@ Causes the effect's position to be stored and can then be used  with `.atLocatio
 
 Calling this method will cause the effect to target a location close to the given location, but not on it. You can also pass `true` to it for greater readability, but simply calling it will do.
 
-If a location has been picked with `.atLocation()`, a random spot around that will be picked. If both `.atLocation()` and either of `.reachTowards()` or `.rotateTowards` a random location on the latter will be generated.
+If a location has been picked with [`.atLocation()`](#at-location), a random spot around that will be picked. If both [`.atLocation()`](#at-location) and either of [`.reachTowards()`](#reach-towards) or [`.rotateTowards()`](#rotate-towards) a random location on the latter will be generated.
 
 ### Add override
 
@@ -287,13 +287,13 @@ An optional parameter can be passed to this function, causing the offset to be s
 
 `.rotation(-90)`
 
-Sets the rotation of the effect, which is added on top of the calculated rotation after `.rotateTowards()` or `.randomRotation()`.
+Sets the rotation of the effect, which is added on top of the calculated rotation after [`.rotateTowards()`](#rotate-towards) or [`.randomRotation()`](#random-rotation).
 
 ### Random rotation
 
 `.randomRotation()`
 
-Causes the sprite to have a random rotation, which means it should **not** be used with `.reachTowards()`.
+Causes the sprite to have a random rotation, which means it should **not** be used with [`.reachTowards()`](#reach-towards).
 
 ### Mirror
 
@@ -303,7 +303,7 @@ Causes the sprite to have a random rotation, which means it should **not** be us
 
 Causes the sprite to have a flipped X or Y scale. You can also pass a boolean to set whether it should be mirrored.
 
-This is applied at the end of all the other scaling effects, including `.reachTowards()` and `.scale()`.
+This is applied at the end of all the other scaling effects, including [`.reachTowards()`](#reach-towards) and [`.scale()`](#scale).
 
 ### Randomize mirror
 
@@ -313,13 +313,13 @@ This is applied at the end of all the other scaling effects, including `.reachTo
 
 Causes the sprite to have a randomized flipped X or Y scale (if the scale on that axis was 1, it can become 1 or -1, effectively mirroring the sprite).
 
-This is applied at the end of all the other scaling effects, including `.reachTowards()` and `.scale()`.
+This is applied at the end of all the other scaling effects, including [`.reachTowards()`](#reach-towards) and [`.scale()`](#scale).
 
 ### Rotate
 
 `.rotate(90)`
 
-Sets the rotation of the effect, which is added on top of the calculated rotation after `.rotateTowards()` or `.randomRotation()`
+Sets the rotation of the effect, which is added on top of the calculated rotation after [`.rotateTowards()`](#rotate-towards) or [`.randomRotation()`](#random-rotation)
 
 ### Rotate In
 
@@ -381,4 +381,4 @@ Causes the effect to be played below tiles - you can pass a boolean whether it s
 
 Sets the z-index of the effect, potentially displaying it on top of or below other effects
 
-**Note:** If you have called `.belowTokens()` or `.belowTiles()`, the effect is placed on an entirely different layer, with its own z-index and will be sorted within that layer.
+**Note:** If you have called [`.belowTokens()`](#below-tokens) or [`.belowTiles()`](#below-tiles), the effect is placed on an entirely different layer, with its own z-index and will be sorted within that layer.
