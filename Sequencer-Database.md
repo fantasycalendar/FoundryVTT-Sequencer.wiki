@@ -7,6 +7,13 @@
 ## Method Definitions
 All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
 
+## Opening the Database Viewer
+
+The database viewer is in alpha, so it doesn't have a lot of features, but you can open it by calling:
+```js
+Hooks.call('sequencer.database.view');
+```
+
 ## Why does the Sequencer need a database?
 
 While the Sequencer is powerful, it's not _particularly_ user friendly, which means it's important to make it easier for users who want to utilize your effects and sounds.
