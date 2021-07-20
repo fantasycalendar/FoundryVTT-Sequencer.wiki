@@ -90,7 +90,7 @@ Causes the effect to be rotated **and stretched** towards the given token, templ
 
 ### Move Towards
 
-`.moveTowards(object, options={})
+`.moveTowards(object, options={})`
 
 `.moveTowards(Token)` or`.moveTowards(Template)` or`.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
 
