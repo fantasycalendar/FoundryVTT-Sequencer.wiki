@@ -35,6 +35,7 @@
 - [Scale Out](#scale-out)
 - [Anchor](#anchor)
 - [Center](#center)
+- [Random offset](#random-offset)
 - [Rotation](#rotation)
 - [Random rotation](#random-rotation)
 - [Mirror](#mirror)
@@ -273,6 +274,14 @@ Anchors the sprite according to the given x and y coordinates, or uniformly base
 Centers the sprite on the given location, effectively giving it an anchor of `{x: 0.5, y: 0.5}`.
 
 **Note:** If this is used, it will override the anchor set by Aim Towards, which sets the sprite's anchor to the location the sprite is played at.
+
+### Random offset
+
+`.randomOffset()` or `.randomOffset(0.5)`
+
+Causes the sprite to have a random offset, similar to `[.missed()](#missed)`, but within the bounds of the target token / tile / other.
+
+An optional parameter can be passed to this function, causing the offset to be scaled down or up, default being 1.0 (random location within the whole token). 0.5 would scale the random offset down to half of the token's size.
 
 ### Rotation
 
