@@ -199,6 +199,6 @@ new Sequence()
     .play()
 ```
 
-Now target a token, attack it, and ta-da! You have a Fire Bolt!
+## Now target a token, cast the spell (DO NOT CLICK THE MACRO), and ta-da! You have a Fire Bolt!
 
 ![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt.gif)
