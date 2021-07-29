@@ -58,6 +58,7 @@
 - [Name](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#name)
 - [Missed](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#missed)
 - [Add override](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#add-override)
+- [Add post override](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#add-post-override)
 - [JB2A](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#jb2a)
 - [Start point](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#start-point)
 - [End point](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#end-point)
