@@ -25,6 +25,7 @@
 - [Name](#name)
 - [Missed](#missed)
 - [Add override](#add-override)
+- [Add post override](#add-post-override)
 - [JB2A](#jb2a)
 - [Start point](#start-point)
 - [End point](#end-point)
@@ -150,6 +151,10 @@ Adds a function that will run at the end of the effect serialization step, but b
 `data` is the effect's data that is going to be passed to canvas layer.
 
 You _must_ define the function like above and return the data at the end of the function. See examples at the bottom of the [readme](../README.md#magic-missile) for more in depth usage.
+
+### Add post override
+
+Functions exactly like [add override](#add-override), except that these overrides run at the end of all of the range-calculating and any of the magic scaling that the Sequencer does to effects.
 
 ### JB2A
 
