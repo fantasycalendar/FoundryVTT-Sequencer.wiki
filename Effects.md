@@ -68,7 +68,7 @@ We recommend users and creators alike read the documentation on the Sequencer da
 
 ### At location
 
-`.atLocation(token)` or`.atLocation(template)` or`.atLocation("stored_name")` or `.atLocation({ x: 0, y: 0 })`
+`.atLocation(token)` or `.atLocation(template)` or `.atLocation("stored_name")` or `.atLocation({ x: 0, y: 0 })`
 
 A smart method that can take:
 - Reference to a token
@@ -78,13 +78,13 @@ A smart method that can take:
 
 ### Rotate Towards
 
-`.rotateTowards(token)` or`.rotateTowards(template)` or`.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
+`.rotateTowards(token)` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
 
 Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
 
 ### Reach Towards
 
-`.reachTowards(token)` or`.reachTowards(template)` or`.reachTowards("stored_name")` or `.reachTowards({ x: 0, y: 0 })`
+`.reachTowards(token)` or `.reachTowards(template)` or `.reachTowards("stored_name")` or `.reachTowards({ x: 0, y: 0 })`
 
 Causes the effect to be rotated **and stretched** towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to reach the target.
 
@@ -92,7 +92,7 @@ Causes the effect to be rotated **and stretched** towards the given token, templ
 
 `.moveTowards(object, options={})`
 
-`.moveTowards(Token)` or`.moveTowards(Template)` or`.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
+`.moveTowards(Token)` or `.moveTowards(Template)` or `.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
 
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)).
 
