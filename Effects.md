@@ -287,18 +287,6 @@ Causes the sprite to have a random offset, similar to [`.missed()`](#missed), bu
 
 An optional parameter can be passed to this function, causing the offset to be scaled down or up, default being 1.0 (random location within the whole token). 0.5 would scale the random offset down to half of the token's size.
 
-### Rotation
-
-`.rotation(-90)`
-
-Sets the rotation of the effect, which is added on top of the calculated rotation after [`.rotateTowards()`](#rotate-towards) or [`.randomRotation()`](#random-rotation).
-
-### Random rotation
-
-`.randomRotation()`
-
-Causes the sprite to have a random rotation, which means it should **not** be used with [`.reachTowards()`](#reach-towards).
-
 ### Mirror
 
 `.mirrorX()` or `.mirrorX(bool)`
@@ -360,6 +348,12 @@ A third options parameter can set the ease of the rotation, and a delay before i
 Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
+
+### Random rotation
+
+`.randomRotation()`
+
+Causes the sprite to have a random rotation, which means it should **not** be used with [`.reachTowards()`](#reach-towards).
 
 ### Playback Rate
 
