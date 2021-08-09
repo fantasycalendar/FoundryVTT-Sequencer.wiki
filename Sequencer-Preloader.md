@@ -1,4 +1,4 @@
-# <img src="images/siren.gif" width="12px" height="12px" alt="Siren"> Word Of Warning <img src="images/siren.gif" width="12px" height="12px" alt="Siren">
+# <img src="https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images//siren.gif" width="22px" height="22px" alt="Siren"> Word Of Warning <img src="https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images//siren.gif" width="22px" height="22px" alt="Siren">
 
 Use the preloader with **caution** and **consideration** - not every client can afford to preload hundreds of megabytes of files, as they may be on a limited connection or pay by gigabye.
 
