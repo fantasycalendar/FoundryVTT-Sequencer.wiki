@@ -20,21 +20,23 @@
 - [Sound](#sound)
 - [Sequence](#sequence)
 
-## Generic Functions (animations, effects, and sounds)
-- [Wait Until Finished](#wait-until-finished)
-- [Async](#async)
-- [Repeats](#repeats)
-- [Play if](#play-if)
-- [Delay](#delay)
-- [Fade in](#fade-in)
-- [Fade out](#fade-out)
-- [Duration](#duration)
-- [Opacity](#opacity)
-- [Audio Volume](#audio-volume)
-- [Fade In Audio](#fade-in-audio) (Effects & Animations - Sounds use [fade in](#fade-in))
-- [Audio Out Audio](#fade-out-audio) (Effects & Animations - Sounds use [fade out](#fade-out))
+## [Animations](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods)
 
-## [Animation Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods)
+### Common Methods
+- [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#wait-until-finished)
+- [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#async)
+- [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#repeats)
+- [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#play-if)
+- [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#delay)
+- [Fade in](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#fade-in)
+- [Fade out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#fade-out)
+- [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#duration)
+- [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#opacity)
+- [Audio Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#audio-volume)
+- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#fade-in-audio)
+- [Audio Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#fade-out-audio)
+  
+### Specific Methods
 - [On](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#on)
 - [Move Towards](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#move-towards)
 - [Rotate Towards](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate-towards)
@@ -45,8 +47,25 @@
 - [Rotate](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate)
 - [Rotate In](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate-in)
 - [Rotate Out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#rotate-out)
+- [Wait Until Finished](#wait-until-finished)
 
-## [Effect Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods)
+## [Effects](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods)
+
+### Common Methods
+- [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#wait-until-finished)
+- [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#async)
+- [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#repeats)
+- [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#play-if)
+- [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#delay)
+- [Fade in](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#fade-in)
+- [Fade out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#fade-out)
+- [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#duration)
+- [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#opacity)
+- [Audio Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#audio-volume)
+- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#fade-in-audio)
+- [Audio Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#fade-out-audio)
+
+### Specific Methods
 - [Base folder](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#base-folder)
 - [File](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#file)
 - [At location](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#at-location)
@@ -82,10 +101,24 @@
 - [Below tiles](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#below-tiles)
 - [Z-Index](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#z-index)
 
-## [Sound Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#sound-methods)
-- [File](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#file)
-- [Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#volume)
+## [Sounds](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#sound-methods)
 
+### Common Methods
+- [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#wait-until-finished)
+- [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#async)
+- [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#repeats)
+- [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#play-if)
+- [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#delay)
+- [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#duration)
+- [Audio Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#audio-volume)
+- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#fade-in-audio)
+- [Audio Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#fade-out-audio)
+  
+### Specific Methods
+- [Base folder](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#base-folder)
+- [File](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#file)
+- [Add override](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#add-override)
+- [Set mustache](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#set-mustache)
 
 
 ## Core Methods
@@ -96,9 +129,7 @@
 
 Returns `Promise`
 
-Causes the Sequence to play through all of its sections. Returns a `Promise` which resolves when all sections have played.
-
-The promise might resolve before all effects and sounds have finished playing, as you might need to force those sections to [`.waitUntilFinished()`](#wait-until-finished)
+Causes the Sequence to play through all of its sections. Returns a `Promise` which resolves when all sections have played, and returns the Sequence.
 
 ### Then do
 
@@ -162,7 +193,7 @@ These methods can be called on animation, effect, and sound sections.
 
 ### Wait Until Finished
 
-`.waitUntilFinished()` or `.waitUntilFinished(-500)` 
+`.waitUntilFinished()` or `.waitUntilFinished(-500)`
 
 Calling this method will cause the section to finish running before starting the next section.
 
@@ -197,7 +228,7 @@ Causes the section not play, and skip all delays, repetitions, waits, etc. If yo
 Below is an example of a function used in this method, which would cause this effect or sound to only be played about 50% of the time.
 ```js
 .playIf(() => {
-    return Math.random() < 0.5;
+	return Math.random() < 0.5;
 })
 ```
 
