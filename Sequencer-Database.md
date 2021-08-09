@@ -3,6 +3,9 @@
 * [Method Definitions](#method-definitions)
 * [Why does the sequencer need a database?](#why-does-the-sequencer-need-a-database)
 * [How to register your files](#how-to-register-your-files)
+* [Ranged-finding effects](#ranged-effects)
+* [Why templates are useful](#why-templates-are-useful)
+* [No template vs template](#no-template-vs-template)
 
 ## Method Definitions
 All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
@@ -27,7 +30,7 @@ This also means that if you rename your files or move them to a different direct
 Registering files is as easy as shown below:
 
 ```js
-let data = {
+const database = {
     effects: {
         generic: {
             explosions: "modules/your_module_name/Library/VFX/Generic/Explosion/explosion_01.webm"
@@ -45,7 +48,7 @@ let data = {
 }
 
 Hooks.on("sequencer.ready", () => {
-    SequencerDatabase.registerEntries("your_module_name", data);
+    SequencerDatabase.registerEntries("your_module_name", database);
 });
 ```
 
@@ -67,7 +70,7 @@ This will play the explosion effect on the selected token, and play one of the s
 
 In addition, if you were to add multiple file paths like this:
 ```js
-let data = {
+const database = {
     effects: {
         generic: {
             explosions: {
@@ -81,3 +84,72 @@ let data = {
 }
 ```
 A user could put this into the effect: `your_module_name.effects.generic.explosions` and the Sequencer would pick one random explosion from your colors.
+
+### Range-finding effects
+
+In addition, if you define your structure like this:
+
+```js
+const database = {
+    fire_bolt: {
+        dark_red: {
+            "30ft": "modules/jb2a_patreon/Library/Cantrip/Fire_Bolt/FireBolt_01_Dark_Red_30ft_1600x400.webm",
+            "60ft": "modules/jb2a_patreon/Library/Cantrip/Fire_Bolt/FireBolt_01_Dark_Red_60ft_2800x400.webm",
+            "90ft": "modules/jb2a_patreon/Library/Cantrip/Fire_Bolt/FireBolt_01_Dark_Red_90ft_4000x400.webm"
+        }
+    }
+}
+```
+
+This will make it so that if you pass `your_module_name.fire_bolt.dark_red` to an effect in the Sequencer, and the effect has a source and a target, the Sequencer will determine the best one to use for the distance between the source and the target.
+
+The current supported ranges are:
+- "05ft"
+- "15ft"
+- "30ft"
+- "60ft"
+- "90ft"
+
+You do not need all of them, the Sequencer will find the best one for the effect depending on the distance.
+
+### Why templates are useful
+
+In some cases, content creators may have effects with internal an internal grid size and padding to maintain consistency of size and distances, like in the case of [JB2A](https://jb2a.com/)'s assets.
+
+They have decided on an internal grid of 200 pixels, with a start and end padding of 200 pixels:
+
+![JB2A template](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/template_example.jpg)
+
+In this case, you simply need to define a `_templates` section at the start of your database, and then refer to those templates within individual sections through `_template`, like so:
+
+```js
+const database = {
+    _templates: { // Grid size, start point, end point
+        "default": [200, 0, 0],
+        "ranged": [200, 200, 200]
+    },
+    effects: {
+        fire_bolt: {
+            dark_red: {
+                _template: "ranged",
+                "30ft": "modules/jb2a_patreon/Library/Cantrip/Fire_Bolt/FireBolt_01_Dark_Red_30ft_1600x400.webm",
+                "60ft": "modules/jb2a_patreon/Library/Cantrip/Fire_Bolt/FireBolt_01_Dark_Red_60ft_2800x400.webm",
+                "90ft": "modules/jb2a_patreon/Library/Cantrip/Fire_Bolt/FireBolt_01_Dark_Red_90ft_4000x400.webm"
+            }
+        },
+        generic: {
+            explosions: "modules/your_module_name/Library/VFX/Generic/Explosion/explosion_01.webm"
+        }
+    },
+}
+```
+
+If there's no template found (like with `effects.generic.explosion`), it will use the "default" entry in the `_templates`.
+
+If no "default" entry is found, it will then fall back to the Sequencer default of 100 pixel grid size, 0 start point, and 0 end point.
+
+#### No template vs template
+
+See the difference between having no template and having a template:
+
+![JB2A template gif showing start and end points](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/template_animation.gif)
