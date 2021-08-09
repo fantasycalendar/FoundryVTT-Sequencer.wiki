@@ -1,17 +1,17 @@
 # Table of Contents 
-## Core Methods
-- [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#wait-until-finished)
-- [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#async)
-- [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#repeats)
-- [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#play-if)
-- [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#delay)
-- [Fade In](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
-- [Fade Out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
-- [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
-- [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#opacity)
-- [Audio Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
-- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
-- [Audio Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
+## Generic Methods
+- [Wait Until Finished](#wait-until-finished)
+- [Async](#async)
+- [Repeats](#repeats)
+- [Play if](#play-if)
+- [Delay](#delay)
+- [Fade In](#fade-in)
+- [Fade Out](#fade-out)
+- [Duration](#duration)
+- [Opacity](#opacity)
+- [Volume](#volume)
+- [Fade In Audio](#fade-in-audio)
+- [Audio Out Audio](#fade-out-audio)
 
 ## Effect Methods
 - [Base folder](#base-folder)
@@ -48,6 +48,183 @@
 - [Below tiles](#below-tiles)
 - [Z-Index](#z-index)
 
+## Generic Methods
+
+### Wait Until Finished
+
+`.waitUntilFinished()` or `.waitUntilFinished(-500)`
+
+Calling this method will cause the effect to finish running before starting the next section.
+
+Passing a number as a parameter will cause the effect or sound to wait for the given number (in ms) after finishing playing before continuing to the next section.
+
+If given a negative number, the Sequencer will continue to the next section early but continue playing the effect or sound.
+
+### Async
+
+`.async()`
+
+Calling this will make each part of the effect finish playing before the next one starts playing.
+
+This differs from `.waitUntilFinished()` in the sense that `.async()` is for each repetition (see `.repeats()` below), whilst `.waitUntilFinished()` is for the entire effect.
+
+### Repeats
+
+`.repeats(inRepetitions, inRepeatDelayMin, inRepeatDelayMax)`
+
+Causes the effect or sound to be repeated `inRepetitions` times, with an optional delay.
+
+As an option, you can give it `inRepeatDelayMin` for a static delay between repetitions, or `inRepeatDelayMin` and `inRepeatDelayMax` for a random delay between each call.
+
+It is highly recommended that you do not load too many files at the same time, as Foundry might not be able to load all of them.
+
+### Play if
+
+`.playIf(inBool)` or `.playIf(inFunction)`
+
+Causes the effect not play, and skip all delays, repetitions, waits, etc. If you pass a function, the function should return something false-y if you do not want the effect or sound to play.
+
+Below is an example of a function used in this method, which would cause this effect or sound to only be played about 50% of the time.
+```js
+.playIf(() => {
+	return Math.random() < 0.5;
+})
+```
+
+### Delay
+
+`.delay(1000)` or `.delay(500, 1000)`
+
+This will delay the effect from being played for a set amount of milliseconds. If given a second number, a random delay between the two numbers will be generated.
+
+### Opacity
+
+`.opacity(0.5)`
+
+Sets the opacity of the effect. If used with `.fadeIn()` and/or `.fadeOut()`, this defines what it will fade to/from.
+
+### Fade in
+
+`.fadeIn(duration, options)`
+
+`.fadeIn(500)` or `.fadeIn(250, {ease: "easeOutQuint"})` or `.fadeIn(400, {ease: "easeOutCirc", delay: 100})`
+
+Causes the effect to fade in its opacity/alpha when played.
+
+A second options parameter can set the ease of the fade, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Fade out
+
+`.fadeOut(duration, options)`
+
+`.fadeOut(500)` or `.fadeOut(250, {ease: "easeOutQuint"})` or `.fadeOut(400, {ease: "easeOutCirc", delay: -100})`
+
+Causes the effect to fade out its opacity/alpha when it has finished playing.
+
+A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Duration
+
+`.duration(500)`
+
+Sets the duration of the effect. If the duration is longer than the effect's original duration, it will loop.
+
+### Audio Volume
+
+`.volume(0.5)`
+
+A normalized value between `0.0` and `1.0` which determines the volume of the effect (if any). Defaults to `0.0`.
+
+**Note:** This is affected by each client's volume settings in Foundry, so if you or your users cannot hear the sound, double check your Interface Volume.
+
+### Fade In Audio
+
+`.fadeInAudio(duration, options)`
+
+`.fadeInAudio(500)` or `.fadeInAudio(250, {ease: "easeOutQuint"})` or `.fadeInAudio(400, {ease: "easeOutCirc", delay: 100})`
+
+Causes the audio on the given effect fade in when played.
+
+A second options parameter can set the ease of the fade, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Fade Out Audio
+
+`.fadeOutAudio(duration, options)`
+
+`.fadeOutAudio(500)` or `.fadeOutAudio(250, {ease: "easeOutQuint"})` or `.fadeOutAudio(400, {ease: "easeOutCirc", delay: -100})`
+
+Causes the effect to fade out its audio as it finishes playing.
+
+A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Start Time
+
+`.startTime(200)`
+
+Sets the start time of the effect.
+
+This causes the effect to skip ahead by an amount of milliseconds.
+
+![End time example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/start_time.jpg)
+
+### Start Time Percentage
+
+`.startTimePerc(0.25)`
+
+Sets the start time of the effect based on a percentage from its total duration.
+
+This also causes the effect to skip ahead, but instead based on the total duration of the effect, which is useful if you don't know the exact duration.
+
+![End time percentage example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/start_perc.jpg)
+
+### End Time
+
+`.endTime(200)`
+
+Sets the ending time of the effect.
+
+This causes the effect to skip ahead by an amount of milliseconds.
+
+![End time example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/end_time.jpg)
+
+### End Time Percentage
+
+`.endTimePerc(0.25)`
+
+Sets the ending time of the effect based on a percentage from its total duration.
+
+This also causes the effect to skip ahead, but instead based on the total duration of the effect, which is useful if you don't know the exact duration.
+
+![End time percentage example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/end_perc.jpg)
+
+### Time Range
+
+`.timeRange(200, 800)`
+
+Sets the start and end time of the section, playing only that range.
+
+Unlike `.endTime()`, the last parameter is the absolute end time, not the time from end of the duration.
+
+![Time range example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/time_range.jpg)
+
+## Specific methods
+
 ### Base folder
 
 `.baseFolder(inPath)`
@@ -64,7 +241,7 @@ This may also be an array of paths, which will be randomly picked from each time
 
 In addition, if the effect has been registered on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database), you can reference database files with a dot-notation like so: `your_module_name.effects.generic.explosions`
 
-We recommend users and creators alike read the documentation on the Sequencer database.
+We recommend users and creators alike read the documentation on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database).
 
 ### At location
 
@@ -149,7 +326,7 @@ Adds a function that will run at the end of the effect serialization step, but b
 
 `data` is the effect's data that is going to be passed to canvas layer.
 
-You _must_ define the function like above and return the data at the end of the function. See examples at the bottom of the [readme](../README.md#magic-missile) for more in depth usage.
+You _must_ define the function like above and return the data at the end of the function. See examples at the bottom of the [readme](https://github.com/fantasycalendar/FoundryVTT-Sequencer/blob/master/README.md#magic-missile) for more in depth usage.
 
 ### Add post override
 
@@ -159,7 +336,13 @@ Functions exactly like [add override](#add-override), except that these override
 
 `.JB2A()`
 
-Sets the start point and end point to best work JB2A's effect sprites. This depends on the type of the effect, which the Sequencer figures out from the path.
+Sets the grid size, start point, and end point to best work JB2A's effect sprites. This depends on the type of the effect, which the Sequencer figures out from the path.
+
+### Grid size
+
+`.gridSize(200)`
+
+Sets the grid size of the file loaded in the Effect. Some files have an internal grid (like JB2A uses 200px grids), so this will make the effect scale up or down to match the active scene's grid size to maintain consistency.
 
 ### Start point
 
@@ -174,6 +357,10 @@ An example would be a given number of `200` - means that the sprite will conside
 `.endPoint(inNumber)`
 
 The same as the start point, except from the right and how many pixels to offset the target from.
+
+This is what the three last sections mean:
+
+![JB2A template](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/template_example.jpg)
 
 ### Set mustache
 
@@ -213,12 +400,6 @@ This would result in a random color, and a random number between 1 and 9, so any
 * `MagicMissile_01_Regular_Yellow_30ft_02_1600x400.webm`
 * `MagicMissile_01_Regular_Purple_30ft_04_1600x400.webm`
 * ...and so on
-
-### Grid size
-
-`.gridSize(100)`
-
-Sets the grid size of the file loaded in the Effect. Some files have an internal grid (like JB2A uses 100px grids), so this will make the effect scale up or down to match the active scene's grid size.
 
 ### Scale
 
