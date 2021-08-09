@@ -1,17 +1,17 @@
 # Table of Contents
-## Core Methods
-- [Wait Until Finished](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#wait-until-finished)
-- [Async](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#async)
-- [Repeats](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#repeats)
-- [Play if](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#play-if)
-- [Delay](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#delay)
-- [Fade In](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-in)
-- [Fade Out](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#fade-out)
-- [Duration](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#duration)
-- [Opacity](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#opacity)
-- [Audio Volume](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
-- [Fade In Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
-- [Audio Out Audio](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#audio-volume)
+## Generic Methods
+- [Wait Until Finished](#wait-until-finished)
+- [Async](#async)
+- [Repeats](#repeats)
+- [Play if](#play-if)
+- [Delay](#delay)
+- [Opacity](#opacity)
+- [Fade In](#fade-in)
+- [Fade Out](#fade-out)
+- [Duration](#duration)
+- [Volume](#volume)
+- [Fade In Audio](#fade-in-audio)
+- [Audio Out Audio](#fade-out-audio)
 
 ## Animation Methods
 - [On](#on)
@@ -25,6 +25,133 @@
 - [Rotate](#rotate)
 - [Rotate In](#rotate-in)
 - [Rotate Out](#rotate-out)
+
+## Generic Methods
+
+### Wait Until Finished
+
+`.waitUntilFinished()` or `.waitUntilFinished(-500)`
+
+Calling this method will cause the section to finish running before starting the next section.
+
+Passing a number as a parameter will cause the effect or sound to wait for the given number (in ms) after finishing playing before continuing to the next section.
+
+If given a negative number, the Sequencer will continue to the next section early but continue playing the effect or sound.
+
+### Async
+
+`.async()`
+
+Calling this will make each part of a section finish playing before the next one starts playing.
+
+This differs from `.waitUntilFinished()` in the sense that `.async()` is for each repetition (see `.repeats()` below), whilst `.waitUntilFinished()` is for the entire section.
+
+### Repeats
+
+`.repeats(inRepetitions, inRepeatDelayMin, inRepeatDelayMax)`
+
+Causes the effect or sound to be repeated `inRepetitions` times, with an optional delay.
+
+As an option, you can give it `inRepeatDelayMin` for a static delay between repetitions, or `inRepeatDelayMin` and `inRepeatDelayMax` for a random delay between each call.
+
+It is highly recommended that you do not load too many files at the same time, as Foundry might not be able to load all of them.
+
+### Play if
+
+`.playIf(inBool)` or `.playIf(inFunction)`
+
+Causes the section not play, and skip all delays, repetitions, waits, etc. If you pass a function, the function should return something false-y if you do not want the effect or sound to play.
+
+Below is an example of a function used in this method, which would cause this effect or sound to only be played about 50% of the time.
+```js
+.playIf(() => {
+	return Math.random() < 0.5;
+})
+```
+
+### Delay
+
+`.delay(1000)` or `.delay(500, 1000)`
+
+This will delay the section from being played for a set amount of milliseconds. If given a second number, a random delay between the two numbers will be generated.
+
+### Opacity
+
+`.opacity(0.5)`
+
+Sets the opacity of the animation target. If used with `.fadeIn()` and/or `.fadeOut()`, this defines what it will fade to/from.
+
+### Fade in
+
+`.fadeIn(duration, options)`
+
+`.fadeIn(500)` or `.fadeIn(250, {ease: "easeOutQuint"})` or `.fadeIn(400, {ease: "easeOutCirc", delay: 100})`
+
+Causes the animation target to fade in its opacity/alpha when played.
+
+A second options parameter can set the ease of the fade, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Fade out
+
+`.fadeOut(duration, options)`
+
+`.fadeOut(500)` or `.fadeOut(250, {ease: "easeOutQuint"})` or `.fadeOut(400, {ease: "easeOutCirc", delay: -100})`
+
+Causes the animation target to fade out its opacity/alpha when it has finished playing.
+
+A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Duration
+
+`.duration(500)`
+
+Sets the duration of the animation, which determines how long the animation will take to complete.
+
+### Volume
+
+`.volume(0.5)`
+
+A normalized value between `0.0` and `1.0` which determines the volume of the sound. Defaults to `0.0`.
+
+**Note:** This is affected by each client's volume settings in Foundry, so if you or your users cannot hear the sound, double check your Interface Volume.
+
+### Fade In Audio
+
+`.fadeInAudio(duration, options)`
+
+`.fadeInAudio(500)` or `.fadeInAudio(250, {ease: "easeOutQuint"})` or `.fadeInAudio(400, {ease: "easeOutCirc", delay: 100})`
+
+Causes the audio on the given section fade in when played.
+
+A second options parameter can set the ease of the fade, and the delay before it starts.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Fade Out Audio
+
+`.fadeOutAudio(duration, options)`
+
+`.fadeOutAudio(500)` or `.fadeOutAudio(250, {ease: "easeOutQuint"})` or `.fadeOutAudio(400, {ease: "easeOutCirc", delay: -100})`
+
+Causes the section to fade out its audio as it finishes playing.
+
+A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+## Core methods
 
 ### On
 
