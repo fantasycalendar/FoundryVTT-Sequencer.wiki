@@ -4,5 +4,5 @@
     * [Sounds](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds)
     * [Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods)
 * Tutorials
-    * [How to: Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
+    * [How to: Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to-Sequencer-Database)
     * [Basic Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Basic-Macro)
