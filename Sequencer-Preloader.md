@@ -1,1 +1,39 @@
-To be created
+# <img src="images/siren.gif" width="12px" height="12px" alt="Siren"> Word Of Warning <img src="images/siren.gif" width="12px" height="12px" alt="Siren">
+
+Use the preloader with **caution** and **consideration** - not every client can afford to preload hundreds of megabytes of files, as they may be on a limited connection or pay by gigabye.
+
+# Table of Contents 
+## Core Methods
+- [Global Reference](#global-reference)
+- [Preload For Clients](#preload-for-clients)
+- [Preload](#preload)
+
+### Global Reference
+
+You can access the global Sequencer database through:
+
+```js
+SequencerPreloader
+```
+
+### Preload For Clients
+
+`SequencerPreloader.preloadForClients(string|array, showProgressBar=false)`
+
+`SequencerPreloader.preloadForClients(file)` or `SequencerPreloader.preloadForClients(array_of_files)`
+
+Causes each connected client (including the caller) to fetch and cache the provided file(s) locally, vastly improving loading speed of those files.
+
+The first argument is either a string of a path to a single file, or an array of filepaths.
+
+A second optional boolean argument will also cause a progress bar to be shown for each client.
+
+Returns a promise which resolves when every client has preloaded the file(s) provided.
+
+### Preload
+
+`SequencerPreloader.preload(string|array, showProgressBar=false)`
+
+Similar to the previous method in every way, except that it only preloads the files locally.
+
+Can be used in a world script or module to preload a set of files for clients when they connect.
