@@ -1,5 +1,5 @@
 # Table of Contents
-## Core Methods
+## Generic Methods
 - [Wait Until Finished](wait-until-finished)
 - [Async](async)
 - [Repeats](repeats)
