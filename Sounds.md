@@ -154,7 +154,7 @@ This also causes the sound to skip ahead, but instead based on the total duratio
 
 ### Time Range
 
-`.timeRange(200, 800)`
+`.timeRange(200, 700)`
 
 Sets the start and end time of the section, playing only that range.
 
