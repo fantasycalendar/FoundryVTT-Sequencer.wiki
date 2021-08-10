@@ -2,7 +2,7 @@
 ## Core Methods
 - [Global Reference](#global-reference)
 - [Register Entries](#register-entries)
-- [Register Entries](#register-entries)
+- [Get all file entries](#get-all-entries)
 
 ### Global Reference
 
@@ -52,3 +52,11 @@ const database = {
 The structure can be in any form you want, as long as it eventually ends up at a file path, or an array of file paths (shown above).
 
 Read more on the [How To Use The Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database) article.
+
+### Get all file entries
+
+`SequencerDatabase.getAllFileEntries(inModule)`
+
+Gets all of the files based on the module that registered it.
+
+Returns a list of strings.
