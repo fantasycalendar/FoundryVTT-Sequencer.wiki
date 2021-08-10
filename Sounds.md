@@ -53,7 +53,7 @@ It is highly recommended that you do not load too many files at the same time, a
 
 ### Play if
 
-`.playIf(inBool)` or `.playIf(inFunction)`
+`.playIf(truthy|falsey)` or `.playIf(inBool)` or `.playIf(inFunction)`
 
 Causes the sound not play, and skip all delays, repetitions, waits, etc. If you pass a function, the function should return something false-y if you do not want the sound or sound to play.
 
