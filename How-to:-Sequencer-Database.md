@@ -6,6 +6,7 @@
 * [Ranged-finding effects](#ranged-effects)
 * [Why templates are useful](#why-templates-are-useful)
 * [No template vs template](#no-template-vs-template)
+* [Time ranges within files](#time-ranges-within-files)
 
 ## Method Definitions
 All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
@@ -148,8 +149,32 @@ If there's no template found (like with `effects.generic.explosion`), it will us
 
 If no "default" entry is found, it will then fall back to the Sequencer default of 100 pixel grid size, 0 start point, and 0 end point.
 
-#### No template vs template
+### No template vs template
 
 See the difference between having no template and having a template:
 
 ![JB2A template gif showing start and end points](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/template_animation.gif)
+
+### Time ranges within files
+
+Last, but not least, is the fact that you also have the ability to add specific timeranges to the database.
+
+By defining `_timeRange` within a portion of your database, either next to a `file` or within a section shown below, loading that file from the database will automatically set up the timeranges to be played.
+
+This means you can have one sound file with multiple portions within it that can be played as if they were separate files.
+
+```js
+const database = {
+    sounds: {
+        generic: {
+            _timeRange: [0, 100],
+            explosion: "modules/your_module_name/Library/SFX/Generic/Explosion/explosion_01.ogg",
+        },
+        steps: [
+            { file: "Music/Sound_Effects/Steps.wav", _timeRange: [0, 100] },
+            { file: "Music/Sound_Effects/Steps.wav", _timeRange: [120, 220] },
+            { file: "Music/Sound_Effects/Steps.wav", _timeRange: [240, 340] },
+            { file: "Music/Sound_Effects/Steps.wav", _timeRange: [360, 480] },
+        ]
+    }
+}```
