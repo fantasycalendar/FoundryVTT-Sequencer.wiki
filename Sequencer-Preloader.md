@@ -10,7 +10,7 @@ Use the preloader with **caution** and **consideration** - not every client can 
 
 ### Global Reference
 
-You can access the global Sequencer database through:
+You can access the global Sequencer preloader through:
 
 ```js
 SequencerPreloader
