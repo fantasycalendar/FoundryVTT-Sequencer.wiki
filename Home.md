@@ -22,7 +22,7 @@
 - [Then do](#then-do)
 - [Macro](#macro)
 - [Wait](#wait)
-- [Animation](#animation) - Go to [Animations](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods)
+- [Animation](#animation)
 - [Effect](#effect)
 - [Sound](#sound)
 
