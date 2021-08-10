@@ -9,6 +9,12 @@
 ## [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods)
 - [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods#global-reference)
 - [Register Entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods#register-entries)
+- [Get all file entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods#get-all-entries)
+
+## [Sequencer Preloader](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader)
+- [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader#global-reference)
+- [Preload For Clients](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader#preload-for-clients)
+- [Preload](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader#preload)
 
 ## Sequencer Core Methods
 - [Play](#play)
