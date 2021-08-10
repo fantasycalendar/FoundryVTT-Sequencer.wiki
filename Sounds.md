@@ -9,6 +9,11 @@
 - [Volume](#volume)
 - [Fade In Audio](#fade-in-audio)
 - [Audio Out Audio](#fade-out-audio)
+- [Start Time](#start-time)
+- [Start Time Percentage](#start-time-percentage)
+- [End Time](#end-time)
+- [End Time Percentage](#end-time-percentage)
+- [Time Range](#time-range)
 
 ## Sound methods
 - [Base folder](#base-folder)
