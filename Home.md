@@ -23,8 +23,8 @@
 - [Macro](#macro)
 - [Wait](#wait)
 - [Animation](#animation) - Go to [Animations](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations#animation-methods)
-- [Effect](#effect) - Go to [Effects](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#effect-methods)
-- [Sound](#sound) - Go to [Sounds](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds#sound-methods)
+- [Effect](#effect)
+- [Sound](#sound)
 
 ## Core Methods
 
@@ -74,19 +74,19 @@ It's expected that you pass a boolean as a second parameter if you wish the Sequ
 
 Causes the sequence to wait after the last section for as many milliseconds as you pass to this method. If given a second number, a random wait time between the two given numbers will be generated.
 
-### Animation
+### [Animation](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations)
 
 `.animation()` or `.animation(inToken)` or `.animation(inTile)`
 
 Creates an animation section. Until you call `.thenDo()`, `.effect()`, `.sound()`, `.macro()` or `.wait()`, you'll be working on the Animation section.
 
-### Effect
+### [Effect](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects)
 
 `.effect()` or `.effect(inFile)`
 
 Creates an effect section. Until you call `.thenDo()`, `.effect()`, `.sound()`, `.macro()` or `.wait()`, you'll be working on the Effect section.
 
-### Sound
+### [Sound](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds)
 
 `.sound()` or `.sound(inFile)`
 
