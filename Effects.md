@@ -35,6 +35,7 @@
 - [Start point](#start-point)
 - [End point](#end-point)
 - [Set mustache](#set-mustache)
+- [Size](#size)
 - [Grid Size](#grid-size)
 - [Scale](#scale)
 - [Scale In](#scale-in)
@@ -342,6 +343,12 @@ Functions exactly like [add override](#add-override), except that these override
 `.JB2A()`
 
 Sets the grid size, start point, and end point to best work JB2A's effect sprites. This depends on the type of the effect, which the Sequencer figures out from the path.
+
+### Size
+
+`.size(200)` or `.size({ width: 200, height: 300 })`
+
+Sets the width and the height of the effect in pixels, this size is set before any scaling.
 
 ### Grid size
 
