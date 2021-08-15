@@ -3,7 +3,7 @@
 * [Method Definitions](#method-definitions)
 * [Why does the sequencer need a database?](#why-does-the-sequencer-need-a-database)
 * [How to register your files](#how-to-register-your-files)
-* [Ranged-finding effects](#ranged-effects)
+* [Ranged-finding effects](#range-finding-effects)
 * [Why templates are useful](#why-templates-are-useful)
 * [No template vs template](#no-template-vs-template)
 * [Time ranges within files](#time-ranges-within-files)
