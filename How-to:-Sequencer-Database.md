@@ -15,7 +15,7 @@ All of the methods are listed in the [Sequencer Database methods wiki article](h
 
 The database viewer is in alpha, so it doesn't have a lot of features, but you can open it by calling:
 ```js
-Hooks.call('sequencer.database.view');
+new SequencerDatabaseViewer().render(true)
 ```
 
 ## Why does the Sequencer need a database?
