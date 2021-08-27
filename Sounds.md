@@ -14,6 +14,8 @@
 - [End Time](#end-time)
 - [End Time Percentage](#end-time-percentage)
 - [Time Range](#time-range)
+- [Locally](#locally)
+- [For Users](#for-users)
 
 ## Sound methods
 - [Base folder](#base-folder)
@@ -161,6 +163,20 @@ Sets the start and end time of the section, playing only that range.
 Unlike `.endTime()`, the last parameter is the absolute end time, not the time from end of the duration.
 
 ![Time range example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/time_range.jpg)
+
+### Locally
+
+`.locally()` or `.locally(bool)`
+
+Causes effect to be played only locally, and not push to other connected clients.
+
+### For Users
+
+`.forUsers(string)` or `.locally(array)`
+
+Causes the effect to be played for only a set of users.
+
+Accepts a single user ID, or an array of user IDs.
 
 ## Specific methods
 
