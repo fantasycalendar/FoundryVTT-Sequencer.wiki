@@ -22,9 +22,11 @@ SequencerPreloader
 
 `SequencerPreloader.preloadForClients(file)` or `SequencerPreloader.preloadForClients(array_of_files)`
 
+`SequencerPreloader.preloadForClients(databasePath)` or `SequencerPreloader.preloadForClients(array_of_databasePaths)`
+
 Causes each connected client (including the caller) to fetch and cache the provided file(s) locally, vastly improving loading speed of those files.
 
-The first argument is either a string of a path to a single file, or an array of filepaths.
+The first argument is either a string of a path to a single file, an array of filepaths, a single database path, or an array of database paths. Database path(s) will automatically figure out which files to load within the given path. Use this sparingly.
 
 A second optional boolean argument will also cause a progress bar to be shown for each client.
 
