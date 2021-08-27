@@ -17,6 +17,8 @@
 - [End Time](#end-time)
 - [End Time Percentage](#end-time-percentage)
 - [Time Range](#time-range)
+- [Locally](#locally)
+- [For Users](#for-users)
 
 ## Effect Methods
 - [Base folder](#base-folder)
@@ -53,8 +55,6 @@
 - [Below tokens](#below-tokens)
 - [Below tiles](#below-tiles)
 - [Z-Index](#z-index)
-- [Locally](#locally)
-- [For Users](#for-users)
 
 ## Generic Methods
 
@@ -230,6 +230,20 @@ Sets the start and end time of the section, playing only that range.
 Unlike `.endTime()`, the last parameter is the absolute end time, not the time from end of the duration.
 
 ![Time range example image](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/time_range.jpg)
+
+### Locally
+
+`.locally()` or `.locally(bool)`
+
+Causes effect to be played only locally, and not push to other connected clients.
+
+### For Users
+
+`.forUsers(string)` or `.locally(array)`
+
+Causes the effect to be played for only a set of users.
+
+Accepts a single user ID, or an array of user IDs.
 
 ## Specific methods
 
@@ -575,17 +589,3 @@ Causes the effect to be played below tiles - you can pass a boolean whether it s
 Sets the z-index of the effect, potentially displaying it on top of or below other effects
 
 **Note:** If you have called [`.belowTokens()`](#below-tokens) or [`.belowTiles()`](#below-tiles), the effect is placed on an entirely different layer, with its own z-index and will be sorted within that layer.
-
-### Locally
-
-`.locally()` or `.locally(bool)`
-
-Causes effect to be played only locally, and not push to other connected clients.
-
-### For Users
-
-`.forUsers(string)` or `.locally(array)`
-
-Causes the effect to be played for only a set of users.
-
-Accepts a single user ID, or an array of user IDs.
