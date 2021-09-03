@@ -60,7 +60,7 @@ When you write:
 new Sequence()
     .sound("path/to/sound.wav")
 ```
-Anything you do from then on is working on the _Sound section_ for the sound `path/to/sound.wav`. When you write another `.sound()` section after that one, you stop working on the first, and you're not working on the new Sound section.
+Anything you do from then on is working on the _Sound section_ for the sound `path/to/sound.wav`. When you write another `.sound()` section after that one, you stop working on the first, and you're now working on the **new Sound**.
 
 But what if you wanted second sound wait for the first to finish before playing? 
 
