@@ -20,7 +20,7 @@ new Sequence()
 ```
 And you've started to work on the sequence! You might ask, "Why is there no variable? Why is it just Sequence, and nothing else?"
 
-That's because the Sequencer is something fancy called "fluent interface". In essence, you continuously work on the same piece of code, over and over. To make the sequence do something, you'll have to add a **section**.
+That's because the Sequencer is something fancy called a "fluent interface". In essence, you continuously work on the same piece of code, over and over. To make the sequence do something, you'll have to add a **section**.
 
 If you wanted to play a sound with this sequence, all you'd do is then:
 ```js
