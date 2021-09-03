@@ -2,7 +2,7 @@ In this guide, I'll be walking you through how Sequencer works, and how you can 
 
 ## What is the Sequencer?
 
-The Sequencer is a module that allows you to write macros in a way that is easier for novices to read but still retain a low of the flexibility of "normal" code. It's still _relatively_ complex, but the flow of the macro is easier to follow than straight up code.
+The Sequencer is a module that allows you to write macros in a way that is easier for novices to read but still retain the flexibility of "normal" code. It's still _relatively_ complex, but the flow of the macro is easier to follow than straight up code.
 
 Sequencer is not only easy to read, but is also allows you to set up a flow of actions that happen one after another. Code can still do this, but not by "default", you'd have to write your own wait functions, know how promises work, etc, etc.
 
