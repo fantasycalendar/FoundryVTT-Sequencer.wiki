@@ -1,5 +1,3 @@
-# Table of Contents
-
 # If you are new to the Sequencer, please read this guide:
 - [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
 
