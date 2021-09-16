@@ -94,4 +94,4 @@ new Sequence()
 
 Running this macro will then result in this in the console - should you have the debug setting enabled for the Sequencer:
 
-![https://media.discordapp.net/attachments/734095524822777976/887099330689921054/unknown.png](Sequencer!)
+![Sequencer!](https://media.discordapp.net/attachments/734095524822777976/887099330689921054/unknown.png)
