@@ -39,3 +39,5 @@ A Proxy is a JavaScript implementation that you wrap _around_ another object, li
 ![Proxy Wrapper](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/proxy-wrapper.jpg)
 
 When you call `.sound()` on an Effect, the Proxy Wrapper asks the Effect if it has a method called `sound`, which it does not. The Proxy Wrapper then asks the Sequence if it has a `sound` method, which it does! The Proxy then returns the proper method for the `sound` to then be created.
+
+All Sections in the Sequencer follows this pattern, so that really complex Sequences can be chained together to create some crazy combinations.
