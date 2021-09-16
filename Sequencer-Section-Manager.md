@@ -29,10 +29,27 @@ Because the Sequencer relies on each of its sections to act similarly, all of yo
 Here's an example of a custom section definition:
 
 ```js
-class MyCustomSection extends Sequencer.BaseSection{
+class NewSection extends Sequencer.BaseSection{
 
+    constructor(inSequence){
+        super(inSequence);
+        this.string = "";
+    }
 
+    setString(inString){
+        this.string = inString;
+        return this;
+    }
+
+    run(){
+        console.log(this.string)
+    }
 }
 
+Sequencer.SectionManager.registerSection("testing", NewSection)
 
+new Sequence()
+    .testing()
+        .setString("Let's do some damage!")
+    .play()
 ```
