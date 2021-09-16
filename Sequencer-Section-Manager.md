@@ -1,7 +1,9 @@
 ## Table of Contents 
 - [Global Reference](#global-reference)
 - [Register Section](#register-section)
-- [How to use](#how-to-use)
+- [Key Concepts](#key-concepts)
+- [Required Methods](#required-methods)
+- [Example Implementation](#example-implementation)
 
 ### Global Reference
 
@@ -22,9 +24,45 @@ new Sequence()
      .myCustomSection()
 ```
 
-### How to use
+### Key Concepts
 
-Because the Sequencer relies on each of its sections to act similarly, all of your custom sections **_must_** extend `Sequencer.BaseSection`, which holds utility methods that the Sequencer uses to evaluate key flow steps.
+In the Sequencer, each individual executable part is defined as a Section. Each section has its own internal logic how to handle the data given to it, and how to handle its own flow.
+
+The main idea behind a Section is to be a mutable interface - this means that any method on it should always return itself, or another interface.
+
+For example, the Effect Section method for setting the `.name()` of the Effect is defined like this within its class:
+
+```js
+name(inName) {
+    if (typeof inName !== "string") throw this.sequence._throwError(this, "name", "inBaseFolder must be of type string");
+    this._name = inName;
+    return this;
+}```
+
+Because this method returns `this`, you can then continuously call methods on the Effect Section. If you then call another method that's not defined with the effect, the internal Sequencer Proxy Wrapper workflow handles the rest. You can read more about that here, but it's not required reading to create your own interfaces.
+
+### Required Methods
+
+When you define your own Section class, you **_must_** extend `Sequencer.BaseSection`, which holds utility methods that the Sequencer uses to evaluate key flow steps:
+
+```js
+class NewSection extends Sequencer.BaseSection
+```
+
+Another core method to define within your custom Section class is `run()` - it is what actually gets called when your Section gets executed by a Sequence's `play()` method. It is not passed any information, which is why it would be good to define your own methods to alter the behavior of your class.
+
+If you need to define variables, I recommend that you pre-define them within your Section's `constructor`, like so:
+
+```js
+constructor(inSequence){
+    super(inSequence);
+    this.myProperty = false;
+}
+```
+
+The first variable passed to the constructor is always going to be the Sequence that created the class instance, so you'll need to pass it to the `super` function, which instantiates the `BaseSection` to handle underlying Sequencer logic.
+
+### Example Implementation
 
 Here's an example of a custom section definition:
 
@@ -53,3 +91,7 @@ new Sequence()
         .setString("Let's do some damage!")
     .play()
 ```
+
+Running this macro will then result in this in the console - should you have the debug setting enabled for the Sequencer:
+
+[!https://media.discordapp.net/attachments/734095524822777976/887099330689921054/unknown.png](Sequencer!)
