@@ -37,7 +37,8 @@ name(inName) {
     if (typeof inName !== "string") throw this.sequence._throwError(this, "name", "inBaseFolder must be of type string");
     this._name = inName;
     return this;
-}```
+}
+```
 
 Because this method returns `this`, you can then continuously call methods on the Effect Section. If you then call another method that's not defined with the effect, the internal Sequencer Proxy Wrapper workflow handles the rest. You can read more about that here, but it's not required reading to create your own interfaces.
 
