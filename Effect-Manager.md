@@ -1,5 +1,4 @@
-# Table of Contents 
-## Core Methods
+## Table of Contents 
 - [Global Reference](#global-reference)
 - [Get Effects](#get-effects)
 - [End Effects](#end-effects)
