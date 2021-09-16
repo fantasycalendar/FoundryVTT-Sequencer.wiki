@@ -10,7 +10,7 @@
 You can access the global Sequencer Effect Manager through:
 
 ```js
-Sequencer.Effectmanager
+Sequencer.EffectManager
 ```
 
 ### Get Effects
