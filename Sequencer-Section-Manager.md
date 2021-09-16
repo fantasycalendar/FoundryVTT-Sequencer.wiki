@@ -40,7 +40,7 @@ name(inName) {
 }
 ```
 
-Because this method returns `this`, you can then continuously call methods on the Effect Section. If you then call another method that's not defined with the effect, the internal Sequencer Proxy Wrapper workflow handles the rest. You can read more about that here, but it's not required reading to create your own interfaces.
+Because the method returns `this` you can then continuously call methods on the Effect Section, because the result of the function is itself. If you then call another method that's not defined with the effect, the internal Sequencer Proxy Wrapper workflow handles the rest. You can read more about that here, but it's not required reading to create your own interfaces.
 
 ### Required Methods
 
