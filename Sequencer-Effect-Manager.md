@@ -18,9 +18,9 @@ Sequencer.EffectManager
 
 ```js
 inFilters = {
-    name: String,
-    object: PlaceableObject, // Token, Tile, etc,
-    sceneId: String // Default to current scene ID
+    name: [String],
+    object: [PlaceableObject|String],  // Token, Tile, etc, or its id
+    sceneId: [String] // Default to current scene ID
 }
 ```
 
@@ -32,9 +32,9 @@ This will return any effect(s) that match the given filters. If an object is giv
 
 ```js
 inFilters = {
-    name: String,
-    object: PlaceableObject, // Token, Tile, etc,
-    sceneId: String // Default to current scene ID
+    name: [String],
+    object: [PlaceableObject|String], // Token, Tile, etc, or its id
+    sceneId: [String] // Default to current scene ID
 }
 ```
 
