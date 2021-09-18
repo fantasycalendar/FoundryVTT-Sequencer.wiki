@@ -1,5 +1,6 @@
 ## Table of Contents 
 - [Global Reference](#global-reference)
+- [Show Effect Manager](#show-effect-manager)
 - [Get Effects](#get-effects)
 - [End Effects](#end-effects)
 - [End All Effects](#end-all-effects)
@@ -11,6 +12,19 @@ You can access the global Sequencer Effect Manager through:
 ```js
 Sequencer.EffectManager
 ```
+
+### Show Effect Manager
+
+You can either call this method:
+```js
+Sequencer.EffectManager.show()
+```
+Or press this button
+![Image showing the button to open the Effect Manager](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/effect-viewer-button.jpg)
+
+This will open this UI, where you can end any of your own effects currently playing on the canvas. If you are a GM, you can any effects:
+
+![Image showing Effect Manager UI ](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/effect-viewer-ui.jpg)
 
 ### Get Effects
 
