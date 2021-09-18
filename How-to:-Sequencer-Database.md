@@ -9,7 +9,7 @@
 * [Time ranges within files](#time-ranges-within-files)
 
 ## Method Definitions
-All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
+All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database).
 
 ## Opening the Database Viewer
 
