@@ -2,7 +2,7 @@
     * [Animations](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Animations)
     * [Effects](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects)
     * [Sounds](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds)
-    * [Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods)
+    * [Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
     * [Preloader](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader)
 * Tutorials
     * [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
