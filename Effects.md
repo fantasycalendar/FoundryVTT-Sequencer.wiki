@@ -24,11 +24,14 @@
 - [Base folder](#base-folder)
 - [File](#file)
 - [At location](#at-location)
+- [Attach To](#attach-to)
 - [Rotate Towards](#rotate-towards)
 - [Reach Towards](#reach-towards)
 - [Move Towards](#move-towards)
 - [Move Speed](#move-speed)
 - [Offset](#offset)
+- [Persist](#persist)
+- [Extra End Duration](#extra-end-duration)
 - [Name](#name)
 - [Missed](#missed)
 - [Add override](#add-override)
@@ -55,6 +58,8 @@
 - [Below tokens](#below-tokens)
 - [Below tiles](#below-tiles)
 - [Z-Index](#z-index)
+- [Animate Property](#animate-property)
+- [Loop Property](#loop-property)
 
 ## Generic Methods
 
@@ -275,6 +280,17 @@ A smart method that can take:
 - Direct coordinate on the canvas
 - String reference (see [`.name()`](#name))
 
+### Attach To
+
+`.attachTo(token)` or `.attachTo(template)` or `.attachTo("stored_name")`
+
+This method makes the effect attached to an object. If the object cannot have attached effects, the effect will be created on the canvas.
+
+A smart method that can take:
+- Reference to a token
+- Reference to a template
+- String reference (see [`.name()`](#name))
+
 ### Rotate Towards
 
 `.rotateTowards(token)` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
@@ -318,6 +334,18 @@ Causes the effect to be offset relative to its location based on a given vector.
 A second options parameter can set whether the effect should take the rotation of the target into account.
 
 Default parameters: `{ local: false }`
+
+### Persist
+
+`.persist()` or `.persist(inBool)`
+
+Calling this method will cause the effect to become permanent on the canvas. You can end the effect with the [Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager).
+
+### Extra End Duration
+
+`.persist(inNumber)` or `.persist(500)`
+
+This method only modifies `.persist()`ed effects and causes them to not immediately end, but stick around for the given duration passed to this method.
 
 ### Name
 
@@ -589,3 +617,90 @@ Causes the effect to be played below tiles - you can pass a boolean whether it s
 Sets the z-index of the effect, potentially displaying it on top of or below other effects
 
 **Note:** If you have called [`.belowTokens()`](#below-tokens) or [`.belowTiles()`](#below-tiles), the effect is placed on an entirely different layer, with its own z-index and will be sorted within that layer.
+
+### Animate Property
+
+`.animateProperty(target, propertyName, options)`
+
+Examples: 
+- `.animateProperty("sprite", "position.x", { from: -200, to: 200, duration: 500})`
+- `.animateProperty("sprite", "rotation", { from: 0, to: 360, duration: 1500, ease: "easeInOutCubic"})`
+- `.animateProperty("spriteContainer", "rotation", { from: 0, to: 180, duration: 5000, delay: 500 })`
+
+Animates a property on the target of the animation.
+
+Valid targets are `sprite` (the effect itself) and `spriteContainer` (the effect's container).
+
+Animatable properties are as follows:
+- `sprite`
+    - `position.x`
+    - `position.y`
+    - `rotation` (degrees)
+    - `angle` (radians)
+    - `scale.x`
+    - `scale.y`
+    - `alpha`
+    - `width`
+    - `height`
+    
+
+- `spriteContainer`
+    - `position.x`
+    - `position.y`
+    - `rotation` (degrees)
+    - `angle` (radians)
+
+Default parameters: `{ ease: "linear", delay: 0 }`
+
+Check out what easings are available here: https://easings.net/
+
+### Loop Property
+
+`.loopProperty(target, propertyName, options)`
+
+Examples: 
+- `.loopProperty("sprite", "position.x", { from: -200, to: 200, duration: 500})`
+- `.loopProperty("sprite", "rotation", { from: 0, to: 360, duration: 1500})`
+- `.loopProperty("spriteContainer", "rotation", { from: 0, to: 180, duration: 5000, delay: 500 })`
+- `.loopProperty("spriteContainer", "rotation", { values: [0, -180, 180, -90, 90], duration: 2000, pingPong: true })`
+
+Loops a property between a set of values on the target.
+
+If no `options.loops` are provided, the animation is indefinite (lasts forever).
+
+`options.pingPong` sets whether loop should interpolate to the first value after it reaches the last value, or simply set it to the first value.
+
+`options.values` is an alternative to `options.from` and `options.to` - it must be an array of values to interpolate between.
+
+Valid targets are `sprite` (the effect itself) and `spriteContainer` (the effect's container).
+
+Animatable properties are as follows:
+- `sprite`
+    - `position.x`
+    - `position.y`
+    - `rotation` (degrees)
+    - `angle` (radians)
+    - `scale.x`
+    - `scale.y`
+    - `alpha`
+    - `width`
+    - `height`
+    
+
+- `spriteContainer`
+    - `position.x`
+    - `position.y`
+    - `rotation` (degrees)
+    - `angle` (radians)
+
+Default parameters:
+```js
+{
+    loops: 0,
+    ease: "linear",
+    delay: 0,
+    pingPong: false
+}
+```
+
+Check out what easings are available here: https://easings.net/
