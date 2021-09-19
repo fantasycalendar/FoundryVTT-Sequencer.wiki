@@ -262,9 +262,15 @@ Defines the base folder that will prepend to the file path. This is mainly just 
 
 `.file(string)` or `.file(array)`
 
+- Filepath: `.file("modules/jb2a_patreon/Library/1st_Level/Detect_Magic/DetectMagicCircle_01_Regular_Blue_1200x1200.webm")`
+- Wildcard filepath: `.file("modules/jb2a_patreon/Library/Generic/Portals/Portal_Bright_*_400x400.webm")`
+- Database Path: `.file("jb2a.detect_magic.circle.blue")`
+
 Declares which .webm to be played, but you can also do that when first initializing the effect.
 
 This may also be an array of paths, which will be randomly picked from each time the effect is played.
+
+If the path is a filepath, it may also contain a wildcard, which will cause the Effect to pick randomly between matching filepaths.
 
 In addition, if the effect has been registered on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database), you can reference database files with a dot-notation like so: `your_module_name.effects.generic.explosions`
 
