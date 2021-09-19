@@ -192,9 +192,15 @@ Defines the base folder that will prepend to the file path. This is mainly just 
 
 `.file(string)` or `.file(array)`
 
+- Filepath: `.file("Audio/Soundly_Assets/Combat/Blade/Miss1.wav")`
+- Wildcard filepath: `.file("Audio/NeverWinter_Assets/Effects/Magic/Ice/ImpactHard1.wav")`
+- Database Path: `.file("EffectAudioDB.Blade.hit")`
+
 Declares which sound to be played, but you can also do that when first initializing the sound with `.sound("file/path/here.wav")`
 
 This may also be an array of paths, which will be randomly picked from each time the sound is played.
+
+If the path is a filepath, it may also contain a wildcard, which will cause the Sound to pick randomly between matching filepaths.
 
 In addition, if the sound has been registered on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database), you can reference database files with a dot-notation like so: `your_module_name.sounds.generic.explosions`
 
