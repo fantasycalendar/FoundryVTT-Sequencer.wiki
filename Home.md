@@ -24,6 +24,13 @@
 - [Preload For Clients](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader#preload-for-clients)
 - [Preload](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader#preload)
 
+## [Sequencer Section Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager)
+- [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager#global-reference)
+- [Register Section](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager#register-section)
+- [Key Concepts](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager#key-concepts)
+- [Required Methods](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager#required-methods)
+- [Example Implementation](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager#example-implementation)
+
 ## Sequencer Core Methods
 - [Play](#play)
 - [Sequence](#sequence)
