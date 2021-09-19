@@ -1,4 +1,4 @@
-# Table of Contents 
+# Table of Contents
 ## Core Methods
 - [Global Reference](#global-reference)
 - [Register Entries](#register-entries)
@@ -9,17 +9,17 @@
 You can access the global Sequencer database through:
 
 ```js
-SequencerDatabase
+Sequencer.Database
 ```
 
 ### Register Entries
 
-`SequencerDatabase.registerEntries(moduleName, entries)`
+`Sequencer.Database.registerEntries(moduleName, entries)`
 
 It is recommended this is called in the `ready` hook:
 ```js
 Hooks.on("sequencer.ready", () => {
-    SequencerDatabase.registerEntries("your_module_name", data);
+    Sequencer.Database.registerEntries("your_module_name", data);
 });
 ```
 
@@ -55,7 +55,7 @@ Read more on the [How To Use The Database](https://github.com/fantasycalendar/Fo
 
 ### Get all file entries
 
-`SequencerDatabase.getAllFileEntries(inModule)`
+`Sequencer.Database.getAllFileEntries(inModule)`
 
 Gets all of the files based on the module that registered it.
 
