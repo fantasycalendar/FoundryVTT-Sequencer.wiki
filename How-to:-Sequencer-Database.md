@@ -1,6 +1,7 @@
 # Table of Contents
 
-* [Method Definitions](#method-definitions)
+* [Class Definitions](#class-definitions)
+* [Opening the Database Viewer](#opening-the-database-viewer)
 * [Why does the sequencer need a database?](#why-does-the-sequencer-need-a-database)
 * [How to register your files](#how-to-register-your-files)
 * [Ranged-finding effects](#range-finding-effects)
@@ -8,15 +9,22 @@
 * [No template vs template](#no-template-vs-template)
 * [Time ranges within files](#time-ranges-within-files)
 
-## Method Definitions
-All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database).
+## Class Definitions
+All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
 
 ## Opening the Database Viewer
 
-The database viewer is in alpha, so it doesn't have a lot of features, but you can open it by calling:
+You can open database viewer by calling:
 ```js
-new SequencerDatabaseViewer().render(true)
+Sequencer.DatabaseViewer.show()
 ```
+or by pressing this button:
+
+![Image showing the button to open the Effect Manager](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/database-viewer-button.jpg)
+
+This will open this UI, where you can preview any of the effects in the database by pressing the play button on the far left. The following buttons copy the database path and the filepath, respectively.
+
+![Image showing Effect Manager UI ](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/database-viewer-ui.jpg)
 
 ## Why does the Sequencer need a database?
 
