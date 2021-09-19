@@ -185,4 +185,5 @@ const database = {
             { file: "Music/Sound_Effects/Steps.wav", _timeRange: [360, 480] },
         ]
     }
-}```
+}
+```
