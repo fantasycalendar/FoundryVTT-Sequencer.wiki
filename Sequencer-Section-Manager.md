@@ -15,7 +15,7 @@ Sequencer.SectionManager
 
 ### Register Section
 
-`Sequencer.SectionManager.registerSection(inName, inClass)`
+`Sequencer.SectionManager.registerSection(inModuleName, inName, inClass)`
 
 This registers a class to the Sequencer so that it can be accessed within a `Sequence()` by the name you gave it. So if you register a class with the name of `myCustomSection`, inside of a Sequence you can then do this:
 
@@ -23,6 +23,8 @@ This registers a class to the Sequencer so that it can be accessed within a `Seq
 new Sequence()
      .myCustomSection()
 ```
+
+The reason you need to provide a module name as well is to ensure that we can easily see where errors are arising from, and to ensure conflicts between different modules registering their classes are caught.
 
 ### Key Concepts
 
@@ -85,7 +87,7 @@ class NewSection extends Sequencer.BaseSection{
     }
 }
 
-Sequencer.SectionManager.registerSection("testing", NewSection)
+Sequencer.SectionManager.registerSection("myModule", "testing", NewSection)
 
 new Sequence()
     .testing()
