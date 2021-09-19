@@ -7,6 +7,13 @@
 
 ![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt.gif)
 
+## [Sequencer Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager)
+- [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#global-reference)
+- [Show Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#show-effect-manager)
+- [Get Effects](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#get-effects)
+- [End Effects](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#end-effects)
+- [End All Effects](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#end-all-effects)
+
 ## [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
 - [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database#global-reference)
 - [Register Entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database#register-entries)
