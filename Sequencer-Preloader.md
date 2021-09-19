@@ -13,16 +13,16 @@ Use the preloader with **caution** and **consideration** - not every client can 
 You can access the global Sequencer preloader through:
 
 ```js
-SequencerPreloader
+Sequencer.Preloader
 ```
 
 ### Preload For Clients
 
-`SequencerPreloader.preloadForClients(string|array, showProgressBar=false)`
+`Sequencer.Preloader.preloadForClients(string|array, showProgressBar=false)`
 
-`SequencerPreloader.preloadForClients(file)` or `SequencerPreloader.preloadForClients(array_of_files)`
+`Sequencer.Preloader.preloadForClients(file)` or `Sequencer.Preloader.preloadForClients(array_of_files)`
 
-`SequencerPreloader.preloadForClients(databasePath)` or `SequencerPreloader.preloadForClients(array_of_databasePaths)`
+`Sequencer.Preloader.preloadForClients(databasePath)` or `Sequencer.Preloader.preloadForClients(array_of_databasePaths)`
 
 Causes each connected client (including the caller) to fetch and cache the provided file(s) locally, vastly improving loading speed of those files.
 
@@ -34,7 +34,7 @@ Returns a promise which resolves when every client has preloaded the file(s) pro
 
 ### Preload
 
-`SequencerPreloader.preload(string|array, showProgressBar=false)`
+`Sequencer.Preloader.preload(string|array, showProgressBar=false)`
 
 Similar to the previous method in every way, except that it only preloads the files locally.
 
