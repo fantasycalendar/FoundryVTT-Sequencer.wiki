@@ -55,9 +55,12 @@ inFilters = {
 
 Functionally the same as `getEffects`, except this instead ends any effect(s) that match the given filters.
 
+You can only end effects you created, unless you are a GM.
 
 ### End All Effects
 
 `Sequencer.EffectManager.endEffects(inSceneId)`
 
 This will end _all_ effects on the current scene (if no scene ID is provided), or on the given scene.
+
+This is a GM only method.
