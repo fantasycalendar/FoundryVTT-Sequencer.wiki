@@ -6,7 +6,7 @@ With this guide, we'll be creating the following effect:
 
 For this guide to work, you'll need the following modules installed:
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol/)
-* [Advanced Macros](https://foundryvtt.com/packages/advanced-macros) (or [The Furnace](https://foundryvtt.com/packages/furnace) if you're on 0.7.x with Advanced Macros enabled)
+* [Advanced Macros](https://foundryvtt.com/packages/advanced-macros)
 * [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e)
 
 ## Initial setup
@@ -16,10 +16,6 @@ For this guide to work, you'll need the following modules installed:
 ![MidiQOL workflow settings 1](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img.png)
 
 ![MidiQOL workflow settings 2](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_1.png)
-
-### 0.7.x only - Enable `Advanced Macros ☑️` under The Furnace's settings:
-
-![The Furnace Advanced macros](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_2.png)
 
 # Macro Setup
 
