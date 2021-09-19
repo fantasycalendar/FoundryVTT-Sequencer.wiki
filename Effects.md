@@ -349,7 +349,7 @@ Calling this method will cause the effect to become permanent on the canvas. You
 
 ### Extra End Duration
 
-`.persist(inNumber)` or `.persist(500)`
+`.extraEndDuration(inNumber)` or `.extraEndDuration(500)`
 
 This method only modifies `.persist()`ed effects and causes them to not immediately end, but stick around for the given duration passed to this method.
 
