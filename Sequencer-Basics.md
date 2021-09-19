@@ -76,6 +76,6 @@ new Sequence()
     .sound("path/to/another/sound.wav")
     .play()
 ``` 
-You see how I put `.waitUntilFinished()` further to the right than the rest of the code? That helps me identify that it is affecting the first Sound. You don't have to do this, but it helps you read the code easier.
+You see how I put `.waitUntilFinished()` further to the right than the rest of the code? That helps me identify that it is affecting the first Sound. You don't have to do this, but it helps make the code easier to read.
 
 If you now run this macro, you'll play the first sound, then _wait until it finishes_, and then play the second sound.
