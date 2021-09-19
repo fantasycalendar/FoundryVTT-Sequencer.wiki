@@ -23,7 +23,7 @@ Or press this button
 
 ![Image showing the button to open the Effect Manager](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/effect-viewer-button.jpg)
 
-This will open this UI, where you can end any of your own effects currently playing on the canvas. If you are a GM, you can any effects:
+This will open this UI, where you can end any of your own effects currently playing on the canvas. If you are a GM, you can end any effects:
 
 ![Image showing Effect Manager UI ](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/effect-viewer-ui.jpg)
 
