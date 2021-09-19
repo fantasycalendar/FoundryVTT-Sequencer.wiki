@@ -8,9 +8,9 @@
 ![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt.gif)
 
 ## [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
-- [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods#global-reference)
-- [Register Entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods#register-entries)
-- [Get all file entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods#get-all-entries)
+- [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database#global-reference)
+- [Register Entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database#register-entries)
+- [Get all file entries](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database#get-all-entries)
 
 ## [Sequencer Preloader](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader)
 - [Global Reference](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader#global-reference)
