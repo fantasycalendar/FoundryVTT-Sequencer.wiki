@@ -26,6 +26,31 @@
 
 ## Core Methods
 
+### Sequence
+
+You can start a new Sequence by simply calling:
+```js
+new Sequence()
+```
+Any other methods you call on this will continue to work on the same sequence, like so:
+```js
+new Sequence()
+     .thenDo(function(){
+          console.log("I'm in here.")
+     })
+     .thenDo(function(){
+          console.log("But now, I'm in here!")
+     })
+```
+
+For module developers, by putting your module name in the Sequence like this:
+```js
+new Sequence("myModuleName")
+```
+Means that any errors will show up like this:
+![Sequencer module error example](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/error-example.jpg)
+This will help you and your module's users to get to the bottom of the issue.
+
 ### Play
 
 `.play()`
