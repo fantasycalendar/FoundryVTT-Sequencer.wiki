@@ -15,6 +15,7 @@
 - [Sequencer Section Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager)
 
 ## Sequencer Core Methods
+- [New Sequence](#new-sequence)
 - [Play](#play)
 - [Sequence](#sequence)
 - [Then do](#then-do)
@@ -26,7 +27,7 @@
 
 ## Core Methods
 
-### Sequence
+### New Sequence
 
 You can start a new Sequence by simply calling:
 ```js
