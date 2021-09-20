@@ -60,6 +60,7 @@
 - [Z-Index](#z-index)
 - [Animate Property](#animate-property)
 - [Loop Property](#loop-property)
+- [Filter](#filter)
 
 ## Generic Methods
 
@@ -710,3 +711,16 @@ Default parameters:
 ```
 
 Check out what easings are available here: https://easings.net/
+
+### Filter
+
+`.filter(filterName, inData)`
+
+Examples:
+- `.filter("ColorMatrix", { hue: 100 })`
+- `.filter("Glow", { color: 0xFF0000 })`
+- `.filter("Blur", { blurX: 5, blurY: 10 })`
+
+This method adds a filter to the effect that is playing. Filters are listed here:
+
+https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effect-Filters
