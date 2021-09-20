@@ -49,7 +49,9 @@ For module developers, by putting your module name in the Sequence like this:
 new Sequence("myModuleName")
 ```
 Means that any errors will show up like this:
+
 ![Sequencer module error example](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/error-example.jpg)
+
 This will help you and your module's users to get to the bottom of the issue.
 
 ### Play
