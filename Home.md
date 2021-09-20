@@ -17,7 +17,7 @@
 ## Sequencer Core Methods
 - [New Sequence](#new-sequence)
 - [Play](#play)
-- [Sequence](#sequence)
+- [Add Sequence](#add-sequence)
 - [Then do](#then-do)
 - [Macro](#macro)
 - [Wait](#wait)
@@ -62,9 +62,9 @@ Returns `Promise`
 
 Causes the Sequence to play through all of its sections. Returns a `Promise` which resolves when all sections have played, and returns the Sequence.
 
-### Sequence
+### Add Sequence
 
-`.sequence(inSequence)`
+`.addSequence(inSequence)`
 
 Adds the sections from a given Sequence to this Sequence. This is useful if you have sequences you wish to combine at runtime.
 
