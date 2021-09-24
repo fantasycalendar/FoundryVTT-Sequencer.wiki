@@ -1,4 +1,9 @@
 # Table of Contents
+
+## What is this?
+
+This part of the Sequencer plays animations on objects in the canvas, such as tokens, tiles, etc.
+
 ## Generic Methods
 - [Wait Until Finished](#wait-until-finished)
 - [Async](#async)
