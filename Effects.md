@@ -1,4 +1,9 @@
 # Table of Contents 
+
+## What is this?
+
+This part of the Sequencer makes playing effects on the canvas easy, such as animated .gifs, .webms, and other static images as moving effects and projectiles.
+
 ## Generic Methods
 - [Wait Until Finished](#wait-until-finished)
 - [Async](#async)
