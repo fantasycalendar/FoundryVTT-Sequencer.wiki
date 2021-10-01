@@ -1,4 +1,7 @@
 # Table of Contents
+## What is this?
+This part of the Sequencer makes playing sounds easy, including fading the sound in or out, playing for specific players, etc.
+
 ## Generic Methods
 - [Wait Until Finished](wait-until-finished)
 - [Async](async)
