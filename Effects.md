@@ -37,6 +37,7 @@ This part of the Sequencer makes playing effects on the canvas easy, such as ani
 - [Snap to Grid](#snap-to-grid)
 - [Offset](#offset)
 - [Persist](#persist)
+- [No Loop](#no-loop)
 - [Extra End Duration](#extra-end-duration)
 - [Name](#name)
 - [Missed](#missed)
@@ -68,6 +69,11 @@ This part of the Sequencer makes playing effects on the canvas easy, such as ani
 - [Animate Property](#animate-property)
 - [Loop Property](#loop-property)
 - [Filter](#filter)
+- [Screen Space](#screen-space)
+- [Screen Space Position](#screen-space-position)
+- [Screen Space Anchor](#screen-space-anchor)
+- [Screen Space Scale](#screen-space-scale)
+
 
 ## Generic Methods
 
@@ -376,6 +382,12 @@ Calling this method will cause the effect to become permanent on the canvas. You
 `.extraEndDuration(inNumber)` or `.extraEndDuration(500)`
 
 This method only modifies `.persist()`ed effects and causes them to not immediately end, but stick around for the given duration passed to this method.
+
+### No Loop
+
+`.noLoop(inBool)`
+
+If the effect would loop due to its duration or persistence, this causes it not to, and freezes once its duration is up.
 
 ### Name
 
@@ -759,3 +771,38 @@ Examples:
 This method adds a filter to the effect that is playing. Filters are listed here:
 
 https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effect-Filters
+
+### Screen Space
+
+`.screenSpace()` or `.screenSpace(inBool)`
+
+Causes the effect to be played in screen space instead of world space (where tokens are).
+
+### Screen Space Position
+
+`.screenSpacePosition({ x: 0, y: 0 })`
+
+Positions the effect in a screen space position, offset from its `.screenSpaceAnchor()`.
+
+### Screen Space Anchor
+
+`.screenSpaceAnchor({ x: 1, y: 0.5 })` or `.screenSpaceAnchor(0.5)`
+
+Anchors the effect to the screen (X being 0 means sticking to the left, 1 means sticking to the right side), or uniformly based on a single number in screen space.
+
+### Screen Space Scale
+
+`.screenSpaceScale(inOptions)`
+
+Sets up various properties relating to scale of the effect on the screen. Accepts the following options:
+
+```js
+{
+    x: 1.0,         // Scale on the effect's X scale
+    y: 1.0,         // Scale on the effect's Y scale
+    fitX: false,    // Causes the effect to set its width to fit the width of the screen
+    fitY: false,    // Causes the effect to set its height to fit the height of the screen
+    ratioX: false,  // If Y is scaled, setting this to true will preserve the width/height ratio
+    ratioY: false   // If X is scaled, setting this to true will preserve the height/width ratio
+}
+```
