@@ -26,7 +26,7 @@ This part of the Sequencer plays animations on objects in the canvas, such as to
 - [Teleport To](#teleport-to)
 - [Offset](#offset)
 - [Closest Square](#closest-square)
-- [Snap to Square](#snap-to-square)
+- [Snap to Grid](#snap-to-grid)
 - [Rotate](#rotate)
 - [Rotate In](#rotate-in)
 - [Rotate Out](#rotate-out)
@@ -224,11 +224,11 @@ Causes the movement or teleportation to be offset in the X and/or Y axis
 
 Causes the movement or teleportation to pick the closest non-intersecting square as the target location
 
-### Snap to Square
+### Snap to Grid
 
-`.snapToSquare()` or `.snapToSquare(boolean)`
+`.snapToGrid()` or `.snapToGrid(boolean)`
 
-Causes the final location to be snapped to its square
+Causes the final location to be snapped to the grid
 
 ### Rotate
 
