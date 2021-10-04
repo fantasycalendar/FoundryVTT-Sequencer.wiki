@@ -1,0 +1,79 @@
+# Table of Contents
+
+## What is this?
+
+This page contains information regarding every hook that the Sequencer can fire.
+
+## Table of Contents
+- [Sequencer Ready](#sequencer-ready)
+- [Create Sequencer Sequence](#create-sequencer-sequence)
+- [Ended Sequencer Sequence](#ended-sequencer-sequence)
+- [Pre Create Sequencer Effect](#preCreate-sequencer-effect)
+- [Create Sequencer Effect](#create-sequencer-effect)
+- [Ended Sequencer Effect](#ended-sequencer-effect)
+- [Pre Create Sequencer Sound](#pre-create-sequencer-sound)
+- [Create Sequencer Sound](#create-sequencer-sound)
+- [Ended Sequencer Sound](#ended-sequencer-sound)
+
+### Sequencer Ready
+
+`Hooks.on("sequencerReady", () => {})`
+
+This hook fires when Sequencer has finished setting up and can accept [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database) registrations.
+
+
+### Create Sequencer Sequence
+
+`Hooks.on("createSequencerSequence", () => {})`
+
+This hook fires when a `new Sequence()` is being run.
+
+
+### Ended Sequencer Sequence
+
+`Hooks.on("endedSequencerSequence", () => {})`
+
+This hook fires when a `new Sequence()` has finished running.
+
+
+### Pre Create Sequencer Effect
+
+`Hooks.on("preCreateSequencerEffect", (effectData) => {})`
+
+This hook fires before an [`.effect()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects) section is going to be run. The `effectData` contains all of the evaluated data to be sent to other clients, and their canvases.
+
+
+### Create Sequencer Effect
+
+`Hooks.on("createSequencerEffect", (effectData) => {})`
+
+This hook fires as an [`.effect()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects) has been created on the canvas. The `effectData` contains all of the evaluated data for that effect.
+
+
+### Ended Sequencer Effect
+
+`Hooks.on("endedSequencerEffect", (effectData) => {})`
+
+This hook fires as an [`.effect()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects) has finished playing. The `effectData` contains all of the evaluated data for that effect.
+
+
+### Pre Create Sequencer Sound
+
+`Hooks.on("preCreateSequencerSound", (soundData) => {})`
+
+This hook fires before a [`.sound()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds) section is going to be run. The `soundData` contains all of the evaluated data to be sent to other clients to be played.
+
+
+### Create Sequencer Sound
+
+`Hooks.on("createSequencerSound", (soundData) => {})`
+
+This hook fires as a [`.sound()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds) has been created on the canvas. The `soundData` contains all of the evaluated data for that sound.
+
+
+### Ended Sequencer Sound
+
+`Hooks.on("endedSequencerSound", (soundData) => {})`
+
+This hook fires as an [`.sound()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sounds) has finished playing. The `soundData` contains all of the evaluated data for that sound.
+
