@@ -56,7 +56,7 @@ const database = {
     }
 }
 
-Hooks.on("sequencer.ready", () => {
+Hooks.on("sequencerReady", () => {
     Sequencer.Database.registerEntries("your_module_name", database);
 });
 ```
