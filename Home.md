@@ -60,7 +60,7 @@ This will help you and your module's users to get to the bottom of the issue.
 
 Returns `Promise`
 
-Causes the Sequence to play through all of its sections. Returns a `Promise` which resolves when all sections have played, and returns the Sequence.
+Causes the Sequence to play through all of its sections. Returns a `Promise` which resolves when all sections have played.
 
 ### Add Sequence
 
