@@ -2,18 +2,18 @@
 - [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
 
 ## Tutorials
-- [How To Use The Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database)
 - [Basic Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Basic-Macro)
 
 ![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt.gif)
 
 
 ## Sequencer Related Classes:
+- [Sequencer Hooks](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Hooks)
 - [Sequencer Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager)
-- [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
 - [Sequencer Preloader](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader)
 - [Sequencer Section Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager)
-- [Sequencer Hooks](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Hooks)
+- [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
+- [How To Use The Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database)
 
 ## Sequencer Core Methods
 - [New Sequence](#new-sequence)
