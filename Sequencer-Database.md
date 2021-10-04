@@ -18,7 +18,7 @@ Sequencer.Database
 
 It is recommended this is called in the `ready` hook:
 ```js
-Hooks.on("sequencer.ready", () => {
+Hooks.on("sequencerReady", () => {
     Sequencer.Database.registerEntries("your_module_name", data);
 });
 ```
