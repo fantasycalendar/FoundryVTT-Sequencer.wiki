@@ -34,6 +34,7 @@ This part of the Sequencer makes playing effects on the canvas easy, such as ani
 - [Reach Towards](#reach-towards)
 - [Move Towards](#move-towards)
 - [Move Speed](#move-speed)
+- [Snap to Grid](#snap-to-grid)
 - [Offset](#offset)
 - [Persist](#persist)
 - [Extra End Duration](#extra-end-duration)
@@ -51,6 +52,7 @@ This part of the Sequencer makes playing effects on the canvas easy, such as ani
 - [Scale In](#scale-in)
 - [Scale Out](#scale-out)
 - [Anchor](#anchor)
+- [Sprite Anchor](#sprite-anchor)
 - [Center](#center)
 - [Random offset](#random-offset)
 - [Mirror](#mirror)
@@ -284,6 +286,8 @@ We recommend users and creators alike read the documentation on the [Sequencer d
 
 ### At location
 
+`.atLocation(object|string, object)`
+
 `.atLocation(token)` or `.atLocation(template)` or `.atLocation("stored_name")` or `.atLocation({ x: 0, y: 0 })`
 
 A smart method that can take:
@@ -291,6 +295,9 @@ A smart method that can take:
 - Reference to a template
 - Direct coordinate on the canvas
 - String reference (see [`.name()`](#name))
+
+Also supports a second options object that accepts:
+- `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
 
 ### Attach To
 
@@ -311,9 +318,14 @@ Causes the effect to be rotated towards the given token, template, coordinates, 
 
 ### Reach Towards
 
+`.atLocation(object|string, object)`
+
 `.reachTowards(token)` or `.reachTowards(template)` or `.reachTowards("stored_name")` or `.reachTowards({ x: 0, y: 0 })`
 
 Causes the effect to be rotated **and stretched** towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to reach the target.
+
+Also supports a second options object that accepts:
+- `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
 
 ### Move Towards
 
@@ -334,6 +346,12 @@ Check out what easings are available here: https://easings.net/
 `.moveSpeed(500)`
 
 Sets the speed of the effect if [`.moveTowards()`](#move-towards) has been called
+
+### Snap to Grid
+
+`.snapToGrid()` or `.snapToGrid(boolean)`
+
+Causes the effect's location (or target location, if using `.reachTowards()` or `.moveTowards()`) be snapped to the grid.
 
 ### Offset
 
@@ -514,11 +532,23 @@ Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
 
+### Scale to Object
+
+`.scaleToObject()` or `.scaleToObject(1.5)`
+
+Causes the effect to be scaled to the target object's dimensions. An optional number parameter can be given to the method, causing the effect to also scale uniformly (1.5 meaning 150% of the target object's dimensions).
+
 ### Anchor
 
 `.anchor({ x: 0.5, y: 0.5 })` or `.anchor(0.5)`
 
-Anchors the sprite according to the given x and y coordinates, or uniformly based on a single number.
+Anchors the sprite's container according to the given x and y coordinates, or uniformly based on a single number.
+
+### Sprite Anchor
+
+`.spriteAnchor({ x: 0.5, y: 0.5 })` or `.spriteAnchor(0.5)`
+
+Anchors the sprite itself according to the given x and y coordinates, or uniformly based on a single number. This happens within its container.
 
 ### Center
 
