@@ -15,7 +15,7 @@
     hue: 0,          // Number, in degrees
     brightness: 1,   // Number, value of the brightness (0-1, where 0 is black)
     contrast: 1,     // Number, value of the contrast (0-1)
-    saturate: 0      // Number, value of the saturation amount (0-1)
+    saturate: 0      // Number, value of the saturation amount, negative numbers cause it to become desaturated (-1 - 1)
 }
 ```
 
