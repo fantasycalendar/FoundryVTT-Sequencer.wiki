@@ -63,9 +63,21 @@ If you open it up, you'll see a whole lot more stuff:
 
 As you can see, all of these are very useful to help us determine the who, what, when, and where!
 
-## Using the args
+## Creating The Macro
 
-### The caster
+**Steps:**
+1. [Determine the caster](#1-determine-the-caster)
+2. [Start on the Sequence](#2-start-on-the-sequence)
+3. [Add the Effect](#3-add-the-effect)
+4. [Add the file path](#4-add-the-file-path)
+5. [Choose the location](#5-choose-the-location)
+6. [Determine the target](#6-determine-the-target)
+7. [Setting up the effect to be able to miss](#7-setting-up-the-effect-to-be-able-to-miss)
+8. [Play the effect](#8-play-the-effect)
+
+<hr/>
+
+### 1. Determine the caster
 
 To get the token who used the item, you just need to:
 
@@ -75,11 +87,9 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 
 `args[0].tokenId` is the ID of the token that used the item, and we can get it from the canvas with `canvas.tokens.get`.
 
-### The target
+<hr/>
 
-The token that is the target of the item is found through `args[0].targets[0]`.
-
-### The Sequence
+### 2. Start on the Sequence
 
 So, we've got the two parts to our macro that we need to play an effect between them, so let's make that happen.
 
@@ -93,6 +103,8 @@ new Sequence()
 
 <hr/>
 
+### 3. Add the Effect
+
 Then add an effect to it:
 
 ```js
@@ -103,6 +115,8 @@ new Sequence()
 ```
 
 <hr/>
+
+### 4. Add the file path
 
 Let's add the Fire Bolt path to the effect - your effect might be located somewhere else, so make sure the file exists:
 
@@ -140,6 +154,8 @@ new Sequence()
 
 <hr/>
 
+### 5. Choose the location
+
 Now, let's make it play from the token who used the item:
 
 ```js
@@ -153,9 +169,11 @@ new Sequence()
 
 <hr/>
 
-Then, let's make the effect **reach** towards the target:
+### 6. Determine the target
 
-(*Note:* the reason why we're using reach towards here is because JB2A's projectiles already move towards the target inside the animation itself)
+The target can be found in the `args` structure again, under `args[0].targets[0]`.
+
+Then, let's make the effect **reach** towards the target:
 
 ```js
 let tokenD = canvas.tokens.get(args[0].tokenId);
@@ -167,7 +185,11 @@ new Sequence()
         .reachTowards(args[0].targets[0])
 ```
 
+(*Note:* the reason why we're using reach towards here is because JB2A's projectiles already move towards the target inside the animation itself)
+
 <hr/>
+
+### 7. Setting up the effect to be able to miss
 
 But what if the attack missed?! No worries, the Sequencer can handle that. Just add `.missed(args[0].hitTargets.length === 0)` to it.
 
@@ -187,6 +209,8 @@ new Sequence()
 ```
 
 <hr/>
+
+### 8. Play the effect
 
 Now, you just need to finish off with `.play()`!
 
