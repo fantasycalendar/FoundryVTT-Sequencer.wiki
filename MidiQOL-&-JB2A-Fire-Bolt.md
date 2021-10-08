@@ -91,9 +91,7 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 
 ### 2. Start on the Sequence
 
-So, we've got the two parts to our macro that we need to play an effect between them, so let's make that happen.
-
-First, start by creating a new sequence:
+Start by creating a new sequence:
 
 ```js
 let tokenD = canvas.tokens.get(args[0].tokenId);
