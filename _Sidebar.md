@@ -16,5 +16,5 @@
     * Tutorials
         * [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
         * [How to: Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database)
-        * [Basic Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Basic-Macro)
+        * [MidiQOL & JB2A Fire Bolt](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/MidiQOL-&-JB2A-Fire-Bolt)
         * [Core Sequencer Idea](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Core-Sequencer-Idea)
