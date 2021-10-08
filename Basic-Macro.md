@@ -1,4 +1,4 @@
-# How to use the Sequencer in 5E macros
+## End Result
 
 With this guide, we'll be creating the following effect:
 
