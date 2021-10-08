@@ -104,7 +104,7 @@ new Sequence()
 
 <hr/>
 
-Let's add the Fire Bolt filepath to the effect - your effect might be located somewhere else, so make sure the file exists:
+Let's add the Fire Bolt path to the effect - your effect might be located somewhere else, so make sure the file exists:
 
 ```js
 let tokenD = canvas.tokens.get(args[0].tokenId);
@@ -112,6 +112,30 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 new Sequence()
     .effect()
         .file("modules/JB2A_DnD5e-0.2.1/Library/Cantrip/Fire_Bolt/FireBolt_01_Regular_Orange_30ft_1600x400.webm")
+```
+
+However, if you want to get fancy you can instead use the **Sequencer Database path** instead. You can get the Database Path to the firebolt by simply clicking on this button:
+
+![Sequencer Database button](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/database-viewer-button.jpg)
+
+If you search for `fire_bolt` in that, you'll see this:
+
+![Sequencer Database UI](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/tutorial-database-viewer-ui.jpg)
+
+Simply click on the `Database` button, and you'll have copied the **Sequencer Database path** to the effect.
+
+Paste that into the `.file()` section, so it looks like this:
+
+`.file("jb2a.fire_bolt.orange.05ft")`
+
+But, remove the `.xxft` ending to the path, and **Sequencer will automagically find the best range!** So, after this, your macro will look like this:
+
+```js
+let tokenD = canvas.tokens.get(args[0].tokenId);
+
+new Sequence()
+    .effect()
+        .file("jb2a.fire_bolt.orange")
 ```
 
 <hr/>
@@ -123,7 +147,7 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 
 new Sequence()
     .effect()
-        .file("modules/JB2A_DnD5e-0.2.1/Library/Cantrip/Fire_Bolt/FireBolt_01_Regular_Orange_30ft_1600x400.webm")
+        .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
 ```
 
@@ -138,24 +162,9 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 
 new Sequence()
     .effect()
-        .file("modules/JB2A_DnD5e-0.2.1/Library/Cantrip/Fire_Bolt/FireBolt_01_Regular_Orange_30ft_1600x400.webm")
+        .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
         .reachTowards(args[0].targets[0])
-```
-
-<hr/>
-
-JB2A has specific margins and padding on their effects, but the Sequencer has direct support for that, so just add `.JB2A()` to the macro:
-
-```js
-let tokenD = canvas.tokens.get(args[0].tokenId);
-
-new Sequence()
-    .effect()
-        .file("modules/JB2A_DnD5e-0.2.1/Library/Cantrip/Fire_Bolt/FireBolt_01_Regular_Orange_30ft_1600x400.webm")
-        .atLocation(tokenD)
-        .reachTowards(args[0].targets[0])
-        .JB2A()
 ```
 
 <hr/>
@@ -171,10 +180,9 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 
 new Sequence()
     .effect()
-        .file("modules/JB2A_DnD5e-0.2.1/Library/Cantrip/Fire_Bolt/FireBolt_01_Regular_Orange_30ft_1600x400.webm")
+        .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
         .reachTowards(args[0].targets[0])
-        .JB2A()
         .missed(args[0].hitTargets.length === 0)
 ```
 
@@ -187,10 +195,9 @@ let tokenD = canvas.tokens.get(args[0].tokenId);
 
 new Sequence()
     .effect()
-        .file("modules/JB2A_DnD5e-0.2.1/Library/Cantrip/Fire_Bolt/FireBolt_01_Regular_Orange_30ft_1600x400.webm")
+        .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
         .reachTowards(args[0].targets[0])
-        .JB2A()
         .missed(args[0].hitTargets.length === 0)
     .play()
 ```
