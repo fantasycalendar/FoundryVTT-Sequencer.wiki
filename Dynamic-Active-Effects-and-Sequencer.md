@@ -1,1 +1,0 @@
-# Dynamic Active Effects and Sequencer
