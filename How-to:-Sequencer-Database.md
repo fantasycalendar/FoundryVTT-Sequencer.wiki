@@ -9,8 +9,6 @@
 * [No template vs template](#no-template-vs-template)
 * [Time ranges within files](#time-ranges-within-files)
 
-## This page is for developers specifically
-
 ## Class Definitions
 All of the methods are listed in the [Sequencer Database methods wiki article](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database-Methods).
 
