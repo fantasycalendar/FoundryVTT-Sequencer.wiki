@@ -27,17 +27,17 @@ As you can see, the dynamic active effect ends at the end of the caster's next t
 Similar to the [Fire Bolt tutorial](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/MidiQOL-%26-JB2A-Fire-Bolt), we'll be using the `args` parameter given to the macro by Advanced Macros. Read that tutorial to get an understanding of what that means.
 
 **Steps:**
-1. [If starting or ending](1-If-starting-or-ending)
-2. [Determine the caster](2-Determine-the-caster)
-3. [Start on the Sequence](3-Start-on-the-Sequence)
-4. [Attach the effect to the caster](4-Attach-the-effect-to-the-caster)
-5. [Scale and wait to finish](5-Scale-and-wait-to-finish)
-6. [Create the looping effect](6-Create-the-looping-effect)
-7. [Persist and name the looping effect](7-Persist-and-name-the-looping-effect)
-8. [Fading in and out](8-Fading-in-and-out)
-9. [Extra end duration and play](9-Extra-end-duration-and-play)
-10. [End the looping effect](10-End-the-looping-effect)
-11. [Play the outro](11-Play-the-outro)
+1. [If starting or ending](#1-If-starting-or-ending)
+2. [Determine the caster](#2-Determine-the-caster)
+3. [Start on the Sequence](#3-Start-on-the-Sequence)
+4. [Attach the effect to the caster](#4-Attach-the-effect-to-the-caster)
+5. [Scale and wait to finish](#5-Scale-and-wait-to-finish)
+6. [Create the looping effect](#6-Create-the-looping-effect)
+7. [Persist and name the looping effect](#7-Persist-and-name-the-looping-effect)
+8. [Fading in and out](#8-Fading-in-and-out)
+9. [Extra end duration and play](#9-Extra-end-duration-and-play)
+10. [End the looping effect](#10-End-the-looping-effect)
+11. [Play the outro](#11-Play-the-outro)
 
 <hr/>
 
