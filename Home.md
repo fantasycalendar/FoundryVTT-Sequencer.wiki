@@ -7,6 +7,7 @@
 
 ## Macro Tutorials
 - [MidiQOL & JB2A Fire Bolt](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/MidiQOL-&-JB2A-Fire-Bolt)
+- [Dynamic Active Effects & JB2A Shield](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Dynamic-Active-Effects-&-Shield)
 
 ## Sequencer Related Classes:
 - [Sequencer Hooks](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Hooks)
