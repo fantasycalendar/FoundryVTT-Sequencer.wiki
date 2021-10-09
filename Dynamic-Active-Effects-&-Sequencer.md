@@ -350,6 +350,6 @@ if(args[0] === "off"){
 }
 ```
 
-## Now target a token, cast the spell (DO NOT CLICK THE MACRO), and ta-da! You have Shield!
+## Now cast the spell (DO NOT CLICK THE MACRO), and ta-da! You have Shield!
 
 ![Shield spell being cast and expiring with animations](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/shield.gif)
