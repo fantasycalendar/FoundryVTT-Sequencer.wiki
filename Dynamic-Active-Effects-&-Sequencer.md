@@ -299,35 +299,29 @@ if(args[0] === "off"){
 }
 ```
 
+As you can see, we tell it to end the effect with the `name` of `Shield-${tokenD.id}` (which we set before) on the `tokenD`. This means we are 100% sure we're ending the right effect!
 
+<hr/>
 
+### 9. Play the outro
 
+By this point, you should be able to understand how the Sequence and effects fit together, so I'll just show you what it looks like:
 
-By this point, you should be able to understand how the Sequence and effects fit together,
-
-
-
-
-
-
-
-
-const lastArg = args[args.length - 1];
-
-let tokenD = canvas.tokens.get(lastArg.tokenId);
+```js
+let tokenD = canvas.tokens.get(args[1].tokenId);
 
 if(args[0] === "on"){
+     // If the dynamic active effect started
     new Sequence()
         .effect()
             .file("jb2a.shield.01.intro.blue")
-            .name(`Shield-${tokenD.id}`)
-            .scale(0.5)
             .attachTo(tokenD)
-            .waitUntilFinished(-500)   
+            .scale(0.5)
+            .waitUntilFinished(-500)
         .effect()
             .file("jb2a.shield.01.loop.blue")
-            .scale(0.5)
             .attachTo(tokenD)
+            .scale(0.5)
             .persist()
             .name(`Shield-${tokenD.id}`)
             .fadeIn(300)
@@ -337,6 +331,8 @@ if(args[0] === "on"){
 }
 
 if(args[0] === "off"){
+    // If the dynamic active effect ended
+    Sequencer.EffectManager.endEffects({ name: `Shield-${tokenD.id}`, object: tokenD });
 
     new Sequence()
         .effect()
@@ -344,7 +340,9 @@ if(args[0] === "off"){
             .scale(0.5)
             .attachTo(tokenD)
         .play()
-
-    Sequencer.EffectManager.endEffects({ name: `Shield-${tokenD.id}`, object: tokenD });
-
 }
+```
+
+## Now target a token, cast the spell (DO NOT CLICK THE MACRO), and ta-da! You have Shield!
+
+![Shield spell being cast and expiring with animations](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/shield.gif)
