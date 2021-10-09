@@ -27,10 +27,17 @@ As you can see, the dynamic active effect ends at the end of the caster's next t
 Similar to the [Fire Bolt tutorial](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/MidiQOL-%26-JB2A-Fire-Bolt), we'll be using the `args` parameter given to the macro by Advanced Macros. Read that tutorial to get an understanding of what that means.
 
 **Steps:**
-1. [If starting or ending](#1-if-starting-or-ending)
-2. [Determine the caster](#2-determine-the-caster)
-3. [Start on the Sequence](#3-start-on-the-sequence)
-4. [Attach the effect to the caster](#4-attach-the-effect-to-the-caster)
+1. [If starting or ending](1-If-starting-or-ending)
+2. [Determine the caster](2-Determine-the-caster)
+3. [Start on the Sequence](3-Start-on-the-Sequence)
+4. [Attach the effect to the caster](4-Attach-the-effect-to-the-caster)
+5. [Scale and wait to finish](5-Scale-and-wait-to-finish)
+6. [Create the looping effect](6-Create-the-looping-effect)
+7. [Persist and name the looping effect](7-Persist-and-name-the-looping-effect)
+8. [Fading in and out](8-Fading-in-and-out)
+9. [Extra end duration and play](9-Extra-end-duration-and-play)
+10. [End the looping effect](10-End-the-looping-effect)
+11. [Play the outro](11-Play-the-outro)
 
 <hr/>
 
@@ -230,7 +237,7 @@ if(args[0] === "off"){
 
 <hr/>
 
-### 8. Extra end duration and play
+### 9. Extra end duration and play
 
 Last, but not least, we need to give the loop effect `extraEndDuration`. That means that when the effect ends, the sequence will wait a bit longer before making the loop effect end. This gives us a bit more time to prepare for the effect disappearing when we want to play the **outro** effect (more on that later.
 
@@ -264,7 +271,7 @@ if(args[0] === "off"){
 
 <hr/>
 
-### 9. End the looping effect
+### 10. End the looping effect
 
 When the dynamic active effect ends, it will call the macro again, but set `args[0]` to `off`, meaning only the last part of the macro runs.
 
@@ -303,7 +310,7 @@ As you can see, we tell it to end the effect with the `name` of `Shield-${tokenD
 
 <hr/>
 
-### 9. Play the outro
+### 11. Play the outro
 
 By this point, you should be able to understand how the Sequence and effects fit together, so I'll just show you what it looks like:
 
