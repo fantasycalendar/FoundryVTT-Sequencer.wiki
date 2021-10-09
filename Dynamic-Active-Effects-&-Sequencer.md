@@ -6,7 +6,7 @@ With this guide, we'll be creating the following effect:
 
 For this guide to work, you'll need the following modules installed:
 * [Times Up](https://foundryvtt.com/packages/times-up/)
-* [Dynamic Active Effects](https://foundryvtt.com/packages/dynamic-active-effects)
+* [Dynamic Active Effects](https://foundryvtt.com/packages/dae)
 * [Advanced Macros](https://foundryvtt.com/packages/advanced-macros)
 * [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e)
 
