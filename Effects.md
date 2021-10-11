@@ -6,7 +6,7 @@ This part of the Sequencer makes playing visual effects on the canvas easy, such
 
 ## How do I use this?
 
-When creating an animation section, you can assemble these methods like this:
+When creating an effect section, you can assemble these methods like this:
 ```js
 new Sequence()
     .effect()
