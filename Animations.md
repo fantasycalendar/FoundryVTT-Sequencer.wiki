@@ -2,7 +2,7 @@
 
 ## What is this?
 
-This part of the Sequencer plays animations on objects (such as tokens, tiles, etc) on the canvas, such as moving tokens, teleporting them, hiding them, fading them out, etc.
+This part of the Sequencer acts **on** objects in the scene, such as tokens, tiles, etc, and it can do things like moving tokens, teleporting them, hiding them, fading them out, etc.
 
 ## How do I use this?
 
