@@ -2,6 +2,18 @@
 ## What is this?
 This part of the Sequencer makes playing sounds easy, including fading the sound in or out, playing for specific players, etc.
 
+## How do I use this?
+
+When creating a sound section, you can assemble these methods like this:
+```js
+new Sequence()
+    .sound()
+        .file("Music/Sound_Effects/Phoenix_Cry.wav")
+        .fadeInAudio(500)
+        .fadeOutAudio(500)
+    .play()
+```
+
 ## Generic Methods
 - [Wait Until Finished](wait-until-finished)
 - [Async](async)
