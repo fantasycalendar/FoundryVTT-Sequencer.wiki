@@ -59,7 +59,7 @@ You can only end effects you created, unless you are a GM.
 
 ### End All Effects
 
-`Sequencer.EffectManager.endEffects(inSceneId)`
+`Sequencer.EffectManager.endAllEffects(inSceneId)`
 
 This will end _all_ effects on the current scene (if no scene ID is provided), or on the given scene.
 
