@@ -4,6 +4,18 @@
 
 This part of the Sequencer plays animations on objects in the canvas, such as tokens, tiles, etc.
 
+## How do I use this?
+
+When creating an animation section, you can assemble these methods like this:
+```js
+new Sequence()
+    .animation()
+        .on(token)
+        .fadeIn(500)
+        .teleportTo({ x: 100, y: 0 })
+    .play()
+```
+
 ## Generic Methods
 - [Wait Until Finished](#wait-until-finished)
 - [Async](#async)
