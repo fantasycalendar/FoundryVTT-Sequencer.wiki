@@ -2,7 +2,20 @@
 
 ## What is this?
 
-This part of the Sequencer makes playing effects on the canvas easy, such as animated .gifs, .webms, and other static images as moving effects and projectiles.
+This part of the Sequencer makes playing visual effects on the canvas easy, such as animated .gifs, .webms, and other static images as moving effects and projectiles.
+
+## How do I use this?
+
+When creating an animation section, you can assemble these methods like this:
+```js
+new Sequence()
+    .effect()
+        .atLocation(token)
+        .file("modules/jb2a_patreon/Library/Generic/Healing/HealingAbility_01_Blue_200x200.webm")
+        .fadeIn(500)
+        .fadeOut(500)
+    .play()
+```
 
 ## Generic Methods
 - [Wait Until Finished](#wait-until-finished)
