@@ -41,6 +41,7 @@ new Sequence()
 ## Effect Methods
 - [Base folder](#base-folder)
 - [File](#file)
+- [From](#from)
 - [At location](#at-location)
 - [Attach To](#attach-to)
 - [Rotate Towards](#rotate-towards)
@@ -86,6 +87,7 @@ new Sequence()
 - [Screen Space Position](#screen-space-position)
 - [Screen Space Anchor](#screen-space-anchor)
 - [Screen Space Scale](#screen-space-scale)
+- [Text](#text)
 
 
 ## Generic Methods
@@ -127,7 +129,7 @@ Causes the effect not play, and skip all delays, repetitions, waits, etc. If you
 Below is an example of a function used in this method, which would cause this effect or sound to only be played about 50% of the time.
 ```js
 .playIf(() => {
-	return Math.random() < 0.5;
+    return Math.random() < 0.5;
 })
 ```
 
@@ -303,9 +305,18 @@ In addition, if the effect has been registered on the [Sequencer database](https
 
 We recommend users and creators alike read the documentation on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database).
 
+### From
+
+`.from(token|tile, pptions)`
+
+Create an effect based on the given object, effectively copying the object as an effect. Useful when you want to do some effect magic on tokens or tiles. When used with a token or a tile, the effect will be placed at the exact same place as the object.
+
+Also supports a second options object that accepts:
+- `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+
 ### At location
 
-`.atLocation(object|string, object)`
+`.atLocation(object|string, options)`
 
 `.atLocation(token)` or `.atLocation(template)` or `.atLocation("stored_name")` or `.atLocation({ x: 0, y: 0 })`
 
@@ -337,7 +348,7 @@ Causes the effect to be rotated towards the given token, template, coordinates, 
 
 ### Reach Towards
 
-`.atLocation(object|string, object)`
+`.atLocation(object|string, options)`
 
 `.reachTowards(token)` or `.reachTowards(template)` or `.reachTowards("stored_name")` or `.reachTowards({ x: 0, y: 0 })`
 
@@ -348,7 +359,7 @@ Also supports a second options object that accepts:
 
 ### Move Towards
 
-`.moveTowards(object, options={})`
+`.moveTowards(object, options)`
 
 `.moveTowards(Token)` or `.moveTowards(Template)` or `.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
 
@@ -819,3 +830,11 @@ Sets up various properties relating to scale of the effect on the screen. Accept
     ratioY: false   // If X is scaled, setting this to true will preserve the height/width ratio
 }
 ```
+
+### Text
+
+`.text(text, options)`
+
+Creates a text element, attached to the sprite. The options for the text are available here: 
+
+https://pixijs.io/pixi-text-style/
