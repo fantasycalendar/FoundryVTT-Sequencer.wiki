@@ -307,7 +307,7 @@ We recommend users and creators alike read the documentation on the [Sequencer d
 
 ### From
 
-`.from(token|tile, pptions)`
+`.from(token|tile, options)`
 
 Create an effect based on the given object, effectively copying the object as an effect. Useful when you want to do some effect magic on tokens or tiles. When used with a token or a tile, the effect will be placed at the exact same place as the object.
 
