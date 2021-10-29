@@ -26,7 +26,7 @@ This hook fires when Sequencer has finished setting up and can accept [Sequencer
 
 `Hooks.on("createSequencerSequence", () => {})`
 
-This hook fires when a `new Sequence()` is being run.
+This hook fires when a `new Sequence()` is being `.play()`ed.
 
 
 ### Ended Sequencer Sequence
