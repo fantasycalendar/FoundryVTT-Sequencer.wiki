@@ -6,6 +6,7 @@ This page contains information regarding every hook that the Sequencer can fire.
 
 ## Table of Contents
 - [Sequencer Ready](#sequencer-ready)
+- [Sequencer Effect Manager Ready](#sequencer-effect-manager-ready)
 - [Create Sequencer Sequence](#create-sequencer-sequence)
 - [Ended Sequencer Sequence](#ended-sequencer-sequence)
 - [Pre Create Sequencer Effect](#preCreate-sequencer-effect)
@@ -21,6 +22,11 @@ This page contains information regarding every hook that the Sequencer can fire.
 
 This hook fires when Sequencer has finished setting up and can accept [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database) registrations.
 
+### Sequencer Effect Manager Ready 
+
+`Hooks.on("sequencerEffectManagerReady", () => {})`
+
+This hooks fires when every effect has been set up on the scene that's currently loaded.
 
 ### Create Sequencer Sequence
 
