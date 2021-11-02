@@ -3,6 +3,7 @@
 - [Global Reference](#global-reference)
 - [Register Entries](#register-entries)
 - [Get all file entries](#get-all-entries)
+- [Validate Entries](#validate-entries)
 
 ### Global Reference
 
@@ -53,6 +54,26 @@ The structure can be in any form you want, as long as it eventually ends up at a
 
 Read more on the [How To Use The Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database) article.
 
+### Get Paths Under
+
+`Sequencer.Database.getPathsUnder(inDatabasePath)`
+
+This method will get all of the keys under a given path. If you have a database like this:
+
+
+```js
+const database = {
+    effects: {
+        lasershot: {
+            red: [...],
+            blue: [...]
+        }
+    }
+}
+```
+
+Doing `Sequencer.Database.getPathsUnder("my_module_name.effects.lasershot")`, it will return an array like this: `["red", "blue"]`
+
 ### Get all file entries
 
 `Sequencer.Database.getAllFileEntries(inModule)`
@@ -60,3 +81,10 @@ Read more on the [How To Use The Database](https://github.com/fantasycalendar/Fo
 Gets all of the files based on the module that registered it.
 
 Returns a list of strings.
+
+### Validate Entries 
+
+`Sequencer.Database.validateEntries(inModule)`
+
+This goes through each of the registered entries under a module name and checks if the paths exist and are spelled correctly.
+
