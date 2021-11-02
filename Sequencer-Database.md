@@ -2,6 +2,7 @@
 ## Core Methods
 - [Global Reference](#global-reference)
 - [Register Entries](#register-entries)
+- [Get Paths Under](#get-paths-under)
 - [Get all file entries](#get-all-entries)
 - [Validate Entries](#validate-entries)
 
