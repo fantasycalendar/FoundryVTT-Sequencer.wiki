@@ -239,7 +239,7 @@ if(args[0] === "off"){
 
 ### 9. Extra end duration and play
 
-Last, but not least, we need to give the loop effect `extraEndDuration`. That means that when the effect ends, the sequence will wait a bit longer before making the loop effect end. This gives us a bit more time to prepare for the effect disappearing when we want to play the **outro** effect (more on that later.
+Last, but not least, we need to give the loop effect `extraEndDuration`. That means that when the effect ends, the sequence will wait a bit longer before making the loop effect end. This gives us a bit more time to prepare for the effect disappearing when we want to play the **outro** effect (more on that later).
 
 ```js
 let tokenD = canvas.tokens.get(args[1].tokenId);
