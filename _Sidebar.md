@@ -9,6 +9,7 @@
         * [Wait](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki#wait)
     * Related Classes
         * [Hooks](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Hooks)
+        * [Player](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Player)
         * [Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager)
         * [Preloader](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader)
         * [Section Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager)
