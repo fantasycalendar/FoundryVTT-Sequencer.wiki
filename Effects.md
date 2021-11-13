@@ -623,11 +623,11 @@ This is applied at the end of all the other scaling effects, including [`.reachT
 
 ### Randomize mirror
 
-`.randomizeMirrorX()`
+`.randomizeMirrorX()` or `.randomizeMirrorX(bool)`
 
-`.randomizeMirrorY()`
+`.randomizeMirrorY()` or `.randomizeMirrorY(bool)`
 
-Causes the sprite to have a randomized flipped X or Y scale (if the scale on that axis was 1, it can become 1 or -1, effectively mirroring the sprite).
+Causes the sprite to have a randomized flipped X or Y scale (if the scale on that axis was 1, it can become 1 or -1, effectively mirroring the sprite). You can also pass a boolean to set whether it should be mirrored.
 
 This is applied at the end of all the other scaling effects, including [`.reachTowards()`](#reach-towards) and [`.scale()`](#scale).
 
