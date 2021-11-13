@@ -50,6 +50,7 @@ new Sequence()
 - [Move Speed](#move-speed)
 - [Snap to Grid](#snap-to-grid)
 - [Offset](#offset)
+- [Sprite Offset](#sprite-offset)
 - [Persist](#persist)
 - [No Loop](#no-loop)
 - [Extra End Duration](#extra-end-duration)
@@ -394,6 +395,14 @@ Causes the effect to be offset relative to its location based on a given vector.
 A second options parameter can set whether the effect should take the rotation of the target into account.
 
 Default parameters: `{ local: false }`
+
+### Sprite Offset
+
+`.spriteOffset(inOffset)`
+
+`.spriteOffset({ x: 100, y: -50 })` or `.spriteOffset({ y: 500 })`
+
+Similar to `.offset()`, but this causes the effect's **sprite** to be offset relative to its container based on a given vector.
 
 ### Persist
 
