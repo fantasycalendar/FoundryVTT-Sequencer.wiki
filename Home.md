@@ -5,7 +5,7 @@
 # If you are new to the Sequencer, please read this guide:
 - [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
 
-## Macro Tutorials
+## Advanced Macro Tutorials
 - [MidiQOL & JB2A Fire Bolt](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/MidiQOL-&-JB2A-Fire-Bolt)
 - [Dynamic Active Effects & JB2A Shield](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Dynamic-Active-Effects-&-JB2A-Shield)
 
