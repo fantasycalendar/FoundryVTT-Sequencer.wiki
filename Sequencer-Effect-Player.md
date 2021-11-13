@@ -28,7 +28,7 @@ This will open this UI, where you can begin to play effects on the canvas. This 
 
 ### Playing Effects
 
-When you have activated the Sequencer Layer by pressing the button described above, you can click and dragon the canvas, and as you see, you'll have a cursor like this:
+When you have activated the Sequencer Layer by pressing the button described above, you can click and drag on the canvas and you'll get a cursor like this:
 
 ![Image showing Effect Player UI](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/effect-player-cursor.jpg)
 
