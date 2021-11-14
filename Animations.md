@@ -42,6 +42,7 @@ new Sequence()
 - [Rotate](#rotate)
 - [Rotate In](#rotate-in)
 - [Rotate Out](#rotate-out)
+- [Tint](#tint)
 
 ## Generic Methods
 
@@ -283,3 +284,13 @@ A third options parameter can set the ease of the rotation, and a delay before i
 Default parameters: `{ ease: "linear", delay: 0 }`
 
 Check out what easings are available here: https://easings.net/
+
+### Tint
+
+`.tint()` or `.tint(hexadecimal)` or `.tint(decimal)`
+
+Examples:
+- `.tint("#FF0000")` - Red tint
+- `.tint(0x0000FF)` - Blue tint
+
+This method tints the token or tile with the given color. Supplying no parameter will reset the tint to nothing.
