@@ -84,6 +84,7 @@ new Sequence()
 - [Animate Property](#animate-property)
 - [Loop Property](#loop-property)
 - [Filter](#filter)
+- [Tint](#tint)
 - [Screen Space](#screen-space)
 - [Screen Space Position](#screen-space-position)
 - [Screen Space Anchor](#screen-space-anchor)
@@ -804,6 +805,16 @@ Examples:
 This method adds a filter to the effect that is playing. Filters are listed here:
 
 https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effect-Filters
+
+### Tint
+
+`.tint()` or `.tint(hexadecimal)` or `.tint(decimal)`
+
+Examples:
+- `.tint("#FF0000")` - Red tint
+- `.tint(0x0000FF)` - Blue tint
+
+This method tints the effect with the given color. Supplying no parameter will apply no tint.
 
 ### Screen Space
 
