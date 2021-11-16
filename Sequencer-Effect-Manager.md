@@ -35,7 +35,7 @@ This will open this UI, where you can end any of your own effects currently play
 inFilters = {
     name: [String], // From the .name() method on effects
     object: [PlaceableObject|String],  // Token, Tile, etc, or its id
-    sceneId: [String] // Default to current scene ID,
+    sceneId: [String], // Default to current scene ID
     origin: [String] // From the .origin() method on effects
 }
 ```
@@ -50,7 +50,7 @@ This will return any effect(s) that match the given filters. If an object is giv
 inFilters = {
     name: [String], // From the .name() method on effects
     object: [PlaceableObject|String],  // Token, Tile, etc, or its id
-    sceneId: [String] // Default to current scene ID,
+    sceneId: [String], // Default to current scene ID
     origin: [String] // From the .origin() method on effects
 }
 ```
