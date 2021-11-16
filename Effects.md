@@ -306,7 +306,7 @@ If the path is a filepath, it may also contain a wildcard, which will cause the 
 
 In addition, if the effect has been registered on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database), you can reference database files with a dot-notation like so: `your_module_name.effects.generic.explosions`
 
-Last but not least - if there are multiple files in the database with `.xxft` in their database names, you can omit the `.xxft` from the path, and Sequencer will pick the best effect needed for the situation. This is described in better detail in the documentation below.
+Last but not least - if there are multiple files in the database with `.xxft` in their database paths, you can omit the `.xxft` from the path, and Sequencer will pick the best effect needed for the situation. This is described in better detail in the documentation below.
 
 We recommend users and creators alike read the documentation on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database).
 
