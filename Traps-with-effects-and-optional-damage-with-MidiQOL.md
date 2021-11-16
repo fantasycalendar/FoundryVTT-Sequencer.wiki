@@ -74,6 +74,16 @@ As you can see, the macro will start a `new Sequence()`, which will play an `.ef
 
 ![Token walking over the triggering tile](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion.gif)
 
+But, as you can see. Because the tile triggers as soon as the token **enters** the tile, the token hasn't finished stopped moving before the macro runs. That's easily tweaked!
 
+### 7. Tweaking the trigger
 
+Edit the tile and go to its triggers again, delete the action you created before. Add a new one, and set it to `Stop Token Movement`, and turn on `Snap To Grid`. Then, create the same trigger as you had before, but set the `After 0 seconds` field to `0.1` seconds instead.
 
+![Active tile configuration](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/tile-trigger.jpg)
+
+### 8. Final result
+
+Now, as you can see, when the tile is triggered, the tile stops the token from moving any further, then it waits for 0.1 before triggering the macro. The macro then runs a Sequence that creates an effect on the token's location.
+
+![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
