@@ -80,7 +80,7 @@ But, as you can see. Because the tile triggers as soon as the token **enters** t
 
 Edit the tile and go to its triggers again, delete the action you created before. Add a new one, and set it to `Stop Token Movement`, and turn on `Snap To Grid`. Then, create the same trigger as you had before, but set the `After 0 seconds` field to `0.1` seconds instead.
 
-![Active tile configuration](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/tile-trigger.jpg)
+![Active tile configuration](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/final-tile-trap.jpg)
 
 ### 8. Final result
 
