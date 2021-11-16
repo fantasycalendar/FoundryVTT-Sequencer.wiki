@@ -16,6 +16,15 @@ new Sequence()
         .fadeOut(500)
     .play()
 ```
+or an effect that uses a [Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database) path:
+```js
+new Sequence()
+    .effect()
+        .atLocation(token)
+        .reachTowards(target)
+        .file("jb2a.fire_bolt.orange")
+    .play()
+```
 
 ## Generic Methods
 - [Wait Until Finished](#wait-until-finished)
