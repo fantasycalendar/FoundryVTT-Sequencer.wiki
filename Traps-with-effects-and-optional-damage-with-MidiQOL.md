@@ -2,7 +2,9 @@ This guide will have two parts, one simple trap, and one more complex. The compl
 
 We're going to rely primarily on Monk's Active Tiles to trigger macros, which will use Sequencer to play effects from JB2A's asset pack on specific locations and tokens.
 
-In the extended macro, we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL.
+In the [advanced macro](#advanced-macro), we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL.
+
+# Simple Macro
 
 ## Simple macro end result
 
@@ -89,3 +91,16 @@ Edit the tile and go to its triggers again, delete the action you created before
 Now, as you can see, when the tile is triggered, the tile stops the token from moving any further, then it waits for 0.1 seconds (100ms) before triggering the macro. The macro then runs a Sequence that creates an effect on the token's location.
 
 ![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
+
+# Advanced Macro
+
+## Advanced macro end result
+
+
+### Required Modules
+* [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
+* [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e) (or the patreon version)
+
+### Optional Modules
+* [Tagger](https://foundryvtt.com/packages/tagger)
+* [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
