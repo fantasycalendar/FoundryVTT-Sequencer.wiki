@@ -1,24 +1,26 @@
-## End Result
+This guide will have two parts, one simple trap, and one more complex. The complex part will assume you know a bit more about macros, but you should still be able to follow along.
 
-With this guide, we'll be creating the following behavior:
-
-![Shield spell being cast and expiring with animations](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/shield.gif)
-
-### Required Modules
-* [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
-* [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e) (or the patreon version)
-
-### Optional Modules
-* [Tagger](https://foundryvtt.com/packages/tagger)
-* [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
-
-## Simple Macro
-
-With this trap, we're going to rely primarily on Monk's Active Tiles to trigger macros, which will use Sequencer to play effects from JB2A's asset pack on specific locations and tokens.
+We're going to rely primarily on Monk's Active Tiles to trigger macros, which will use Sequencer to play effects from JB2A's asset pack on specific locations and tokens.
 
 In the extended macro, we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL.
 
+## Simple macro end result
+
+![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
+
+### Required modules
+* [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
+* [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e) (or the patreon version)
+
 **Steps:**
+1. [Create a new macro](#create-a-new-macro)
+2. [Add test line to Macro](#add-test-line-to-Macro)
+3. [Add a new tile](#add-a-new-tile)
+4. [Configure the trap trigger](#configure-the-trap-trigger)
+5. [Try it out!](#try-it-out!)
+6. [Adding effects](#adding-effects)
+7. [Tweaking the trigger](#tweaking-the-trigger)
+8. [Final result](#final-result)
 
 ### 1. Create a new macro
 
