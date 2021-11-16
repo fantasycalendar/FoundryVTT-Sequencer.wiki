@@ -2,7 +2,9 @@ This guide will have two parts, one simple trap, and one more complex. The compl
 
 We're going to rely primarily on Monk's Active Tiles to trigger macros, which will use Sequencer to play effects from JB2A's asset pack on specific locations and tokens.
 
-In the advanced macro, we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL. ([Click here to go to the advanced macro](#advanced-macro))
+In the advanced macro, we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL.
+
+([Click here to go to the advanced macro](#advanced-macro))
 
 # Simple Macro
 
