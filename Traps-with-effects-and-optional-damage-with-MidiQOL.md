@@ -17,14 +17,14 @@ _[Click here to go to the advanced macro](#advanced-macro)_
 * [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e) (or the patreon version)
 
 **Steps:**
-1. [Create a new macro](#create-a-new-macro)
-2. [Add test line to Macro](#add-test-line-to-Macro)
-3. [Add a new tile](#add-a-new-tile)
-4. [Configure the trap trigger](#configure-the-trap-trigger)
-5. [Try it out!](#try-it-out!)
-6. [Adding effects](#adding-effects)
-7. [Tweaking the trigger](#tweaking-the-trigger)
-8. [Final result](#final-result)
+1. [Create a new macro](#1.-create-a-new-macro)
+2. [Add test line to Macro](#2.-add-test-line-to-Macro)
+3. [Add a new tile](#3.-add-a-new-tile)
+4. [Configure the trap trigger](#4.-configure-the-trap-trigger)
+5. [Try it out!](#5.-try-it-out!)
+6. [Adding effects](#6.-adding-effects)
+7. [Tweaking the trigger](#7.-tweaking-the-trigger)
+8. [Final result](#8.-final-result)
 
 ### 1. Create a new macro
 
