@@ -76,7 +76,7 @@ As you can see, the macro will start a `new Sequence()`, which will play an `.ef
 
 ![Token walking over the triggering tile](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion.gif)
 
-But, as you can see. Because the tile triggers as soon as the token **enters** the tile, the token hasn't finished stopped moving before the macro runs. That's easily tweaked!
+But, as you can see. Because the tile triggers as soon as the token **enters** the tile, the token hasn't finished moving before the macro runs. That's easily tweaked!
 
 ### 7. Tweaking the trigger
 
