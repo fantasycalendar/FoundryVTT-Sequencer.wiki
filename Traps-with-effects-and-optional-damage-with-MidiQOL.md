@@ -10,7 +10,7 @@ _[Click here to go to the advanced macro](#advanced-macro)_
 
 ## Simple macro end result
 
-![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
+![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif)
 
 ### Required modules
 * [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
@@ -19,7 +19,7 @@ _[Click here to go to the advanced macro](#advanced-macro)_
 **Steps:**
 1. [Create a new macro](#1-create-a-new-macro)
 2. [Add test line to Macro](#2-add-test-line-to-Macro)
-3. [Add a new tile](#3-add-a-new-tile)
+3. [Add a new tile and hide it](#3-add-a-new-tile-and-hide-it)
 4. [Configure the trap trigger](#4-configure-the-trap-trigger)
 5. [Try it out!](#5-try-it-out!)
 6. [Adding effects](#6-adding-effects)
@@ -40,17 +40,11 @@ ui.notifications.notify(token.name + " stepped on the trap!");
 
 This means that when you run this macro, it will push a notification in Foundry with the token's name.
 
-### 3. Add a new tile
+### 3. Add a new tile and hide it
 
-Use the tile tool to create a new empty tile on a square. When the tile UI pops up, right click on this link and click "save as":
+Use the tile tool to create a new empty tile on a square, then right click on it and hide it by clicking on the `Toggle Visibility State`. It's still visible for you as a GM, but for players it will be invisible.
 
-https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/empty.png
-
-Save this to your Foundry's data directory. This is just a simple transparent PNG file that will make your tile completely invisible.
-
-Once you've downloaded it, set the tile to use this file, and voilá! Invisible tile!
-
-![An invisible tile being selected](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/invisible-tile.gif)
+![Hidden tile](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/invisible-tile.jpg)
 
 ### 4. Configure the trap trigger
 
@@ -92,13 +86,13 @@ Edit the tile and go to its triggers again, delete the action you created before
 
 Now, as you can see, when the tile is triggered, the tile stops the token from moving any further, then it waits for 0.1 seconds (100ms) before triggering the macro. The macro then runs a Sequence that creates an effect on the token's location.
 
-![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
+![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif)
 
 # Advanced Macro
 
 ## Advanced macro end result
 
-![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
+![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif)
 
 ### Required Modules
 * [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
@@ -106,3 +100,25 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 * [Tagger](https://foundryvtt.com/packages/tagger)
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
 
+**Steps:**
+
+
+### 1. Create three invisible tiles and tag them
+
+I've switched maps in this tutorial to make something a bit more complex. With Tagger, you can add tags to objects on the canvas, and quite easily get those with a few simple commands. Create three tiles, make them invisible like before, and add these tags to your tiles:
+
+- `trap-source, left`
+- `trap`
+- `trap-source, right`
+
+Like this:
+
+![Active tile configuration](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/dungeon-trap-setup.jpg)
+
+### 2. Set up the triggers
+
+Set up your trap tile's triggers the same way as the previous tutorial, but only do it on the one you tagged with `trap` and nothing else. We're going to use the other two to create effects on them.
+
+### 3. Set up your macro
+
+In the callback macro, we're going t
