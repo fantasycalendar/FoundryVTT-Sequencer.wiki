@@ -54,6 +54,7 @@ new Sequence()
 - [Persist](#persist)
 - [No Loop](#no-loop)
 - [Extra End Duration](#extra-end-duration)
+- [Origin](#origin)
 - [Name](#name)
 - [Missed](#missed)
 - [Add override](#add-override)
@@ -422,6 +423,12 @@ This method only modifies `.persist()`ed effects and causes them to not immediat
 `.noLoop(inBool)`
 
 If the effect would loop due to its duration or persistence, this causes it not to, and freezes once its duration is up.
+
+### Origin
+
+`.origin(inString)`
+
+Used for adding extra information to an effect, like the origin of the effect in the form of the item's UUID to then be retrieved or ended with [`Sequencer.EffectManager.getEffects()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#get-effects) and [`Sequencer.EffectManager.endEffects()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#end-effects)
 
 ### Name
 
