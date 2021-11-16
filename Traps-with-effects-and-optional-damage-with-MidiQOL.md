@@ -86,6 +86,6 @@ Edit the tile and go to its triggers again, delete the action you created before
 
 ### 8. Final result
 
-Now, as you can see, when the tile is triggered, the tile stops the token from moving any further, then it waits for 0.1 before triggering the macro. The macro then runs a Sequence that creates an effect on the token's location.
+Now, as you can see, when the tile is triggered, the tile stops the token from moving any further, then it waits for 0.1 seconds (100ms) before triggering the macro. The macro then runs a Sequence that creates an effect on the token's location.
 
 ![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
