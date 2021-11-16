@@ -4,7 +4,7 @@ We're going to rely primarily on Monk's Active Tiles to trigger macros, which wi
 
 In the advanced macro, we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL.
 
-([Click here to go to the advanced macro](#advanced-macro))
+_[Click here to go to the advanced macro](#advanced-macro)_
 
 # Simple Macro
 
