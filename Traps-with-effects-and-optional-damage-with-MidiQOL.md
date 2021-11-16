@@ -98,11 +98,11 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 
 ## Advanced macro end result
 
+![Token walking over the triggering tile, which stops it and then explodes](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion-final.gif) 
 
 ### Required Modules
 * [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
 * [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e) (or the patreon version)
-
-### Optional Modules
 * [Tagger](https://foundryvtt.com/packages/tagger)
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
+
