@@ -1,0 +1,79 @@
+## End Result
+
+With this guide, we'll be creating the following behavior:
+
+![Shield spell being cast and expiring with animations](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/shield.gif)
+
+### Required Modules
+* [Monk's Active Tile Triggers](https://foundryvtt.com/packages/monks-active-tiles)
+* [JB2A - Jules & Ben's Animated Assets](https://foundryvtt.com/packages/JB2A_DnD5e) (or the patreon version)
+
+### Optional Modules
+* [Tagger](https://foundryvtt.com/packages/tagger)
+* [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
+
+## Simple Macro
+
+With this trap, we're going to rely primarily on Monk's Active Tiles to trigger macros, which will use Sequencer to play effects from JB2A's asset pack on specific locations and tokens.
+
+In the extended macro, we'll add more complex behavior such as arrows shooting from a different location and dealing damage to the token. We'll achieve this with Tagger's powerful functions alongside MidiQOL.
+
+**Steps:**
+
+### 1. Create a new macro
+
+Create a new macro and call it something specific and unique, like `Callback-Fire-Trap`. This means that there's little chance you'll confuse what macro it is.
+
+### 2. Add test line to Macro
+
+Set the macro type to "script", and add this line to the macro:
+
+```js
+ui.notifications.notify(token.name + " stepped on the trap!");
+```
+
+This means that when you run this macro, it will push a notification in Foundry with the token's name.
+
+### 3. Add a new tile
+
+Use the tile tool to create a new empty tile on a square. When the tile UI pops up, right click on this link and click "save as":
+
+https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/empty.png
+
+Save this to your Foundry's data directory. This is just a simple transparent PNG file that will make your tile completely invisible.
+
+Once you've downloaded it, set the tile to use this file, and voilá! Invisible tile!
+
+![An invisible tile being selected](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/invisible-tile.gif)
+
+### 4. Configure the trap trigger
+
+In the "Triggers" menu, set the trigger to **active**, and then add a new action with the "Run Macro" action, using the macro "Callback-Fire-Trap" macro.
+
+![Active tile configuration](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/tile-trigger.jpg)
+
+### 5. Try it out!
+
+Now when you move a token over the tile, the tile will react to the token entering its space, and run the macro!
+
+![Token walking over the triggering tile](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-notify.gif)
+
+### 6. Adding effects
+
+Now that we've made a macro trigger when a token steps into the tile's space, let's add an explosion to play on its space.
+
+```js
+new Sequence()
+    .effect()
+        .file("modules/jb2a_patreon/Library/Generic/Explosion/Explosion_01_Orange_400x400.webm")
+        .atLocation(token)
+    .play()
+```
+
+As you can see, the macro will start a `new Sequence()`, which will play an `.effect()` with a `.file()`, but `.atLocation()` determined by who triggered it, the **token**, and then we immediately `.play()` it!
+
+![Token walking over the triggering tile](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/trap-triggered-explosion.gif)
+
+
+
+
