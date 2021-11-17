@@ -146,7 +146,7 @@ Like this:
 
 ![Active tile configuration](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/dungeon-trap-setup.jpg)
 
-Put your left and right tiles halfway into the walls, that way the effect will look like it's coming out of the walls.
+Put your left and right tiles in the walls, that way the effect will look like it's coming out of the walls.
 
 <hr/>
 
