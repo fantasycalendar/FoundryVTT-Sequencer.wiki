@@ -214,6 +214,8 @@ Hooks.once("midi-qol.RollComplete", async function(result){
 
 Once the `TrapWorkflow` is finished, the function inside the `midi-qol.RollComplete` hook will run, with the `result` of the trap's attack and saving throw available to us.
 
+<hr/>
+
 ### 7. Macro: Get the tiles
 
 Now with trap's attack and damage is sorted, we're going to get the tiles that we need with `Tagger.getByTag()`:
