@@ -125,7 +125,7 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
 
 **Steps:**
-1. [Create three invisible tiles and tag them](1-Create-three-invisible-tiles-and-tag-them)
+1. [Create three hidden tiles and tag them](1-Create-three-hidden-tiles-and-tag-them)
 2. [Set up the triggers](2-Set-up-the-triggers)
 3. [Create Trap Actor](3-Create-Trap-Actor)
 4. [Macro: Get the trap actor and trap item](4-Macro-Get-the-trap-actor-and-trap-item)
@@ -137,9 +137,9 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 
 <hr/>
 
-### 1. Create three invisible tiles and tag them
+### 1. Create three hidden tiles and tag them
 
-I've switched maps in this tutorial to make something a bit more complex. With Tagger, you can add tags to objects on the canvas, and quite easily get those with a few simple commands. Create three tiles, make them invisible like before, and add these tags to the two tiles on the walls, respectively:
+I've switched maps in this tutorial to make something a bit more complex. With Tagger, you can add tags to objects on the canvas, and quite easily get those with a few simple commands. Create three tiles, make them hidden like before, and add these tags to the two tiles on the walls, respectively:
 
 - `left-trap-source`
 - `right-trap-source`
