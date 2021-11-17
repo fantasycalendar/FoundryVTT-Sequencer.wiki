@@ -79,11 +79,13 @@ Now when you move a token over the tile, the tile will react to the token enteri
 
 Now that we've made a macro trigger when a token steps into the tile's space, let's add an explosion to play on its space.
 
+Replace the contents of the `Callback-Fire-Trap` macro with the following:
+
 ```js
 new Sequence()
     .effect()
-    .file("modules/jb2a_patreon/Library/Generic/Explosion/Explosion_01_Orange_400x400.webm")
-    .atLocation(token)
+        .file("modules/jb2a_patreon/Library/Generic/Explosion/Explosion_01_Orange_400x400.webm")
+        .atLocation(token)
     .play()
 ```
 
