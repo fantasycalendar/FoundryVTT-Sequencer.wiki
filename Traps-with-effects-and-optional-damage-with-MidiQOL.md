@@ -125,15 +125,16 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol)
 
 **Steps:**
-1. [Create three hidden tiles and tag them](1-Create-three-hidden-tiles-and-tag-them)
-2. [Set up the triggers](2-Set-up-the-triggers)
-3. [Create Trap Actor](3-Create-Trap-Actor)
-4. [Macro: Get the trap actor and trap item](4-Macro-Get-the-trap-actor-and-trap-item)
-5. [Macro: Deal some damage with MidiQOL](5-Macro-Deal-some-damage-with-MidiQOL)
-6. [Macro: Get the tiles](6-Macro-Get-the-tiles)
-7. [Macro: Spawn effect from left to right, and right to left](7-Macro-Spawn-effect-from-left-to-right,-and-right-to-left)
-8. [Macro: Make arrows hit the token if they failed their save](8-Macro-Make-arrows-hit-the-token-if-they-failed-their-save)
-9. [Advanced final result](9-Advanced-final-result)
+1. [Create three hidden tiles and tag them](#1-Create-three-hidden-tiles-and-tag-them)
+2. [Set up the triggers](#2-Set-up-the-triggers)
+3. [Create Trap Actor](#3-Create-Trap-Actor)
+4. [Macro: Get the trap actor and trap item](#4-Macro-Get-the-trap-actor-and-trap-item)
+5. [Macro: Deal some damage with MidiQOL](#5-Macro-Deal-some-damage-with-MidiQOL)
+6. [Macro: Set up MidiQOL's hook](#6-Macro-Set-up-MidiQOLs-hook)
+7. [Macro: Get the tiles](#7-Macro-Get-the-tiles)
+8. [Macro: Spawn effect from left to right, and right to left](#8-Macro-Spawn-effect-from-left-to-right,-and-right-to-left)
+9. [Macro: Make arrows hit the token if they failed their save](#9-Macro-Make-arrows-hit-the-token-if-they-failed-their-save)
+10. [Advanced final result](#10-Advanced-final-result)
 
 <hr/>
 
@@ -187,12 +188,31 @@ Now we just need to use the trap workflow that comes with MidiQOL. If you want t
 const trapActor = game.actors.getName("Arrow Trap");
 const trapItem = trapActor.items.getName("Arrow Trap Attack");
 
-const result = await new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
+new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
 ```
 
 <hr/>
 
-### 6. Macro: Get the tiles 
+### 6: Macro: Set up MidiQOL's hook
+
+MidiQOL is quite complex and it can resolve saving throws and damage rolls in many different ways that is quite hard to anticipate. The best way to ensure that something happens _after_ MidiQOL is done damaging the token that triggered the trap is to use MidiQOL's hooks.
+
+When MidiQOL is finished, it fires off what is called a "hook", which is Foundry's preferred way to handle events. Simply add this:
+
+```js
+const trapActor = game.actors.getName("Arrow Trap");
+const trapItem = trapActor.items.getName("Arrow Trap Attack");
+
+new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
+
+Hooks.once("midi-qol.RollComplete", async function(result){
+    
+});
+```
+
+Once the `TrapWorkflow` is finished, the function inside the `midi-qol.RollComplete` hook will run, with the `result` of the trap's attack and saving throw available to us.
+
+### 7. Macro: Get the tiles
 
 Now with trap's attack and damage is sorted, we're going to get the tiles that we need with `Tagger.getByTag()`:
 
@@ -200,17 +220,21 @@ Now with trap's attack and damage is sorted, we're going to get the tiles that w
 const trapActor = game.actors.getName("Arrow Trap");
 const trapItem = trapActor.items.getName("Arrow Trap Attack");
 
-const result = await new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
+new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
 
-const [leftTile] = await Tagger.getByTag('left-trap-source');
-const [rightTile] = await Tagger.getByTag('right-trap-source');
+Hooks.once("midi-qol.RollComplete", async function(result){
+    
+    const [leftTile] = await Tagger.getByTag('left-trap-source');
+    const [rightTile] = await Tagger.getByTag('right-trap-source');
+
+});
 ```
 
 This way we can retrieve those tiles without having to memorize their IDs, or loop through the tiles on the canvas, Tagger does the heavy lifting for you. `getByTag` returns an array, so you just get the first element in that array by assigning it directly into an array.
 
 <hr/>
 
-### 7. Macro: Spawn effect from left to right, and right to left
+### 8. Macro: Spawn effect from left to right, and right to left
 
 Now with this macro, let's write a Sequence:
 
@@ -218,25 +242,29 @@ Now with this macro, let's write a Sequence:
 const trapActor = game.actors.getName("Arrow Trap");
 const trapItem = trapActor.items.getName("Arrow Trap Attack");
 
-const result = await new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
+new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
 
-const [leftTile] = await Tagger.getByTag('left-trap-source');
-const [rightTile] = await Tagger.getByTag('right-trap-source');
+Hooks.once("midi-qol.RollComplete", async function(result) {
 
-new Sequence()
-    .effect()
-        .file("jb2a.arrow.physical.white.01")
-        .atLocation(leftTile)
-        .reachTowards(rightTile)
-        .randomOffset()
-        .repeats(5, 30, 60)
-    .effect()
-        .file("jb2a.arrow.physical.white.01")
-        .atLocation(rightTile)
-        .reachTowards(leftTile)
-        .randomOffset()
-        .repeats(5, 30, 60)
-    .play()
+    const [leftTile] = await Tagger.getByTag('left-trap-source');
+    const [rightTile] = await Tagger.getByTag('right-trap-source');
+
+    new Sequence()
+        .effect()
+            .file("jb2a.arrow.physical.white.01")
+            .atLocation(leftTile)
+            .reachTowards(rightTile)
+            .randomOffset()
+            .repeats(5, 30, 60)
+        .effect()
+            .file("jb2a.arrow.physical.white.01")
+            .atLocation(rightTile)
+            .reachTowards(leftTile)
+            .randomOffset()
+            .repeats(5, 30, 60)
+        .play();
+
+});
 ```
 
 As you can see, we're playing two `.effect()`s, both of the them are using the JB2A white arrow `.file()` in the Sequencer Database. These are being spawned at the left tile and attacking the right tile, and vice versa, but also targeting a random space within the opposite tile with `.randomOffset()`. Each side `.repeats()` 5 times, with a random delay between 30 and 60 milliseconds.
@@ -263,28 +291,31 @@ Then you just need to switch those in the `.reachTowards()`, and this is how the
 const trapActor = game.actors.getName("Arrow Trap");
 const trapItem = trapActor.items.getName("Arrow Trap Attack");
 
-const result = await new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
+new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
 
-const [leftTile] = await Tagger.getByTag('left-trap-source');
-const [rightTile] = await Tagger.getByTag('right-trap-source');
+Hooks.once("midi-qol.RollComplete", async function(result) {
 
-const leftTarget = result.failedSaves.has(token) ? token : leftTile;
-const rightTarget = result.failedSaves.has(token) ? token : rightTile;
+    const [leftTile] = await Tagger.getByTag('left-trap-source');
+    const [rightTile] = await Tagger.getByTag('right-trap-source');
 
-new Sequence()
-    .effect()
-        .file("jb2a.arrow.physical.white.01")
-        .atLocation(leftTile)
-        .reachTowards(rightTarget) // <----------------------- Right here
-        .randomOffset()
-        .repeats(5, 30, 60)
-    .effect()
-        .file("jb2a.arrow.physical.white.01")
-        .atLocation(rightTile)
-        .reachTowards(leftTarget) // <---------------------- and right here
-        .randomOffset()
-        .repeats(5, 30, 60)
-    .play()
+    const leftTarget = result.failedSaves.has(token) ? token : leftTile;
+    const rightTarget = result.failedSaves.has(token) ? token : rightTile;
+
+    new Sequence()
+        .effect()
+            .file("jb2a.arrow.physical.white.01")
+            .atLocation(leftTile)
+            .reachTowards(rightTarget) // <----------------------- Right here
+            .randomOffset()
+            .repeats(5, 30, 60)
+        .effect()
+            .file("jb2a.arrow.physical.white.01")
+            .atLocation(rightTile)
+            .reachTowards(leftTarget) // <---------------------- and right here
+            .randomOffset()
+            .repeats(5, 30, 60)
+        .play();
+});
 ```
 
 ### 9. Advanced final result
