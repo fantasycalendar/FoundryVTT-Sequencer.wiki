@@ -126,11 +126,11 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 1. [Create three invisible tiles and tag them](1-Create-three-invisible-tiles-and-tag-them)
 2. [Set up the triggers](2-Set-up-the-triggers)
 3. [Create Trap Actor](3-Create-Trap-Actor)
-4. [Macro: Get the trap actor and trap item](4-Macro:-Get-the-trap-actor-and-trap-item)
-5. [Macro: Deal some damage with MidiQOL](5-Macro:-Deal-some-damage-with-MidiQOL)
-6. [Macro: Get the tiles](6-Macro:-Get-the-tiles)
-7. [Macro: Spawn effect from left to right, and right to left](7-Macro:-Spawn-effect-from-left-to-right,-and-right-to-left)
-8. [Macro: Make arrows hit the token if they failed their save](8-Macro:-Make-arrows-hit-the-token-if-they-failed-their-save)
+4. [Macro: Get the trap actor and trap item](4-Macro-Get-the-trap-actor-and-trap-item)
+5. [Macro: Deal some damage with MidiQOL](5-Macro-Deal-some-damage-with-MidiQOL)
+6. [Macro: Get the tiles](6-Macro-Get-the-tiles)
+7. [Macro: Spawn effect from left to right, and right to left](7-Macro-Spawn-effect-from-left-to-right,-and-right-to-left)
+8. [Macro: Make arrows hit the token if they failed their save](8-Macro-Make-arrows-hit-the-token-if-they-failed-their-save)
 9. [Advanced final result](9-Advanced-final-result)
 
 <hr/>
