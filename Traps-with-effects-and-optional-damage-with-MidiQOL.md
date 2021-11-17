@@ -274,14 +274,14 @@ const rightTarget = result.failedSaves.has(token) ? token : rightTile;
 new Sequence()
     .effect()
         .file("jb2a.arrow.physical.white.01")
-        .atLocation(leftTile) // <----------------------- Right here
-        .reachTowards(rightTarget)
+        .atLocation(leftTile)
+        .reachTowards(rightTarget) // <----------------------- Right here
         .repeats(5, 30, 60)
         .randomOffset()
     .effect()
         .file("jb2a.arrow.physical.white.01")
-        .atLocation(rightTile) // <---------------------- and right here
-        .reachTowards(leftTarget)
+        .atLocation(rightTile)
+        .reachTowards(leftTarget) // <---------------------- and right here
         .repeats(5, 30, 60)
         .randomOffset()
     .play()
