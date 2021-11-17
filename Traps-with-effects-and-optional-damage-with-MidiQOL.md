@@ -193,7 +193,7 @@ new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
 
 <hr/>
 
-### 6: Macro: Set up MidiQOL's hook
+### 6. Macro: Set up MidiQOL's hook
 
 MidiQOL is quite complex and it can resolve saving throws and damage rolls in many different ways that is quite hard to anticipate. The best way to ensure that something happens _after_ MidiQOL is done damaging the token that triggered the trap is to use MidiQOL's hooks.
 
@@ -272,7 +272,7 @@ As you can see, we're playing two `.effect()`s, both of the them are using the J
 ![Token walking over an arrow pressure plate and then arrows fly from the left and right.](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/dungeon-trap-triggered.gif)
 
 
-### 8. Macro: Make arrows hit the token if they failed their save
+### 9. Macro: Make arrows hit the token if they failed their save
 
 So, if the target failed their save, we want to pepper them full of arrows, and if they succeeded on their save, the arrows can fly past.
 
@@ -318,6 +318,6 @@ Hooks.once("midi-qol.RollComplete", async function(result) {
 });
 ```
 
-### 9. Advanced final result
+### 10. Advanced final result
 
 ![Token walking over an arrow pressure plate and then arrows fly from the left and right.](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/dungeon-trap-triggered-final.gif)
