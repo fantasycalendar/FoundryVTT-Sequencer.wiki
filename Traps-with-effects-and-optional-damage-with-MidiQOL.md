@@ -6,6 +6,8 @@ In the advanced macro, we'll add more complex behavior such as arrows shooting f
 
 _[Click here to go to the advanced macro](#advanced-macro)_
 
+![Token walking over an arrow pressure plate and then arrows fly from the left and right.](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/trap-tutorial/dungeon-trap-triggered-final.gif)
+
 <hr/>
 
 # Simple Macro
