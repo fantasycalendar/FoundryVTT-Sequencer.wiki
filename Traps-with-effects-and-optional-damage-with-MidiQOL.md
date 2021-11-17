@@ -136,7 +136,7 @@ Now, as you can see, when the tile is triggered, the tile stops the token from m
 7. [Macro: Get the tiles](#7-Macro-Get-the-tiles)
 8. [Macro: Spawn effect from left to right, and right to left](#8-Macro-Spawn-effect-from-left-to-right,-and-right-to-left)
 9. [Macro: Make arrows hit the token if they failed their save](#9-Macro-Make-arrows-hit-the-token-if-they-failed-their-save)
-10. [Advanced macro final result](#10-Advanced-final-result)
+10. [Advanced macro final result](#10-Advanced-macro-final-result)
 
 <hr/>
 
