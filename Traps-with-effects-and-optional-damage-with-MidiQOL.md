@@ -276,14 +276,14 @@ new Sequence()
         .file("jb2a.arrow.physical.white.01")
         .atLocation(leftTile)
         .reachTowards(rightTarget) // <----------------------- Right here
-        .repeats(5, 30, 60)
         .randomOffset()
+        .repeats(5, 30, 60)
     .effect()
         .file("jb2a.arrow.physical.white.01")
         .atLocation(rightTile)
         .reachTowards(leftTarget) // <---------------------- and right here
-        .repeats(5, 30, 60)
         .randomOffset()
+        .repeats(5, 30, 60)
     .play()
 ```
 
