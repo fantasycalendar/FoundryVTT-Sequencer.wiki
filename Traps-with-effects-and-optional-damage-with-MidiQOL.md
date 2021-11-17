@@ -152,7 +152,7 @@ Put your left and right tiles halfway into the walls, that way the effect will l
 
 ### 2. Set up the triggers
 
-Set up your trap tile's triggers the same way as the previous tutorial, but only do it on the one you tagged with `trap` and nothing else. We're going to use the other two to create effects on them.
+Set up your trap tile's triggers the same way as the previous tutorial, but only do it on the one you added the triggers to and nothing else. We're going to use the other two to create effects on them.
 
 Don't forget to hide all of them, too. Otherwise your traps are going to be very obvious!
 
