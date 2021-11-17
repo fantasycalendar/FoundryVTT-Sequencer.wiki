@@ -202,9 +202,6 @@ const trapItem = trapActor.items.getName("Arrow Trap Attack");
 
 const result = await new MidiQOL.TrapWorkflow(trapActor, trapItem, [token]);
 
-const trapActor = game.actors.getName("Arrow Trap");
-const trapItem = trapActor.items.getName("Arrow Trap Attack");
-
 const [leftTile] = await Tagger.getByTag('left-trap-source');
 const [rightTile] = await Tagger.getByTag('right-trap-source');
 ```
