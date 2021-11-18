@@ -745,11 +745,12 @@ Animatable properties are as follows:
     - `angle` (radians)
     - `scale.x`
     - `scale.y`
-    - `alpha`
     - `width`
     - `height`
-    
 
+- `alphaFilter`
+    - `alpha`
+    
 - `spriteContainer`
     - `position.x`
     - `position.y`
