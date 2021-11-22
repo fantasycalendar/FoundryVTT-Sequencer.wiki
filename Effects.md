@@ -422,7 +422,7 @@ Similar to `.offset()`, but this causes the effect's **sprite** to be offset rel
 
 `.zeroSpriteRotation()` or `.zeroSpriteRotation(inBool)`
 
-Causes the effect to not rotate should its container (see `spriteContainer` in (Animate Property](#animate-property)) rotate.
+Causes the effect to not rotate should its container (see `spriteContainer` in [Animate Property](#animate-property)) rotate.
 
 ### Persist
 
