@@ -304,7 +304,7 @@ Defines the base folder that will prepend to the file path. This is mainly just 
 `.file(string)` or `.file(array)`
 
 - Filepath: `.file("modules/jb2a_patreon/Library/1st_Level/Detect_Magic/DetectMagicCircle_01_Regular_Blue_1200x1200.webm")`
-- Wildcard filepath: `.file("modules/jb2a_patreon/Library/Generic/Portals/Portal_Bright_*_400x400.webm")`
+- Wildcard filepath: `.file("modules/jb2a_patreon/Library/Generic/Portals/Portal_Bright_*.webm")`
 - Database Path: `.file("jb2a.detect_magic.circle.blue")`
 
 Declares which .webm to be played, but you can also do that when first initializing the effect.
