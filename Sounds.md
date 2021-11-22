@@ -208,7 +208,7 @@ Defines the base folder that will prepend to the file path. This is mainly just 
 `.file(string)` or `.file(array)`
 
 - Filepath: `.file("Audio/Soundly_Assets/Combat/Blade/Miss1.wav")`
-- Wildcard filepath: `.file("Audio/NeverWinter_Assets/Effects/Magic/Ice/ImpactHard1.wav")`
+- Wildcard filepath: `.file("Audio/NeverWinter_Assets/Effects/Magic/Ice/*.wav")`
 - Database Path: `.file("EffectAudioDB.Blade.hit")`
 
 Declares which sound to be played, but you can also do that when first initializing the sound with `.sound("file/path/here.wav")`
