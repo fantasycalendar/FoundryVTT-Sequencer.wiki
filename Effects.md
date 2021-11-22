@@ -60,6 +60,7 @@ new Sequence()
 - [Snap to Grid](#snap-to-grid)
 - [Offset](#offset)
 - [Sprite Offset](#sprite-offset)
+- [Zero Sprite Rotation](#zero-sprite-rotation)
 - [Persist](#persist)
 - [No Loop](#no-loop)
 - [Extra End Duration](#extra-end-duration)
@@ -416,6 +417,12 @@ Default parameters: `{ local: false }`
 `.spriteOffset({ x: 100, y: -50 })` or `.spriteOffset({ y: 500 })`
 
 Similar to `.offset()`, but this causes the effect's **sprite** to be offset relative to its container based on a given vector.
+
+### Zero Sprite Rotation
+
+`.zeroSpriteRotation()` or `.zeroSpriteRotation(inBool)`
+
+Causes the effect to not rotate should its container (see `spriteContainer` in (Animate Property](#animate-property)) rotate.
 
 ### Persist
 
