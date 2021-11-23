@@ -187,9 +187,9 @@ Sets the location to move the target object to over the course of the duration.
 
 If no duration has been set, the target object will move towards the location at the default foundry speed.
 
-A second options parameter can set the ease of the rotation, and the delay before it starts.
+A second options parameter can set the ease of the rotation, the delay before it starts, and whether the object should be centered on the given location.
 
-Default parameters: `{ ease: "linear", delay: 0 }`
+Default parameters: `{ ease: "linear", delay: 0, relativeToCenter: false }`
 
 Check out what easings are available here: https://easings.net/
 
@@ -215,15 +215,15 @@ Check out what easings are available here: https://easings.net/
 
 ### Teleport To
 
-`.teleportTo(target, options = { delay: 0 })`
+`.teleportTo(target, options)`
 
 `.teleportTo(inToken)` or `.teleportTo(inTile)` or `.teleportTo({ x: 0, y: 0 })`
 
-Sets the location to teleport the target object to
+Sets the location to teleport the target object to.
 
-A second options parameter can set the delay before it starts.
+A second options parameter can set the delay before it starts, as well as if the object should be centered on the given location.
 
-Default parameters: `{ delay: 0 }`
+Default parameters: `{ delay: 0, relativeToCenter: false }`
 
 ### Offset
 
