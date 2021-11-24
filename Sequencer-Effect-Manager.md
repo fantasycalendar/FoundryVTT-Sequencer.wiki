@@ -33,14 +33,18 @@ This will open this UI, where you can end any of your own effects currently play
 
 ```js
 inFilters = {
-    name: [String], // From the .name() method on effects
-    object: [PlaceableObject|String],  // Token, Tile, etc, or its id
-    sceneId: [String], // Default to current scene ID
-    origin: [String] // From the .origin() method on effects
+    name: String, // From the .name() method on effects
+    object: PlaceableObject|String,  // Token, Tile, etc, or its id
+    sceneId: String, // Default to current scene ID
+    origin: String // From the .origin() method on effects
 }
 ```
 
 This will return any effect(s) that match the given filters. If an object is given, it will return all effects on the object (on the current scene). If given a name and an object, it will return all effects that match that name (see [`.name()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#name)) on that object.
+
+Examples:
+* `Sequencer.EffectManager.getEffects({ name: "test_effect" })` - Retrieves every effect named "test_effect"
+* `Sequencer.EffectManager.getEffects({ name: "test_effect", object: token })` - Retrieves effects named "test_effect" on a specific token
 
 ### End Effects
 
@@ -48,16 +52,20 @@ This will return any effect(s) that match the given filters. If an object is giv
 
 ```js
 inFilters = {
-    name: [String], // From the .name() method on effects
-    object: [PlaceableObject|String],  // Token, Tile, etc, or its id
-    sceneId: [String], // Default to current scene ID
-    origin: [String] // From the .origin() method on effects
+    name: String, // From the .name() method on effects
+    object: PlaceableObject|String,  // Token, Tile, etc, or its id
+    sceneId: String, // Default to current scene ID
+    origin: String // From the .origin() method on effects
 }
 ```
 
 Functionally the same as `getEffects`, except this instead ends any effect(s) that match the given filters.
 
 You can only end effects you created, unless you are a GM.
+
+Examples:
+* `Sequencer.EffectManager.endEffects({ name: "test_effect" })` - Ends every effect named "test_effect"
+* `Sequencer.EffectManager.endEffects({ name: "test_effect", object: token })` - Ends effects named "test_effect" on a specific token
 
 ### End All Effects
 
