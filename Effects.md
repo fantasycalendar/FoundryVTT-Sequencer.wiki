@@ -464,8 +464,6 @@ If a location has been picked with [`.atLocation()`](#at-location), a random spo
 
 ### Add override
 
-Adds a function that will run at the end of the effect serialization step, but before it is played. Allows direct modifications of effect's data. For example, it could be manipulated to change which file will be used based  on the distance to the target.
-
 ```js
 .addOverride(async (effect, data) => {
     // Do things here
@@ -473,13 +471,22 @@ Adds a function that will run at the end of the effect serialization step, but b
 })
 ```
 
-`effect` is a reference to the effect in itself - interact with this at your own risk.
+* `effect` is a reference to the effect in itself - interact with this at your own risk.
 
-`data` is the effect's data that is going to be passed to canvas layer.
+* `data` is the effect's data that is going to be passed to canvas layer.
+
+Adds a function that will run at the end of the effect serialization step, but before it is played. Allows direct modifications of effect's data. For example, it could be manipulated to change which file will be used based  on the distance to the target.
 
 You _must_ define the function like above and return the data at the end of the function. See examples at the bottom of the [readme](https://github.com/fantasycalendar/FoundryVTT-Sequencer/blob/master/README.md#magic-missile) for more in depth usage.
 
 ### Add post override
+
+```js
+.addPostOverride(async (effect, data) => {
+    // Do things here
+    return data;
+})
+```
 
 Functions exactly like [add override](#add-override), except that these overrides run at the end of all of the range-calculating and any of the magic scaling that the Sequencer does to effects.
 
