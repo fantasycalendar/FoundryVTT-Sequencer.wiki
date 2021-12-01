@@ -582,6 +582,8 @@ A method that can take the following:
 
 Causes the effect to scale in when it starts playing.
 
+**Note:** This acts as a multiplier to `.scale()`, meaning this method will _multiply_ the effect's current scale by the given value. If `.scale()` is set to `0.5`, and `.scaleIn()` is set to `2.0`, the effect's effective scale will be `1.0` at the start of the `.scaleIn()` animation.
+
 The first parameter is the scale to scale from, which can be a number for uniform scale, or an object containing `x` and `y` parameters for the scale.
 
 The second parameter is how many milliseconds the scale in will take.
@@ -599,6 +601,8 @@ Check out what easings are available here: https://easings.net/
 `.scaleOut(0.5, 250)` or `.scaleOut({ x: 0.5, y: 0.2 }, 500)` or `.scaleOut(0, 500, {ease: "easeOutCubic"})` or `.scaleOut(0, 500, {ease: "easeOutCubic", delay: -100})`
 
 Causes the effect to scale out when it finishes playing.
+
+**Note:** This acts as a multiplier to `.scale()`, meaning this method will _multiply_ the effect's current scale by the given value. If `.scale()` is set to `1.5`, and `.scaleOut()` is set to `0.5`, the effect's effective scale will be `0.75` at the end of the `.scaleOut()` animation.
 
 The first parameter is the scale to scale to, which can be a number for uniform scale, or an object containing `x` and `y` parameters for the scale.
 
