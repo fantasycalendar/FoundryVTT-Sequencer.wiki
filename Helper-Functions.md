@@ -36,7 +36,7 @@ Clamps a value between a min and a max value
 ### Interpolate
 
 ```js
-Sequencer.Helpers.interpolate(p1, p2, t, ease = "linear")
+Sequencer.Helpers.interpolate(p1, p2, t, ease)
 ```
 
 This function interpolates between p1 and p2 based on a normalized value of t, determined by the ease provided (string or function, defaults to "linear").
@@ -72,7 +72,7 @@ Returns a shuffled copy of the original array.
 ### Random Array Element
 
 ```js
-Sequencer.Helpers.random_array_element(array, recurse = false)
+Sequencer.Helpers.random_array_element(array, recurse)
 ```
 
 Return a random element in the given array.
@@ -82,7 +82,7 @@ If `recurse` is set to `true`, if the chosen element is another array, it will c
 ### Random Object Element
 
 ```js
-Sequencer.Helpers.random_object_element(object, recurse = false)
+Sequencer.Helpers.random_object_element(object, recurse)
 ```
 
 Return a random element in the given object.
