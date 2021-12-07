@@ -41,7 +41,7 @@ Sequencer.Helpers.interpolate(p1, p2, t, ease = "linear")
 
 This function interpolates between p1 and p2 based on a normalized value of t, determined by the ease provided (string or function, defaults to "linear").
 
-You may provide a function for the ease parameter that takes a single number and returns a single number.
+You may provide a function for the `ease` parameter, which takes a single number and returns a single number.
 
 Check out what easings are available here: https://easings.net/
 
