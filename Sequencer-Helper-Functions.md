@@ -8,6 +8,7 @@
 - [Shuffle Array](#shuffle-array)
 - [Random Array Element](#random-array-element)
 - [Random Object Element](#random-object-element)
+- [Make Array Unique](#make-array-unique)
 
 ### Global Reference
 
@@ -88,3 +89,11 @@ Sequencer.Helpers.random_object_element(object, recurse)
 Return a random element in the given object.
 
 If `recurse` is set to `true`, if the chosen element is another object or array, it will continue into that array and pick a random element from that object, and so on.
+
+### Make Array Unique
+
+```js
+Sequencer.Helpers.make_array_unique(array)
+```
+
+Turns an array containing multiples of the same string, objects, etc, and removes duplications, and returns a fresh array.
