@@ -31,7 +31,7 @@ Causes the code to wait for a given amount of milliseconds.
 Sequencer.Helpers.clamp(number, min, max)
 ```
 
-Clamps a value between a min and a max value
+Clamps a value between two numbers
 
 ### Interpolate
 
@@ -39,7 +39,7 @@ Clamps a value between a min and a max value
 Sequencer.Helpers.interpolate(p1, p2, t, ease)
 ```
 
-This function interpolates between p1 and p2 based on a normalized value of t, determined by the ease provided (string or function, defaults to "linear").
+This function interpolates between `p1` and `p2` based on a normalized value of `t`, determined by the `ease` provided (string or function, defaults to "linear").
 
 You may provide a function for the `ease` parameter, which takes a single number and returns a single number.
 
