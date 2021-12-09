@@ -380,9 +380,10 @@ Also supports a second options object that accepts:
 
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)).
 
-A second options parameter can set the ease of the movement.
-
-Default parameters: `{ ease: "linear" }`
+Also supports a second options object that accepts:
+- `ease: "linear"` - set the ease of the movement,
+- `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `rotate: boolean` - causes the effect to not rotate towards the target
 
 Check out what easings are available here: https://easings.net/
 
