@@ -38,7 +38,9 @@ Returns a promise which resolves when every client has preloaded the file(s) pro
 
 ### Preload
 
-`Sequencer.Preloader.preload(string|array, showProgressBar=false)`
+```js
+Sequencer.Preloader.preload(string|array, showProgressBar=false)
+```
 
 Similar to the previous method in every way, except that it only preloads the files locally.
 
