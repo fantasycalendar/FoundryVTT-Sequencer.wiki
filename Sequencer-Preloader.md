@@ -23,7 +23,7 @@ await Sequencer.Preloader.preloadForClients(string|array, showProgressBar=false)
 ```
 
 Example uses:
-- `await Sequencer.Preloader.preloadForClients("single/path/to/file.webm")`
+- `Sequencer.Preloader.preloadForClients("single/path/to/file.webm")`
 - `Sequencer.Preloader.preloadForClients(["an/array/of/files.webm", "that/all/gets/loaded.webm"])`
 - `Sequencer.Preloader.preloadForClients("jb2a.fire_bolt")`
 - `Sequencer.Preloader.preloadForClients(["jb2a.fire_bolt", "jb2a.ray_of_frost"])`
