@@ -28,8 +28,6 @@ Example uses:
 - `Sequencer.Preloader.preloadForClients("jb2a.fire_bolt")`
 - `Sequencer.Preloader.preloadForClients(["jb2a.fire_bolt", "jb2a.ray_of_frost"])`
 
-```
-
 Causes each connected client (including the caller) to fetch and cache the provided file(s) locally, vastly improving loading speed of those files.
 
 The first argument is either a string of a path to a single file, an array of filepaths, a single database path, or an array of database paths. Database path(s) will automatically figure out which files to load within the given path. Use this sparingly.
