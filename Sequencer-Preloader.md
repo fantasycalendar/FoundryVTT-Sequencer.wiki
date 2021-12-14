@@ -18,11 +18,17 @@ Sequencer.Preloader
 
 ### Preload For Clients
 
-`Sequencer.Preloader.preloadForClients(string|array, showProgressBar=false)`
+```js
+await Sequencer.Preloader.preloadForClients(string|array, showProgressBar=false)
+```
 
-`Sequencer.Preloader.preloadForClients(file)` or `Sequencer.Preloader.preloadForClients(array_of_files)`
+Example uses:
+- `await Sequencer.Preloader.preloadForClients("single/path/to/file.webm")`
+- `Sequencer.Preloader.preloadForClients(["an/array/of/files.webm", "that/all/gets/loaded.webm"])
+- `Sequencer.Preloader.preloadForClients("jb2a.fire_bolt")`
+- `Sequencer.Preloader.preloadForClients(["jb2a.fire_bolt", "jb2a.ray_of_frost"])
 
-`Sequencer.Preloader.preloadForClients(databasePath)` or `Sequencer.Preloader.preloadForClients(array_of_databasePaths)`
+```
 
 Causes each connected client (including the caller) to fetch and cache the provided file(s) locally, vastly improving loading speed of those files.
 
