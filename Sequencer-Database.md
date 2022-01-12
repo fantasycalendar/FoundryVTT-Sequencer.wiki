@@ -55,6 +55,14 @@ The structure can be in any form you want, as long as it eventually ends up at a
 
 Read more on the [How To Use The Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database) article.
 
+### Get Entry
+
+`Sequencer.Database.getEntry(inString)`
+
+This method will get the entry (or entries) under a dot-notated database path.
+
+This will return `SequencerFile` objects, ones used within the Sequencer ecosystem. If multiple entries were found under the path, it will return an array of `SequencerFile` objects, otherwise it will return the single `SequencerFile` object, or false if none were found.
+
 ### Get Paths Under
 
 `Sequencer.Database.getPathsUnder(inDatabasePath)`
