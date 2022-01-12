@@ -18,6 +18,7 @@
 - [Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
 - [How To Use The Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database)
 - [Hooks](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Hooks)
+- [Helper Functions](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Helper-Functions)
 
 ## Sequencer Core Methods
 - [New Sequence](#new-sequence)
