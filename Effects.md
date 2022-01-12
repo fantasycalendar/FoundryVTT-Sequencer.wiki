@@ -344,7 +344,7 @@ Causes the effect to be rotated towards the given token, template, coordinates, 
 
 ### Stretch To
 
-`.atLocation(object|string, options)`
+`.stretchTo(object|string, options)`
 
 `.stretchTo(token)` or `.stretchTo(template)` or `.stretchTo("stored_name")` or `.stretchTo({ x: 0, y: 0 })`
 
