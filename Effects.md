@@ -1,4 +1,4 @@
-# Table of Contents 
+# Table of Contents
 
 ## What is this?
 
@@ -21,7 +21,7 @@ or an effect that uses a [Sequencer Database](https://github.com/fantasycalendar
 new Sequence()
     .effect()
         .atLocation(token)
-        .reachTowards(target)
+        .stretchTo(target)
         .file("jb2a.fire_bolt.orange")
     .play()
 ```
@@ -54,7 +54,7 @@ new Sequence()
 - [At location](#at-location)
 - [Attach To](#attach-to)
 - [Rotate Towards](#rotate-towards)
-- [Reach Towards](#reach-towards)
+- [Stretch To](#stretch-to)
 - [Move Towards](#move-towards)
 - [Move Speed](#move-speed)
 - [Snap to Grid](#snap-to-grid)
@@ -68,7 +68,6 @@ new Sequence()
 - [Name](#name)
 - [Missed](#missed)
 - [Add override](#add-override)
-- [Add post override](#add-post-override)
 - [JB2A](#jb2a)
 - [Start point](#start-point)
 - [End point](#end-point)
@@ -286,11 +285,11 @@ Causes effect to be played only locally, and not push to other connected clients
 
 ### For Users
 
-`.forUsers(string)` or `.locally(array)`
+`.forUsers(string)` or `.forUsers(array)`
 
 Causes the effect to be played for only a set of users.
 
-Accepts a single user ID, or an array of user IDs.
+Accepts a single user ID or username (case-sensitive), or an array thereof.
 
 ## Specific methods
 
@@ -316,9 +315,22 @@ If the path is a filepath, it may also contain a wildcard, which will cause the 
 
 In addition, if the effect has been registered on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database), you can reference database files with a dot-notation like so: `your_module_name.effects.generic.explosions`
 
-Last but not least - if there are multiple files in the database with `.xxft` in their database paths, you can omit the `.xxft` from the path, and Sequencer will pick the best effect needed for the situation. This is described in better detail in the documentation below.
+If there are multiple files in the database with `.xxft` in their database paths, you can omit the `.xxft` from the path, and Sequencer will pick the best effect needed for the situation. This is described in better detail in the documentation below.
 
 We recommend users and creators alike read the documentation on the [Sequencer database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database).
+
+Lastly, you may pass a range-finding type object to the file method:
+```js
+.file({
+    "05ft": "modules/jb2a_patreon/Library/1st_Level/Witch_Bolt/WitchBolt_01_Regular_Blue_05ft_600x400.webm",
+    "15ft": "modules/jb2a_patreon/Library/1st_Level/Witch_Bolt/WitchBolt_01_Regular_Blue_15ft_1000x400.webm",
+    "30ft": "modules/jb2a_patreon/Library/1st_Level/Witch_Bolt/WitchBolt_01_Regular_Blue_30ft_1600x400.webm",
+    "60ft": "modules/jb2a_patreon/Library/1st_Level/Witch_Bolt/WitchBolt_01_Regular_Blue_60ft_2800x400.webm",
+    "90ft": "modules/jb2a_patreon/Library/1st_Level/Witch_Bolt/WitchBolt_01_Regular_Blue_90ft_4000x400.webm"
+})
+```
+
+Sequencer will pick the best file to play for the given distance between the source and the target (if any). These are the only supported ranges at this moment.
 
 ### From
 
@@ -346,7 +358,7 @@ Also supports a second options object that accepts:
 
 ### Attach To
 
-`.attachTo(token)` or `.attachTo(template)` or `.attachTo("stored_name")`
+`.attachTo(token, options)` or `.attachTo(template, options)` or `.attachTo("stored_name", options)`
 
 This method makes the effect attached to an object. If the object cannot have attached effects, the effect will be created on the canvas.
 
@@ -354,6 +366,14 @@ A smart method that can take:
 - Reference to a token
 - Reference to a template
 - String reference (see [`.name()`](#name))
+  
+In addition, a secondary options parameter can be given to this method, which has the following options:
+
+- `align: string` (default `center`) - This causes the attached effect to snap to a given coordinate on the target, which can be one of the following:
+  - top-left, top, top-right, left, center, right, bottom-left, bottom, bottom-right 
+- `bindVisibility: boolean` - (default `true`) - causes the effect to become hidden when the attached object is hidden
+- `bindAlpha: boolean` (default `true`) - causes the effect to share the same alpha as the attached object (not the same as above, hidden is on/off, alpha is a sliding scale of visibility) 
+- `followRotation: boolean` (default `true`) - causes the effect to also rotate with the attached object
 
 ### Rotate Towards
 
@@ -361,16 +381,17 @@ A smart method that can take:
 
 Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
 
-### Reach Towards
+### Stretch To
 
 `.atLocation(object|string, options)`
 
-`.reachTowards(token)` or `.reachTowards(template)` or `.reachTowards("stored_name")` or `.reachTowards({ x: 0, y: 0 })`
+`.stretchTo(token)` or `.stretchTo(template)` or `.stretchTo("stored_name")` or `.stretchTo({ x: 0, y: 0 })`
 
-Causes the effect to be rotated **and stretched** towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to reach the target.
+Causes the effect to be rotated and stretched towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to stretch to the target.
 
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `attachTo: boolean` - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
 
 ### Move Towards
 
@@ -381,9 +402,9 @@ Also supports a second options object that accepts:
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)).
 
 Also supports a second options object that accepts:
-- `ease: "linear"` - set the ease of the movement,
-- `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
-- `rotate: boolean` - causes the effect to not rotate towards the target
+- `ease: string` (default `linear`) - set the ease of the movement,
+- `cacheLocation: boolean` (default `false`) - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `rotate: boolean` (default `true`) - causes the effect to rotate towards the target
 
 Check out what easings are available here: https://easings.net/
 
@@ -397,7 +418,7 @@ Sets the speed of the effect if [`.moveTowards()`](#move-towards) has been calle
 
 `.snapToGrid()` or `.snapToGrid(boolean)`
 
-Causes the effect's location (or target location, if using `.reachTowards()` or `.moveTowards()`) be snapped to the grid.
+Causes the effect's location (or target location, if using `.stretchTo()` or `.moveTowards()`) be snapped to the grid.
 
 ### Offset
 
@@ -445,7 +466,9 @@ If the effect would loop due to its duration or persistence, this causes it not 
 
 ### Origin
 
-`.origin(inString)`
+`.origin(inString)` or `.origin(document)`
+
+Takes a UUID string, or a Foundry Document that contains an UUID. 
 
 Used for adding extra information to an effect, like the origin of the effect in the form of the item's UUID to then be retrieved or ended with [`Sequencer.EffectManager.getEffects()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#get-effects) and [`Sequencer.EffectManager.endEffects()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#end-effects)
 
@@ -453,7 +476,7 @@ Used for adding extra information to an effect, like the origin of the effect in
 
 `.name(inString)`
 
-Causes the effect's position to be stored and can then be used  with [`.atLocation()`](#at-location), [`.reachTowards()`](#reach-towards), [`.rotateTowards()`](#rotate-towards), and [`.moveTowards()`](#move-towards) to refer to previous effects' locations
+Causes the effect's position to be stored and can then be used  with [`.atLocation()`](#at-location), [`.stretchTo()`](#stretch-to), [`.rotateTowards()`](#rotate-towards), and [`.moveTowards()`](#move-towards) to refer to previous effects' locations
 
 ### Missed
 
@@ -461,7 +484,7 @@ Causes the effect's position to be stored and can then be used  with [`.atLocati
 
 Calling this method will cause the effect to target a location close to the given location, but not on it. You can also pass `true` to it for greater readability, but simply calling it will do.
 
-If a location has been picked with [`.atLocation()`](#at-location), a random spot around that will be picked. If both [`.atLocation()`](#at-location) and either of [`.reachTowards()`](#reach-towards) or [`.rotateTowards()`](#rotate-towards) a random location on the latter will be generated.
+If a location has been picked with [`.atLocation()`](#at-location), a random spot around that will be picked. If both [`.atLocation()`](#at-location) and either of [`.stretchTo()`](#stretch-to) or [`.rotateTowards()`](#rotate-towards) a random location on the latter will be generated.
 
 ### Add override
 
@@ -478,18 +501,7 @@ If a location has been picked with [`.atLocation()`](#at-location), a random spo
 
 Adds a function that will run at the end of the effect serialization step, but before it is played. Allows direct modifications of effect's data. For example, it could be manipulated to change which file will be used based  on the distance to the target.
 
-You _must_ define the function like above and return the data at the end of the function. See examples at the bottom of the [readme](https://github.com/fantasycalendar/FoundryVTT-Sequencer/blob/master/README.md#magic-missile) for more in depth usage.
-
-### Add post override
-
-```js
-.addPostOverride(async (effect, data) => {
-    // Do things here
-    return data;
-})
-```
-
-Functions exactly like [add override](#add-override), except that these overrides run at the end of all of the range-calculating and any of the magic scaling that the Sequencer does to effects.
+You _must_ define the function like above and return the data at the end of the function.
 
 ### JB2A
 
@@ -499,31 +511,24 @@ Sets the grid size, start point, and end point to best work JB2A's effect sprite
 
 ### Size
 
-`.size(200)` or `.size({ width: 200, height: 300 })`
+`.size(200, options)` or `.size({ width: 200, height: 300 }, options)`
 
 Sets the width and the height of the effect in pixels, this size is set before any scaling.
 
-### Grid size
+A secondary options object may be passed to the method, which may contain: 
+- gridUnits - boolean (default `false`) - Causes the numbers given to the width and height to be counted as grid units, rather than pixel dimensions
 
-`.gridSize(200)`
+### Template
 
-Sets the grid size of the file loaded in the Effect. Some files have an internal grid (like JB2A uses 200px grids), so this will make the effect scale up or down to match the active scene's grid size to maintain consistency.
+`.template({ gridSize: 200, startPoint: 100, endPoint: 100 })`
 
-### Start point
+This multi-function method sets the grid size, start point, and end point of the effect.
 
-`.startPoint(inNumber)`
+Grid size **is not the size of the grid in your scenes**. If you have created an effect, it is the size of the effect's internal grid. If you have created the effect for use.
 
-Defines the start point within the given sprite, starting from the left of the sprite.
+Start point is the negative padding on the left-hand side of the effect, which will offset the effect "backwards" along its length. This is to compensate for when the starting point of the effect is actually "inside" of the effect.  
 
-An example would be a given number of `200` - means that the sprite will consider 200 pixels into the sprite as the 'anchor point'.
-
-### End point
-
-`.endPoint(inNumber)`
-
-The same as the start point, except from the right and how many pixels to offset the target from.
-
-This is what the three last sections mean:
+End point is the same as the starting point, but inversely for the target of the effect. This will offset the effect "forward" along its length to account for it.
 
 ![JB2A template](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/template_example.jpg)
 
@@ -657,7 +662,7 @@ An optional parameter can be passed to this function, causing the offset to be s
 
 Causes the sprite to have a flipped X or Y scale. You can also pass a boolean to set whether it should be mirrored.
 
-This is applied at the end of all the other scaling effects, including [`.reachTowards()`](#reach-towards) and [`.scale()`](#scale).
+This is applied at the end of all the other scaling effects, including [`.stretchTo()`](#stretch-to) and [`.scale()`](#scale).
 
 ### Randomize mirror
 
@@ -667,7 +672,7 @@ This is applied at the end of all the other scaling effects, including [`.reachT
 
 Causes the sprite to have a randomized flipped X or Y scale (if the scale on that axis was 1, it can become 1 or -1, effectively mirroring the sprite). You can also pass a boolean to set whether it should be mirrored.
 
-This is applied at the end of all the other scaling effects, including [`.reachTowards()`](#reach-towards) and [`.scale()`](#scale).
+This is applied at the end of all the other scaling effects, including [`.stretchTo()`](#stretch-to) and [`.scale()`](#scale).
 
 ### Rotate
 
@@ -715,7 +720,7 @@ Check out what easings are available here: https://easings.net/
 
 `.randomRotation()`
 
-Causes the sprite to have a random rotation, which means it should **not** be used with [`.reachTowards()`](#reach-towards).
+Causes the sprite to have a random rotation, which means it should **not** be used with [`.stretchTo()`](#stretch-to).
 
 ### Playback Rate
 
@@ -747,7 +752,7 @@ Sets the z-index of the effect, potentially displaying it on top of or below oth
 
 `.animateProperty(target, propertyName, options)`
 
-Examples: 
+Examples:
 - `.animateProperty("sprite", "position.x", { from: -200, to: 200, duration: 500})`
 - `.animateProperty("sprite", "rotation", { from: 0, to: 360, duration: 1500, ease: "easeInOutCubic"})`
 - `.animateProperty("spriteContainer", "rotation", { from: 0, to: 180, duration: 5000, delay: 500 })`
@@ -769,14 +774,16 @@ Animatable properties are as follows:
 
 - `alphaFilter`
     - `alpha`
-    
+
 - `spriteContainer`
     - `position.x`
     - `position.y`
     - `rotation` (degrees)
     - `angle` (radians)
 
-Default parameters: `{ ease: "linear", delay: 0 }`
+Default parameters: `{ ease: "linear", delay: 0, gridUnits: false }`
+
+Grid units will _only work_ if you are animating the `width` or `height`.
 
 Check out what easings are available here: https://easings.net/
 
@@ -784,7 +791,7 @@ Check out what easings are available here: https://easings.net/
 
 `.loopProperty(target, propertyName, options)`
 
-Examples: 
+Examples:
 - `.loopProperty("sprite", "position.x", { from: -200, to: 200, duration: 500})`
 - `.loopProperty("sprite", "rotation", { from: 0, to: 360, duration: 1500})`
 - `.loopProperty("spriteContainer", "rotation", { from: 0, to: 180, duration: 5000, delay: 500 })`
@@ -826,9 +833,12 @@ Default parameters:
     loops: 0,
     ease: "linear",
     delay: 0,
-    pingPong: false
+    pingPong: false,
+    gridUnits: false
 }
 ```
+
+Grid units will _only work_ if you are animating the `width` or `height`.
 
 Check out what easings are available here: https://easings.net/
 
@@ -844,6 +854,8 @@ Examples:
 This method adds a filter to the effect that is playing. Filters are listed here:
 
 https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effect-Filters
+
+You may "stack" multiple filters on top of each other, and they will work in concert with each other.
 
 ### Tint
 
@@ -894,6 +906,6 @@ Sets up various properties relating to scale of the effect on the screen. Accept
 
 `.text(text, options)`
 
-Creates a text element, attached to the sprite. The options for the text are available here: 
+Creates a text element, attached to the sprite. The options for the text are available here:
 
 https://pixijs.io/pixi-text-style/
