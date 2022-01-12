@@ -14,6 +14,7 @@
         * [Section Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Section-Manager)
         * [Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Database)
         * [Hooks](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Hooks)
+        * [Helper Functions](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Helper-Functions)
     * Tutorials
         * [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
         * [How to: Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database)
