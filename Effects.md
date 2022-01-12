@@ -36,9 +36,6 @@ new Sequence()
 - [Fade Out](#fade-out)
 - [Duration](#duration)
 - [Opacity](#opacity)
-- [Volume](#volume)
-- [Fade In Audio](#fade-in-audio)
-- [Audio Out Audio](#fade-out-audio)
 - [Start Time](#start-time)
 - [Start Time Percentage](#start-time-percentage)
 - [End Time](#end-time)
@@ -191,42 +188,6 @@ Check out what easings are available here: https://easings.net/
 
 Sets the duration of the effect. If the duration is longer than the effect's original duration, it will loop.
 
-### Audio Volume
-
-`.volume(0.5)`
-
-A normalized value between `0.0` and `1.0` which determines the volume of the effect (if any). Defaults to `0.0`.
-
-**Note:** This is affected by each client's volume settings in Foundry, so if you or your users cannot hear the sound, double check your Interface Volume.
-
-### Fade In Audio
-
-`.fadeInAudio(duration, options)`
-
-`.fadeInAudio(500)` or `.fadeInAudio(250, {ease: "easeOutQuint"})` or `.fadeInAudio(400, {ease: "easeOutCirc", delay: 100})`
-
-Causes the audio on the given effect fade in when played.
-
-A second options parameter can set the ease of the fade, and the delay before it starts.
-
-Default parameters: `{ ease: "linear", delay: 0 }`
-
-Check out what easings are available here: https://easings.net/
-
-### Fade Out Audio
-
-`.fadeOutAudio(duration, options)`
-
-`.fadeOutAudio(500)` or `.fadeOutAudio(250, {ease: "easeOutQuint"})` or `.fadeOutAudio(400, {ease: "easeOutCirc", delay: -100})`
-
-Causes the effect to fade out its audio as it finishes playing.
-
-A second options parameter can set the ease of the fade, and a delay before it ends. E.g. a delay of -500 means the fade will finish 500ms before the end.
-
-Default parameters: `{ ease: "linear", delay: 0 }`
-
-Check out what easings are available here: https://easings.net/
-
 ### Start Time
 
 `.startTime(200)`
@@ -341,7 +302,7 @@ Create an effect based on the given object, effectively copying the object as an
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
 
-### At location
+### At Location
 
 `.atLocation(object|string, options)`
 
@@ -390,8 +351,9 @@ Causes the effect to be rotated towards the given token, template, coordinates, 
 Causes the effect to be rotated and stretched towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to stretch to the target.
 
 Also supports a second options object that accepts:
-- `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
-- `attachTo: boolean` - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
+- `cacheLocation: boolean` (default `false`) - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
+- `onlyX: boolean` (default `false`) - causes the effect to only stretch the X axis of the sprite towards the target (keeping Y at 1.0, or your given scale)
 
 ### Move Towards
 
@@ -499,7 +461,7 @@ If a location has been picked with [`.atLocation()`](#at-location), a random spo
 
 * `data` is the effect's data that is going to be passed to canvas layer.
 
-Adds a function that will run at the end of the effect serialization step, but before it is played. Allows direct modifications of effect's data. For example, it could be manipulated to change which file will be used based  on the distance to the target.
+Adds a function that will run at the end of the effect serialization step, but before it is played. Allows direct modifications of effect's data.
 
 You _must_ define the function like above and return the data at the end of the function.
 
@@ -516,7 +478,7 @@ Sets the grid size, start point, and end point to best work JB2A's effect sprite
 Sets the width and the height of the effect in pixels, this size is set before any scaling.
 
 A secondary options object may be passed to the method, which may contain: 
-- gridUnits - boolean (default `false`) - Causes the numbers given to the width and height to be counted as grid units, rather than pixel dimensions
+- `gridUnits: boolean` (default `false`) - Causes the numbers given to the width and height to be counted as grid units, rather than pixel dimensions
 
 ### Template
 
