@@ -187,11 +187,11 @@ Causes effect to be played only locally, and not push to other connected clients
 
 ### For Users
 
-`.forUsers(string)` or `.locally(array)`
+`.forUsers(string)` or `.forUsers(array)`
 
 Causes the effect to be played for only a set of users.
 
-Accepts a single user ID, or an array of user IDs.
+Accepts a single user ID or username (case-sensitive), or an array thereof.
 
 ## Specific methods
 
