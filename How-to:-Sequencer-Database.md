@@ -63,6 +63,12 @@ Hooks.on("sequencerReady", () => {
 
 The `data` variable is your structure, which can be set up in any way you want, as long as it eventually ends up at a file path, or an array (a list) of file paths.
 
+Keep in mind, **this hook fires when Foundry is first launched**, which means that the above example will not work if you run it outside of a module's scripts. To run it in a macro, change the last three lines to:
+
+```js
+Sequencer.Database.registerEntries("your_module_name", database);
+```
+
 In the above example, I registered one explosion effect and three sounds, which means that if users has both the Sequencer and your module installed, they can use your files like this:
 
 ```js
