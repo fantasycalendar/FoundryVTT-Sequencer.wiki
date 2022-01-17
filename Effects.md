@@ -63,6 +63,7 @@ new Sequence()
 - [Extra End Duration](#extra-end-duration)
 - [Origin](#origin)
 - [Name](#name)
+- [Private](#private)
 - [Missed](#missed)
 - [Add override](#add-override)
 - [JB2A](#jb2a)
@@ -327,13 +328,13 @@ A smart method that can take:
 - Reference to a token
 - Reference to a template
 - String reference (see [`.name()`](#name))
-  
+
 In addition, a secondary options parameter can be given to this method, which has the following options:
 
 - `align: string` (default `center`) - This causes the attached effect to snap to a given coordinate on the target, which can be one of the following:
-  - top-left, top, top-right, left, center, right, bottom-left, bottom, bottom-right 
+    - top-left, top, top-right, left, center, right, bottom-left, bottom, bottom-right
 - `bindVisibility: boolean` - (default `true`) - causes the effect to become hidden when the attached object is hidden
-- `bindAlpha: boolean` (default `true`) - causes the effect to share the same alpha as the attached object (not the same as above, hidden is on/off, alpha is a sliding scale of visibility) 
+- `bindAlpha: boolean` (default `true`) - causes the effect to share the same alpha as the attached object (not the same as above, hidden is on/off, alpha is a sliding scale of visibility)
 - `followRotation: boolean` (default `true`) - causes the effect to also rotate with the attached object
 
 ### Rotate Towards
@@ -430,7 +431,7 @@ If the effect would loop due to its duration or persistence, this causes it not 
 
 `.origin(inString)` or `.origin(document)`
 
-Takes a UUID string, or a Foundry Document that contains an UUID. 
+Takes a UUID string, or a Foundry Document that contains an UUID.
 
 Used for adding extra information to an effect, like the origin of the effect in the form of the item's UUID to then be retrieved or ended with [`Sequencer.EffectManager.getEffects()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#get-effects) and [`Sequencer.EffectManager.endEffects()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager#end-effects)
 
@@ -439,6 +440,12 @@ Used for adding extra information to an effect, like the origin of the effect in
 `.name(inString)`
 
 Causes the effect's position to be stored and can then be used  with [`.atLocation()`](#at-location), [`.stretchTo()`](#stretch-to), [`.rotateTowards()`](#rotate-towards), and [`.moveTowards()`](#move-towards) to refer to previous effects' locations
+
+### Private
+
+`.private(inBool)`
+
+Causes the effect to not show up in the Effect Manager UI. **DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING.**
 
 ### Missed
 
@@ -477,7 +484,7 @@ Sets the grid size, start point, and end point to best work JB2A's effect sprite
 
 Sets the width and the height of the effect in pixels, this size is set before any scaling.
 
-A secondary options object may be passed to the method, which may contain: 
+A secondary options object may be passed to the method, which may contain:
 - `gridUnits: boolean` (default `false`) - Causes the numbers given to the width and height to be counted as grid units, rather than pixel dimensions
 
 ### Template
@@ -488,7 +495,7 @@ This multi-function method sets the grid size, start point, and end point of the
 
 Grid size **is not the size of the grid in your scenes**. If you have created an effect, it is the size of the effect's internal grid. If you have created the effect for use.
 
-Start point is the negative padding on the left-hand side of the effect, which will offset the effect "backwards" along its length. This is to compensate for when the starting point of the effect is actually "inside" of the effect.  
+Start point is the negative padding on the left-hand side of the effect, which will offset the effect "backwards" along its length. This is to compensate for when the starting point of the effect is actually "inside" of the effect.
 
 End point is the same as the starting point, but inversely for the target of the effect. This will offset the effect "forward" along its length to account for it.
 
