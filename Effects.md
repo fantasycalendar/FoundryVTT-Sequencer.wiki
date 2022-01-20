@@ -584,7 +584,9 @@ Check out what easings are available here: https://easings.net/
 
 `.scaleToObject()` or `.scaleToObject(1.5)`
 
-Causes the effect to be scaled to the target object's dimensions. An optional number parameter can be given to the method, causing the effect to also scale uniformly (1.5 meaning 150% of the target object's dimensions).
+Causes the effect to be scaled to the target object's grid dimensions - for example, if the target given in `.atLocation()` is a token, the effect will be scaled to fit within the token's width and height.
+
+An optional number parameter can be given to the method, causing the effect to also scale uniformly (1.5 meaning 150% of the target object's dimensions).
 
 ### Anchor
 
