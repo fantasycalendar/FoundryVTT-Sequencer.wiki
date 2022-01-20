@@ -468,12 +468,6 @@ Adds a function that will run at the end of the effect serialization step, but b
 
 You _must_ define the function like above and return the data at the end of the function.
 
-### JB2A
-
-`.JB2A()`
-
-Sets the grid size, start point, and end point to best work JB2A's effect sprites. This depends on the type of the effect, which the Sequencer figures out from the path.
-
 ### Size
 
 `.size(200, options)` or `.size({ width: 200, height: 300 }, options)`
