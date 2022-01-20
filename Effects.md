@@ -352,6 +352,7 @@ Also supports a second options object that accepts:
 - `cacheLocation: boolean` (default `false`) - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
 - `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
 - `onlyX: boolean` (default `false`) - causes the effect to only stretch the X axis of the sprite towards the target (keeping Y at 1.0, or your given scale)
+- `tiling: boolean` (default `false`) - causes the effect to tile its texture in the X axis of the effect. Combine with `attachTo` above to create the appearance of a rope binding two tokens together.
 
 ### Move Towards
 
