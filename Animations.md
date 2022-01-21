@@ -43,6 +43,8 @@ new Sequence()
 - [Rotate In](#rotate-in)
 - [Rotate Out](#rotate-out)
 - [Tint](#tint)
+- [Hide](#hide)
+- [Show](#show)
 
 ## Generic Methods
 
@@ -294,3 +296,17 @@ Examples:
 - `.tint(0x0000FF)` - Blue tint
 
 This method tints the token or tile with the given color. Supplying no parameter will reset the tint to nothing.
+
+### Hide
+
+`.hide()` or `.hide(boolean)`
+
+Causes the animated object to be hidden (or visible, if the parameter passed to it is `false`)
+
+### Show
+
+`.show()` or `.show(boolean)`
+
+Causes the animated object to be visible (or hidden, if the parameter passed to it is `false`)
+
+
