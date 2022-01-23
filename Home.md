@@ -96,9 +96,9 @@ Creates a section that will run a function. Remember that if you want your funct
 
 Creates a section that will run a macro based on a name or a direct reference to a macro. If the macro is not found, Sequencer will complain. Loudly.
 
-It's expected that you pass a boolean as a second parameter if you wish the Sequencer to wait for the macro to finish.
+If you have [Advanced Macros](https://foundryvtt.com/packages/advanced-macros) installed, you may also pass any number of parameters to the method that will then be passed through to the macro:
 
-`.macro("New Macro", true)`
+`.macro("New Macro", true, "fire-bolt", token.id)`
 
 ### Wait
 
