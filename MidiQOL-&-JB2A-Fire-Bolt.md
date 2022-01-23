@@ -2,7 +2,7 @@
 
 With this guide, we'll be creating the following effect:
 
-![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt.gif)
+![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/firebolt.gif)
 
 For this guide to work, you'll need the following modules installed:
 * [Midi Quality of Life Improvements](https://foundryvtt.com/packages/midi-qol/)
@@ -13,29 +13,31 @@ For this guide to work, you'll need the following modules installed:
 
 ### Enable: `Midi QOL` ➜` Workflow Settings` ➜ `Workflow` ➜ `Add macro to call on use ☑️`️
    
-![MidiQOL workflow settings 1](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img.png)
+![MidiQOL workflow settings 1](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/midiqol_workflow.png)
 
-![MidiQOL workflow settings 2](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_1.png)
+![MidiQOL workflow settings 2](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/add_on_use_macro.png)
 
 # Macro Setup
 
 ## On Use Macro
 
-When you've set this up, you'll see that each item will have a `On Use Macro` section at the bottom of the item.
+Once you've enabled this, you'll need to make sure your Fire Bolt spell has the `Ranged Spell Attack` selected in its **Action Type** dropdown (1). When you've done that, you'll see that you have a **On Use Macros** at the bottom of the item details (2).
 
-The item has to have an **Action Type** for this to visible.
+![On use macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/item_details.png)
 
-![On use macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_3.png)
+Click the **+** button to add a new input. Once you've done so, insert the name of your macro (case-sensitive) and select "After Attack Roll", and it will be called when the attack roll finishes, but before you roll damage.
 
-When you insert the name of a macro (case-sensitive), it will be called when the item finishes its action. Let's set up a Fire Bolt.
+![On use macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/on_use_macro.png)
+
+Let's set up a Fire Bolt.
 
 ## Fire Bolt Item
 
-Let's set up the Fire Bolt item itself. Just fill in these details, like you would with a normal spell:
+Let's set up the Fire Bolt item itself. You can import it from the D&D 5e Spell Compendium, or set it up yourself. This is how mine is configured:
 
-![Firebolt Item](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_4.png)
+![Firebolt Item](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/item_configuration.png)
 
-As you can see at the bottom, I've already put in the name of a macro called `Firebolt`, even though it doesn't exist yet.
+As you can see at the bottom, I've already put in the name of a macro called `Firebolt-VFX`, even though it doesn't exist yet.
 
 Let's create that now!
 
@@ -43,7 +45,7 @@ Let's create that now!
 
 Click on an empty space in the hotbar and create a new macro. First, let's start off by setting it to be a `Script`, and then add `console.log(args)` to the content.
 
-![Firebolt Macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_5.png)
+![Firebolt Macro](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/macro.png)
 
 When an item/spell/ability calls a macro through MidiQOL and Advanced Macros, it will send a bunch of useful information to the macro in the form of a variable called `args`.
 
@@ -55,11 +57,11 @@ If you press F12, you'll open the console - this is where the `console` will `lo
 
 If you set up a quick test scene with the token who has the Firebolt spell and place another random token and target it, once you attack the target and damage/miss it, you can look in the console for something like this:
 
-![Console.log(args)](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_6.png)
+![Console.log(args)](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/console.png)
 
 If you open it up, you'll see a whole lot more stuff:
 
-![Args contents](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/img_7.png)
+![Args contents](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/midi_qol_args.png)
 
 As you can see, all of these are very useful to help us determine the who, what, when, and where!
 
@@ -180,10 +182,10 @@ new Sequence()
     .effect()
         .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
-        .reachTowards(args[0].targets[0])
+        .stretchTo(args[0].targets[0])
 ```
 
-(*Note:* the reason why we're using reach towards here is because JB2A's projectiles already move towards the target inside the animation itself)
+(*Note:* the reason why we're using `.stretchTo()` here is because JB2A's projectiles already move towards the target inside of the effect itself)
 
 <hr/>
 
