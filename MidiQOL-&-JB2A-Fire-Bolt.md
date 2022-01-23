@@ -134,15 +134,11 @@ However, if you want to get fancy you can instead use the **Sequencer Database p
 
 If you search for `fire_bolt` in that, you'll see this:
 
-![Sequencer Database UI](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/tutorial-database-viewer-ui.jpg)
+![Sequencer Database UI](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/tutorial-database-viewer-ui.png)
 
 Simply click on the `Database` button, and you'll have copied the **Sequencer Database path** to the effect.
 
 Paste that into the `.file()` section, so it looks like this:
-
-`.file("jb2a.fire_bolt.orange.05ft")`
-
-But, remove the `.xxft` ending to the path, and **Sequencer will automagically find the best range!** So, after this, your macro will look like this:
 
 ```js
 let tokenD = canvas.tokens.get(args[0].tokenId);
