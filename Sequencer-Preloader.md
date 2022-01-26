@@ -19,14 +19,31 @@ Sequencer.Preloader
 ### Preload For Clients
 
 ```js
-await Sequencer.Preloader.preloadForClients(string|array, showProgressBar=false)
+Sequencer.Preloader.preloadForClients(files = string|array<string>, showProgressBar = boolean)
 ```
 
-Example uses:
-- `Sequencer.Preloader.preloadForClients("single/path/to/file.webm")`
-- `Sequencer.Preloader.preloadForClients(["an/array/of/files.webm", "that/all/gets/loaded.webm"])`
-- `Sequencer.Preloader.preloadForClients("jb2a.fire_bolt")`
-- `Sequencer.Preloader.preloadForClients(["jb2a.fire_bolt", "jb2a.ray_of_frost"])`
+<details>
+  <summary><strong>------ Click for examples ------</strong></summary>
+
+```js
+// Preload a single file:
+await Sequencer.Preloader.preloadForClients("single/path/to/file.webm")
+
+// Preloading a list of files:
+await Sequencer.Preloader.preloadForClients(["an/array/of/files.webm", "that/all/gets/loaded.webm"])
+
+// Preload a single database path (which may contain multiple files)
+await Sequencer.Preloader.preloadForClients("jb2a.fire_bolt")
+
+// Preload a list of database paths:
+await Sequencer.Preloader.preloadForClients(["jb2a.fire_bolt", "jb2a.ray_of_frost"])
+
+// Preloading a list of files and show the progress bar:
+await Sequencer.Preloader.preloadForClients(["an/array/of/files.webm", "that/all/gets/loaded.webm"], true)
+```
+<strong>--------------------------------</strong>
+
+</details>
 
 Causes each connected client (including the caller) to fetch and cache the provided file(s) locally, vastly improving loading speed of those files.
 
