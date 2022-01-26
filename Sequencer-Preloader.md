@@ -23,7 +23,7 @@ Sequencer.Preloader.preloadForClients(files = string|array<string>, showProgress
 ```
 
 <details>
-  <summary><strong>------ Click for examples ------</strong></summary>
+  <summary><strong>------ Click for examples ------</strong></summary><br />
 
 ```js
 // Preload a single file:
@@ -56,8 +56,31 @@ Returns a promise which resolves when every client has preloaded the file(s) pro
 ### Preload
 
 ```js
-Sequencer.Preloader.preload(string|array, showProgressBar=false)
+Sequencer.Preloader.preload(files = string|array<strings>, showProgressBar = false)
 ```
+
+<details>
+  <summary><strong>------ Click for examples ------</strong></summary><br />
+
+```js
+// Preload a single file:
+await Sequencer.Preloader.preload("single/path/to/file.webm")
+
+// Preloading a list of files:
+await Sequencer.Preloader.preload(["an/array/of/files.webm", "that/all/gets/loaded.webm"])
+
+// Preload a single database path (which may contain multiple files)
+await Sequencer.Preloader.preload("jb2a.fire_bolt")
+
+// Preload a list of database paths:
+await Sequencer.Preloader.preload(["jb2a.fire_bolt", "jb2a.ray_of_frost"])
+
+// Preloading a list of files and show the progress bar:
+await Sequencer.Preloader.preload(["an/array/of/files.webm", "that/all/gets/loaded.webm"], true)
+```
+<strong>--------------------------------</strong>
+
+</details>
 
 Similar to the previous method in every way, except that it only preloads the files locally.
 
