@@ -35,16 +35,28 @@ This will open this UI, where you can end any of your own effects currently play
 inFilters = {
     name: String, // From the .name() method on effects
     object: PlaceableObject|String,  // Token, Tile, etc, or its id
+    source: PlaceableObject|Document|String, // Token, Tile, etc, Document, or an UUID
+    target: PlaceableObject|Document|String, // Token, Tile, etc, Document, or an UUID
     sceneId: String, // Default to current scene ID
     origin: String // From the .origin() method on effects
 }
 ```
 
-This will return any effect(s) that match the given filters. If an object is given, it will return all effects on the object (on the current scene). If given a name and an object, it will return all effects that match that name (see [`.name()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#name)) on that object.
+<details>
+  <summary><strong>------ Click for examples ------</strong></summary><br />
 
-Examples:
-* `Sequencer.EffectManager.getEffects({ name: "test_effect" })` - Retrieves every effect named "test_effect"
-* `Sequencer.EffectManager.getEffects({ name: "test_effect", object: token })` - Retrieves effects named "test_effect" on a specific token
+```js
+// Retrieves every effect named "test_effect"
+const effects = Sequencer.EffectManager.getEffects({ name: "test_effect" })
+
+// Retrieves effects named "test_effect" on a specific token
+const effects = Sequencer.EffectManager.getEffects({ name: "test_effect", object: token })
+```
+<strong>--------------------------------</strong>
+
+</details>
+
+This will return any effect(s) that match the given filters. If an object is given, it will return all effects on the object (on the current scene). If given a name and an object, it will return all effects that match that name (see [`.name()`](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Effects#name)) on that object.
 
 ### End Effects
 
@@ -54,22 +66,52 @@ Examples:
 inFilters = {
     name: String, // From the .name() method on effects
     object: PlaceableObject|String,  // Token, Tile, etc, or its id
+    source: PlaceableObject|Document|String, // Token, Tile, etc, Document, or an UUID
+    target: PlaceableObject|Document|String, // Token, Tile, etc, Document, or an UUID
     sceneId: String, // Default to current scene ID
     origin: String // From the .origin() method on effects
 }
 ```
 
+<details>
+  <summary><strong>------ Click for examples ------</strong></summary><br />
+
+```js
+
+// Ends every effect named "test_effect"
+await Sequencer.EffectManager.endEffects({ name: "test_effect" })`
+
+// Ends effects named "test_effect" on a specific token
+await Sequencer.EffectManager.endEffects({ name: "test_effect", object: token })
+
+```
+<strong>--------------------------------</strong>
+
+</details>
+
 Functionally the same as `getEffects`, except this instead ends any effect(s) that match the given filters.
 
 You can only end effects you created, unless you are a GM.
 
-Examples:
-* `Sequencer.EffectManager.endEffects({ name: "test_effect" })` - Ends every effect named "test_effect"
-* `Sequencer.EffectManager.endEffects({ name: "test_effect", object: token })` - Ends effects named "test_effect" on a specific token
-
 ### End All Effects
 
 `Sequencer.EffectManager.endAllEffects(inSceneId)`
+
+<details>
+  <summary><strong>------ Click for examples ------</strong></summary><br />
+
+```js
+
+// Ends all effects in the current scene
+await Sequencer.EffectManager.endAllEffects()
+
+// Ends all effects in the scene with the ID of "ULohafjBlsTRST8F"
+Sequencer.EffectManager.endAllEffects("ULohafjBlsTRST8F")
+
+```
+<strong>--------------------------------</strong>
+
+</details>
 
 This will end _all_ effects on the current scene (if no scene ID is provided), or on the given scene.
 
