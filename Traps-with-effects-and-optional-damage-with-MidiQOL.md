@@ -257,13 +257,13 @@ Hooks.once("midi-qol.RollComplete", async function(result) {
         .effect()
             .file("jb2a.arrow.physical.white.01")
             .atLocation(leftTile)
-            .reachTowards(rightTile)
+            .stretchTo(rightTile)
             .randomOffset()
             .repeats(5, 30, 60)
         .effect()
             .file("jb2a.arrow.physical.white.01")
             .atLocation(rightTile)
-            .reachTowards(leftTile)
+            .stretchTo(leftTile)
             .randomOffset()
             .repeats(5, 30, 60)
         .play();
@@ -309,13 +309,13 @@ Hooks.once("midi-qol.RollComplete", async function(result) {
         .effect()
             .file("jb2a.arrow.physical.white.01")
             .atLocation(leftTile)
-            .reachTowards(rightTarget) // <----------------------- Right here
+            .stretchTo(rightTarget) // <----------------------- Right here
             .randomOffset()
             .repeats(5, 30, 60)
         .effect()
             .file("jb2a.arrow.physical.white.01")
             .atLocation(rightTile)
-            .reachTowards(leftTarget) // <---------------------- and right here
+            .stretchTo(leftTarget) // <---------------------- and right here
             .randomOffset()
             .repeats(5, 30, 60)
         .play();
