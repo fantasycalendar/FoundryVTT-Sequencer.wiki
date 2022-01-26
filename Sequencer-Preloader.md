@@ -56,7 +56,7 @@ Returns a promise which resolves when every client has preloaded the file(s) pro
 ### Preload
 
 ```js
-Sequencer.Preloader.preload(files = string|array<strings>, showProgressBar = false)
+Sequencer.Preloader.preload(files = string|array<strings>, showProgressBar = boolean)
 ```
 
 <details>
