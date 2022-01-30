@@ -336,13 +336,19 @@ In addition, a secondary options parameter can be given to this method, which ha
 
 ### Rotate Towards
 
+`.rotateTowards(object|string, object)`
+
 `.rotateTowards(token)` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
 
 Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
 
+Also supports a second options object that accepts:
+- `cacheLocation: boolean` (default `false`) - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
+
 ### Stretch To
 
-`.stretchTo(object|string, options)`
+`.stretchTo(object|string, object)`
 
 `.stretchTo(token)` or `.stretchTo(template)` or `.stretchTo("stored_name")` or `.stretchTo({ x: 0, y: 0 })`
 
