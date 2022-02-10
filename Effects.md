@@ -2,7 +2,7 @@
 
 ## What is this?
 
-This part of the Sequencer makes playing visual effects on the canvas easy, such as animated .gifs, .webms, and other static images as moving effects and projectiles.
+This part of the Sequencer allows you to easily play visual effects on the canvas, such as animated .gifs, .webms, and other static images as moving effects and projectiles.
 
 ## How do I use this?
 
