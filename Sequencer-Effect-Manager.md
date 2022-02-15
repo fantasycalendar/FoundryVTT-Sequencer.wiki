@@ -106,7 +106,7 @@ You can only end effects you created, unless you are a GM.
 await Sequencer.EffectManager.endAllEffects()
 
 // Ends all effects in the scene with the ID of "ULohafjBlsTRST8F"
-Sequencer.EffectManager.endAllEffects("ULohafjBlsTRST8F")
+await Sequencer.EffectManager.endAllEffects("ULohafjBlsTRST8F")
 
 ```
 <strong>--------------------------------</strong>
