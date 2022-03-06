@@ -2,7 +2,7 @@
 
 <img src="https://app.fantasy-calendar.com/resources/computerworks-logo-full.png" alt="Fantasy Computerworks Logo" width="400"/>
 
-A module made by Fantasy Computerworks.
+A module made by [Fantasy Computerworks](http://fantasycomputer.works/).
 
 Like what we've done? Buy us a coffee!
 
