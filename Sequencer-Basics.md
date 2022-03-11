@@ -14,7 +14,9 @@ If you're trying to play a sound, move a token, play effects on the canvas, hide
 
 ## Basic Sequence
 
-To start off your macro, all you have to do is write:
+To start off, create a new macro. You can do this by clicking any empty space in the hotbar. Remember to set your macro to type **script**.
+
+Now, type into the macro text field:
 ```js
 new Sequence()
 ```
