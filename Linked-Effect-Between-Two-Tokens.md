@@ -1,6 +1,6 @@
 This guide will cover the basics how to play an effect that'll look like it's linking two tokens together and follow them when they move.
 
-We're going create a normal macro, which will use Sequencer to play effects from JB2A's asset pack on the token.
+We're going create a normal macro, which will use Sequencer to play effects from JB2A's asset pack between the two tokens.
 
 You can scroll to the bottom to find the [finished macro](#finished-macro).
 
