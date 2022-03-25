@@ -197,7 +197,7 @@ new Sequence()
 
 ### 8. Add scaling and random rotation
 
-Currently, the effect doesn't take token size into account, so by adding `.scaleToObject(2.5)` you're scaling the total effect side to be 2.5x the size of the token. That may seem too big, but keep in mind that a lot of effects have a lot padding to give itself breathing room.
+Currently, the effect doesn't take token size into account, so by adding `.scaleToObject(2.5)` you're scaling the total effect size to be 2.5x the size of the token. That may seem too big, but keep in mind that a lot of effects have a lot padding to give itself breathing room.
 
 Then, you can also add `.randomRotation()` to make it randomly rotate the effect so it looks different every time.
 
