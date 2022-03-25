@@ -25,8 +25,11 @@ You will see a lot of `> Macro so far` after every step. You can click on this t
 ## Steps:
 1. [Create a new macro](#1-Create-a-new-macro)
 2. [Make a new Sequence](#2-Make-a-new-Sequence)
-2. [Start an effect section](#2-start-an-effect-section)
-3. [Choose an animation for the effect](#3-Choose-an-animation-for-the-effect)
+3. [Start an effect section](#3-Start-an-effect-section)
+4. [Choose an animation for the effect](#4-Choose-an-animation-for-the-effect)
+5. [Attach to the token](#5-Attach-to-the-token)
+6. [Stretch to and attach to the target](#6-Stretch-to-and-attach-to-the-target)
+7. [Make the effect last indefinitely and play the effect](#7-Make-the-effect-last-indefinitely-and-play-the-effect)
 
 <hr/>
 
@@ -67,7 +70,7 @@ new Sequence()
 
 <hr/>
 
-### 4. Start an effect section
+### 4. Choose an animation for the effect
 
 Now, normally you'd just add a file to this, but due to how the JB2A effects are made, the start and the end points aren't on the edges of the animation file, but inside of the bounds of the effect. Instead, we're going to use the **Sequencer Database path** instead. You can get the Database Path to the energy beam by simply clicking on this button:
 
