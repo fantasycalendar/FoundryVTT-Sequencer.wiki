@@ -130,7 +130,7 @@ const target = game.user.targets.first();
 
 This will take the list of tokens you currently have targeted, and pick the first one. If you don't have one targeted, the macro will fail with an error.
 
-Then, add the following to the bottom of the macro - `.stretchTo(target, { attachTo: true })` - this means that the effect will be **stretched to* the target, and then **attached** to it, making it linked between the token and the target.
+Then, add the following to the bottom of the macro - `.stretchTo(target, { attachTo: true })` - this means that the effect will be **stretched to** the target, and then **attached** to it, making it linked between the token and the target.
 
 <details>
   <summary><strong>Macro so far</strong></summary><br />
