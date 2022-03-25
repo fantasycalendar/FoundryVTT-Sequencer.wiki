@@ -39,6 +39,8 @@ Start off by creating a new macro by clicking an empty hotbar space. If there ar
 
 Remember to set the macro to **Type: script**!
 
+<hr/>
+
 ### 2. Make a new Sequence
 
 Since we can't play an effect without a Sequence, just add `new Sequence()` to the macro.
