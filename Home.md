@@ -17,6 +17,7 @@ Like what we've done? Buy us a coffee!
 
 ## Basic Macro Tutorials
 - [Token Transformation Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Token-Transformation-Macro)
+- [Linked Effect Between Two Tokens](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Linked-Effect-Between-Two-Tokens)
 
 ## Advanced Macro Tutorials
 - [Traps with effects & optional damage](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Traps-with-effects-and-optional-damage-with-MidiQOL)
