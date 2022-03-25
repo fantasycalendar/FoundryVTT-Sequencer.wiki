@@ -176,6 +176,8 @@ new Sequence()
 
 ## Final Macro
 
+Select a token, target another token, run the macro.
+
 ```js
 const target = game.user.targets.first();
 
