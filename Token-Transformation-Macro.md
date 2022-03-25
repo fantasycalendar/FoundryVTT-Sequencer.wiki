@@ -46,7 +46,7 @@ Remember to set the macro to **Type: script**!
 
 ### 2. Determine token transformation images
 
-Now that you have a macro, let's figure out which images we should switch our token between. In my case, I'm transforming a token that looks like a man into a werebear, so I fill create two variables named `transformed` and `notTransformed`:
+Now that you have a macro, let's figure out which images we should switch our token between. In my case, I'm transforming a token that looks like a man into a werebear, so I create two variables named `transformed` and `notTransformed`:
 
 ```js
 let notTransformed = "systems/dnd5e/tokens/humanoid/Thug.webp";
