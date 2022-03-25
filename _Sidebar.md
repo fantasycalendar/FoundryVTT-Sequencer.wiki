@@ -19,7 +19,9 @@
         * [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
         * [How to: Sequencer Database](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/How-to:-Sequencer-Database)
         * [Core Sequencer Idea](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Core-Sequencer-Idea)
-    * Macro Tutorials
+    * Basic Macro Tutorials
+        * [Token Transformation Macro](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Token-Transformation-Macro#finished-macro)
+    * Advanced Macro Tutorials
         * [Trap with effects & optional damage](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Traps-with-effects-and-optional-damage-with-MidiQOL)
         * [MidiQOL & JB2A Fire Bolt](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/MidiQOL-&-JB2A-Fire-Bolt)
         * [Dynamic Active Effects & JB2A Shield](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Dynamic-Active-Effects-&-JB2A-Shield)
