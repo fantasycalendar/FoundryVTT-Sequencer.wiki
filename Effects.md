@@ -423,9 +423,12 @@ Causes the effect to not rotate should its container (see `spriteContainer` in [
 
 ### Persist
 
-`.persist()` or `.persist(boolean)`
+`.persist()` or `.persist(boolean)` or `.persist(true, { persistTokenPrototype: true })`
 
 Calling this method will cause the effect to become permanent on the canvas. You can end the effect with the [Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager).
+
+Also supports a second options object that accepts:
+- `persistTokenPrototype: boolean` (default `false`) - makes the effect persist on the token's prototype data, useful for active effect-linked VFX
 
 ### Extra End Duration
 
