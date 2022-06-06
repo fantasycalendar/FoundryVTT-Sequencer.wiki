@@ -75,7 +75,6 @@ new Sequence()
 - [Anchor](#anchor)
 - [Sprite Anchor](#sprite-anchor)
 - [Center](#center)
-- [Random offset](#random-offset)
 - [Mirror](#mirror)
 - [Randomize mirror](#randomize-mirror)
 - [Rotate](#rotate)
@@ -91,10 +90,13 @@ new Sequence()
 - [Filter](#filter)
 - [Tint](#tint)
 - [Screen Space](#screen-space)
+- [Screen Space Above UI](#screen-space-above-ui)
 - [Screen Space Position](#screen-space-position)
 - [Screen Space Anchor](#screen-space-anchor)
 - [Screen Space Scale](#screen-space-scale)
 - [Text](#text)
+- [XRay](#xray)
+- [Mask](#mask)
 
 
 ## Generic Methods
@@ -129,7 +131,7 @@ It is highly recommended that you do not load too many files at the same time, a
 
 ### Play if
 
-`.playIf(truthy|falsey)` or `.playIf(inBool)` or `.playIf(inFunction)`
+`.playIf(boolean)` or `.playIf(inFunction)`
 
 Causes the effect not play, and skip all delays, repetitions, waits, etc. If you pass a function, the function should return something false-y if you do not want the effect or sound to play.
 
@@ -314,6 +316,7 @@ A smart method that can take:
 
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
 
 ### Attach To
 
@@ -330,9 +333,12 @@ In addition, a secondary options parameter can be given to this method, which ha
 
 - `align: string` (default `center`) - This causes the attached effect to snap to a given coordinate on the target, which can be one of the following:
     - top-left, top, top-right, left, center, right, bottom-left, bottom, bottom-right
+- `edge: string` (default `on`) - Together with the `align` option, this causes the effect to snap to the inner, outer, or on the edge of the object. Valid options are:
+    - inner, on, outer
 - `bindVisibility: boolean` - (default `true`) - causes the effect to become hidden when the attached object is hidden
 - `bindAlpha: boolean` (default `true`) - causes the effect to share the same alpha as the attached object (not the same as above, hidden is on/off, alpha is a sliding scale of visibility)
 - `followRotation: boolean` (default `true`) - causes the effect to also rotate with the attached object
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
 
 ### Rotate Towards
 
@@ -345,6 +351,7 @@ Causes the effect to be rotated towards the given token, template, coordinates, 
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` (default `false`) - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
 - `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
 
 ### Stretch To
 
@@ -359,6 +366,7 @@ Also supports a second options object that accepts:
 - `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
 - `onlyX: boolean` (default `false`) - causes the effect to only stretch the X axis of the sprite towards the target (keeping Y at 1.0, or your given scale)
 - `tiling: boolean` (default `false`) - causes the effect to tile its texture in the X axis of the effect. Combine with `attachTo` above to create the appearance of a rope binding two tokens together.
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
 
 ### Move Towards
 
@@ -409,13 +417,13 @@ Similar to `.offset()`, but this causes the effect's **sprite** to be offset rel
 
 ### Zero Sprite Rotation
 
-`.zeroSpriteRotation()` or `.zeroSpriteRotation(inBool)`
+`.zeroSpriteRotation()` or `.zeroSpriteRotation(boolean)`
 
 Causes the effect to not rotate should its container (see `spriteContainer` in [Animate Property](#animate-property)) rotate.
 
 ### Persist
 
-`.persist()` or `.persist(inBool)`
+`.persist()` or `.persist(boolean)`
 
 Calling this method will cause the effect to become permanent on the canvas. You can end the effect with the [Effect Manager](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Effect-Manager).
 
@@ -427,7 +435,7 @@ This method only modifies `.persist()`ed effects and causes them to not immediat
 
 ### No Loop
 
-`.noLoop(inBool)`
+`.noLoop(boolean)`
 
 If the effect would loop due to its duration or persistence, this causes it not to, and freezes once its duration is up.
 
@@ -447,13 +455,13 @@ Causes the effect's position to be stored and can then be used  with [`.atLocati
 
 ### Private
 
-`.private(inBool)`
+`.private(boolean)`
 
 Causes the effect to not show up in the Effect Manager UI. **DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING.**
 
 ### Missed
 
-`.missed()` or `.missed(inBool)`
+`.missed()` or `.missed(boolean)`
 
 Calling this method will cause the effect to target a location close to the given location, but not on it. You can also pass `true` to it for greater readability, but simply calling it will do.
 
@@ -589,11 +597,14 @@ Check out what easings are available here: https://easings.net/
 
 ### Scale to Object
 
-`.scaleToObject()` or `.scaleToObject(1.5)`
+`.scaleToObject()` or `.scaleToObject(1.5)` or `.scaleToObject(1.5, { uniform: true })`
 
 Causes the effect to be scaled to the target object's grid dimensions - for example, if the target given in `.atLocation()` is a token, the effect will be scaled to fit within the token's width and height.
 
-An optional number parameter can be given to the method, causing the effect to also scale uniformly (1.5 meaning 150% of the target object's dimensions).
+A number be passed to the method, causing the effect to also scale uniformly (1.5 meaning 150% of the target object's dimensions).
+
+A secondary options parameter can be passed as well, which accepts the following parameters:
+- `uniform: boolean` (default `false`) - This causes the scaling to always be uniform, as it picks the largest dimension of the object
 
 ### Anchor
 
@@ -614,14 +625,6 @@ Anchors the sprite itself according to the given x and y coordinates, or uniform
 Centers the sprite on the given location, effectively giving it an anchor of `{x: 0.5, y: 0.5}`.
 
 **Note:** If this is used, it will override the anchor set by Aim Towards, which sets the sprite's anchor to the location the sprite is played at.
-
-### Random offset
-
-`.randomOffset()` or `.randomOffset(0.5)`
-
-Causes the sprite to have a random offset, similar to [`.missed()`](#missed), but within the bounds of the target token / tile / other.
-
-An optional parameter can be passed to this function, causing the offset to be scaled down or up, default being 1.0 (random location within the whole token). 0.5 would scale the random offset down to half of the token's size.
 
 ### Mirror
 
@@ -813,7 +816,7 @@ Check out what easings are available here: https://easings.net/
 
 ### Filter
 
-`.filter(filterName, inData)`
+`.filter(string, object)`
 
 Examples:
 - `.filter("ColorMatrix", { hue: 100 })`
@@ -838,9 +841,16 @@ This method tints the effect with the given color. Supplying no parameter will a
 
 ### Screen Space
 
-`.screenSpace()` or `.screenSpace(inBool)`
+`.screenSpace()` or `.screenSpace(boolean)`
 
 Causes the effect to be played in screen space instead of world space (where tokens are).
+
+### Screen Space Above UI
+
+`.screenSpaceAboveUI()` or `.screenSpaceAboveUI(boolean)`
+
+If `.screenSpace()` has been used, this will cause the effect to be played above all elements in Foundry.
+
 
 ### Screen Space Position
 
@@ -856,7 +866,7 @@ Anchors the effect to the screen (X being 0 means sticking to the left, 1 means 
 
 ### Screen Space Scale
 
-`.screenSpaceScale(inOptions)`
+`.screenSpaceScale(object)`
 
 Sets up various properties relating to scale of the effect on the screen. Accepts the following options:
 
@@ -873,8 +883,18 @@ Sets up various properties relating to scale of the effect on the screen. Accept
 
 ### Text
 
-`.text(text, options)`
+`.text(string, options)`
 
 Creates a text element, attached to the sprite. The options for the text are available here:
 
 https://pixijs.io/pixi-text-style/
+
+### XRay
+
+`.xray()` or `.xray(boolean)`
+
+### Mask
+
+`.mask()` or `.mask(token)` or `.mask([list, of, objects])`
+
+Masks the effect to the given object or objects. If no object is given, the effect will be masked to the source of the effect.
