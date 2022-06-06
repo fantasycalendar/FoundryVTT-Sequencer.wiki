@@ -7,6 +7,7 @@
 * [Ranged-finding effects](#range-finding-effects)
 * [Why templates are useful](#why-templates-are-useful)
 * [No template vs template](#no-template-vs-template)
+* [Internal Loops](#internal-loops)
 * [Time ranges within files](#time-ranges-within-files)
 
 ## Class Definitions
@@ -168,6 +169,26 @@ If no "default" entry is found, it will then fall back to the Sequencer default 
 See the difference between having no template and having a template:
 
 ![JB2A template gif showing start and end points](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/template_animation.gif)
+
+### Internal Loops
+
+If you define the following structure:
+
+```js
+complete: {
+    blue: { 
+        file: "modules/jb2a_patreon/Library/1st_Level/Shield/Shield_03_Regular_Blue_Complete_400x400.webm",
+        _markers: {
+            loop: { start: 1533, end: 5566 },
+            forcedEnd: 6566
+        }
+    }
+}
+```
+
+This will cause the effect to be able to be looped without having to split the animation into "in", "loop", and "out" animations. The system will recognize the times given, and cause the effect to loop between 1533ms (at the 1.533 seconds mark of the effect) and 5566ms (5.566 seconds into the effect), and stay within that loop for as long as the effect persists.
+
+Once ended, the effect will jump to the `forcedEnd` part of the effect (if present), otherwise it will simply wait out the effect until it ends naturally from wherever it is within the loop.
 
 ### Time ranges within files
 
