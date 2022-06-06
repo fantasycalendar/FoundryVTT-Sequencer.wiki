@@ -896,6 +896,8 @@ https://pixijs.io/pixi-text-style/
 
 `.xray()` or `.xray(boolean)`
 
+Causes the effect to ignore vision-based masking.
+
 ### Mask
 
 `.mask()` or `.mask(token)` or `.mask([list, of, objects])`
