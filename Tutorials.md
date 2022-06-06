@@ -1,4 +1,4 @@
-![Firebolt missing and then hitting](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/firebolt-tutorial/firebolt.gif)
+![Animation showing the Sequencer](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/Animation2.gif)
 
 # If you are new to the Sequencer, please read this guide:
 - [Sequencer Basics](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Basics)
