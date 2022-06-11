@@ -715,6 +715,17 @@ Causes the effect to be played below tokens - you can pass a boolean whether it 
 
 Causes the effect to be played below tiles - you can pass a boolean whether it should be applied or not.
 
+### Above Lighting
+
+`.aboveLighting()` or `.aboveLighting(bool)`
+
+Causes the effect to be played above the lighting layer, which makes the effect be visible over almost everything except weather effects.
+
+
+Note that if an effect is attached to an object via `.attachTo()`, you may need to disable `bindVisibilty` if the object is hidden.
+
+Causes
+
 ### Z-Index
 
 `.zIndex(1)`
