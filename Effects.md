@@ -84,6 +84,7 @@ new Sequence()
 - [Playback rate](#playback-rate)
 - [Below tokens](#below-tokens)
 - [Below tiles](#below-tiles)
+- [Above lighting](#above-lighting)
 - [Z-Index](#z-index)
 - [Animate Property](#animate-property)
 - [Loop Property](#loop-property)
@@ -721,10 +722,7 @@ Causes the effect to be played below tiles - you can pass a boolean whether it s
 
 Causes the effect to be played above the lighting layer, which makes the effect be visible over almost everything except weather effects.
 
-
 Note that if an effect is attached to an object via `.attachTo()`, you may need to disable `bindVisibilty` if the object is hidden.
-
-Causes
 
 ### Z-Index
 
