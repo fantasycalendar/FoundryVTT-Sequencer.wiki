@@ -764,6 +764,8 @@ Animatable properties are as follows:
     - `position.y`
     - `rotation` (degrees)
     - `angle` (radians)
+    - `scale.x`
+    - `scale.y`
 
 Default parameters: `{ ease: "linear", delay: 0, gridUnits: false }`
 
@@ -810,6 +812,8 @@ Animatable properties are as follows:
     - `position.y`
     - `rotation` (degrees)
     - `angle` (radians)
+    - `scale.x`
+    - `scale.y`
 
 Default parameters:
 ```js
