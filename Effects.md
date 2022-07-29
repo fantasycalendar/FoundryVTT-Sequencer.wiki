@@ -104,13 +104,15 @@ new Sequence()
 
 ### Wait Until Finished
 
-`.waitUntilFinished()` or `.waitUntilFinished(-500)`
+`.waitUntilFinished()` or `.waitUntilFinished(-500)` or `.waitUntilFinished(0, 250)`
 
 Calling this method will cause the effect to finish running before starting the next section.
 
 Passing a number as a parameter will cause the effect or sound to wait for the given number (in ms) after finishing playing before continuing to the next section.
 
-If given a negative number, the Sequencer will continue to the next section early but continue playing the effect or sound.
+If given a negative number, the Sequencer will continue to the next section early but continue playing the effect.
+
+Passing a second number will randomize the wait duration between the two given numbers.
 
 ### Async
 
@@ -400,21 +402,34 @@ Causes the effect's location (or target location, if using `.stretchTo()` or `.m
 
 `.offset(inOffset, options)`
 
-`.offset({ x: 100, y: -50 })` or `.offset({ y: 500 }, { local: true })` or `.offset({ x: 50, y: -250 }, { local: true })`
+Examples:
+```js
+.offset({ x: 100, y: -50 })
+.offset({ y: 500 }, { local: true })
+.offset({ x: 50, y: -250 }, { local: true })
+.offset({ x: 1 }, { gridUnits: true })
+```
 
 Causes the effect to be offset relative to its location based on a given vector.
 
-A second options parameter can set whether the effect should take the rotation of the target into account.
-
-Default parameters: `{ local: false }`
+A second options parameter accepts the following properties:
+- `local` - boolean (false) - Set whether the effect should take the rotation of the target into account
+- `gridUnits` - boolean (false) - Whether the given values in x and y should be treated as the number of grids
 
 ### Sprite Offset
 
-`.spriteOffset(inOffset)`
+`.spriteOffset(inOffset, options)`
 
-`.spriteOffset({ x: 100, y: -50 })` or `.spriteOffset({ y: 500 })`
+Examples:
+```js
+.spriteOffset({ x: 100, y: -50 })
+.spriteOffset({ x: 1 }, { gridUnits: true })
+```
 
 Similar to `.offset()`, but this causes the effect's **sprite** to be offset relative to its container based on a given vector.
+
+A second options parameter accepts the following properties:
+- `gridUnits` - boolean (false) - Whether the given values in x and y should be treated as the number of grids
 
 ### Zero Sprite Rotation
 
