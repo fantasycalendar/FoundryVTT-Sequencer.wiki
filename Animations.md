@@ -50,13 +50,15 @@ new Sequence()
 
 ### Wait Until Finished
 
-`.waitUntilFinished()` or `.waitUntilFinished(-500)`
+`.waitUntilFinished()` or `.waitUntilFinished(-500)` or `.waitUntilFinished(0, 250)`
 
 Calling this method will cause the section to finish running before starting the next section.
 
 Passing a number as a parameter will cause the effect or sound to wait for the given number (in ms) after finishing playing before continuing to the next section.
 
-If given a negative number, the Sequencer will continue to the next section early but continue playing the effect or sound.
+If given a negative number, the Sequencer will continue to the next section early but continue playing the animation.
+
+Passing a second number will randomize the wait duration between the two given numbers.
 
 ### Async
 
