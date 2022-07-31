@@ -200,7 +200,7 @@ new Sequence()
     .effect()
         .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
-        .reachTowards(args[0].targets[0])
+        .stretchTo(args[0].targets[0])
         .missed(args[0].hitTargets.length === 0)
 ```
 
@@ -217,7 +217,7 @@ new Sequence()
     .effect()
         .file("jb2a.fire_bolt.orange")
         .atLocation(tokenD)
-        .reachTowards(args[0].targets[0])
+        .stretchTo(args[0].targets[0])
         .missed(args[0].hitTargets.length === 0)
     .play()
 ```
