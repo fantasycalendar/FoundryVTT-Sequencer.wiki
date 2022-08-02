@@ -786,7 +786,7 @@ Animatable properties are as follows:
 
 Default parameters: `{ ease: "linear", delay: 0, gridUnits: false, fromEnd: false }`
 
-Grid units will work if you are animating the `width`, `height`, `position.x`, and `position.y`.
+Grid units will work if you are animating the `width`, `height`, `position.x`, or `position.y`.
 
 The `fromEnd` optional parameter will play the animation a number of milliseconds equal to the `duration` from the end of the effect's duration.
 
@@ -847,7 +847,7 @@ Default parameters:
 }
 ```
 
-Grid units will work if you are animating the `width`, `height`, `position.x`, and `position.y`.
+Grid units will work if you are animating the `width`, `height`, `position.x`, or `position.y`.
 
 Check out what easings are available here: https://easings.net/
 
