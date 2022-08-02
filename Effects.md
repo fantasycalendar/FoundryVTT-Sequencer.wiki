@@ -755,6 +755,8 @@ Examples:
 - `.animateProperty("sprite", "position.x", { from: -200, to: 200, duration: 500})`
 - `.animateProperty("sprite", "rotation", { from: 0, to: 360, duration: 1500, ease: "easeInOutCubic"})`
 - `.animateProperty("spriteContainer", "rotation", { from: 0, to: 180, duration: 5000, delay: 500 })`
+- `.animateProperty("sprite", "position.x", { from: 0, to: 1, duration: 1000, delay: 500, gridUnits: true })`
+- `.animateProperty("sprite", "position.y", { from: 1, to: 0, duration: 500, gridUnits: true, fromEnd: true })`
 
 Animates a property on the target of the animation.
 
@@ -782,9 +784,13 @@ Animatable properties are as follows:
     - `scale.x`
     - `scale.y`
 
-Default parameters: `{ ease: "linear", delay: 0, gridUnits: false }`
+Default parameters: `{ ease: "linear", delay: 0, gridUnits: false, fromEnd: false }`
 
-Grid units will _only work_ if you are animating the `width` or `height`.
+Grid units will work if you are animating the `width`, `height`, `position.x`, and `position.y`.
+
+The `fromEnd` optional parameter will play the animation a number of milliseconds equal to the `duration` from the end of the effect's duration.
+
+For example, the duration of an effect is 5000ms, and you have added an animation that will animate the `position.y` property on a sprite from 1 to 0 in `gridUnits` with a duration of 1000ms and `fromEnd` set to true - the animation will then start playing at 4000ms into the effect's duration, and finish exactly at the same time as the effect ends.
 
 Check out what easings are available here: https://easings.net/
 
@@ -841,7 +847,7 @@ Default parameters:
 }
 ```
 
-Grid units will _only work_ if you are animating the `width` or `height`.
+Grid units will work if you are animating the `width`, `height`, `position.x`, and `position.y`.
 
 Check out what easings are available here: https://easings.net/
 
