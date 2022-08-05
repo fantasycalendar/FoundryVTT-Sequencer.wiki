@@ -922,9 +922,26 @@ Sets up various properties relating to scale of the effect on the screen. Accept
 
 `.text(string, options)`
 
+```js
+const style = {
+    "fill": "red",
+    "fontFamily": "Arial Black",
+    "fontSize": 28,
+    "strokeThickness": 4
+}
+
+new Sequence()
+   .effect()
+      .atLocation(token)
+      .text("Test Text", style)
+   .play()
+```
+
 Creates a text element, attached to the sprite. The options for the text are available here:
 
 https://pixijs.io/pixi-text-style/
+
+Use the JSON object as the options parameter for `.text()`
 
 ### XRay
 
