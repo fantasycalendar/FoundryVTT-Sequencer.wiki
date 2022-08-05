@@ -77,6 +77,7 @@ new Sequence()
 - [Center](#center)
 - [Mirror](#mirror)
 - [Randomize mirror](#randomize-mirror)
+- [Sprite Rotation](#sprite-rotation)
 - [Rotate](#rotate)
 - [Rotate In](#rotate-in)
 - [Rotate Out](#rotate-out)
@@ -664,6 +665,44 @@ This is applied at the end of all the other scaling effects, including [`.stretc
 Causes the sprite to have a randomized flipped X or Y scale (if the scale on that axis was 1, it can become 1 or -1, effectively mirroring the sprite). You can also pass a boolean to set whether it should be mirrored.
 
 This is applied at the end of all the other scaling effects, including [`.stretchTo()`](#stretch-to) and [`.scale()`](#scale).
+
+### Sprite Rotation
+
+`.spriteRotation(90)`
+
+Sets the rotation of the effect, which is applied onto the effect sprite itself, in isolation of any offsets or rotations. Useful if `.rotateTowards()` caused your effect to be pointed in the right direction, but the effect by itself angled the wrong way.
+
+The top part of this image has no sprite rotation, the bottom has sprite rotation set to 90.
+
+![](https://raw.githubusercontent.com/fantasycalendar/FoundryVTT-Sequencer/master/images/spriterotation.jpg)
+
+```js
+const source = canvas.tokens.controlled[0];
+const target = Array.from(game.user.targets)[0];
+
+// Find effects on source with name "arrow"
+const currentEffects = Sequencer.EffectManager.getEffects({ source: source, name: "arrow" }) 
+
+// If none were found
+if( currentEffects.length != 0 ) {
+    // End effects on source named "arrow"
+    Sequencer.EffectManager.endEffects({ source: source, name: "arrow" });
+}else{
+    new Sequence()
+        .effect()
+            .file("jb2a.ui.indicator.green.01.01")          // Play arrow animation from Sequencer Database
+            .attachTo(source, { followRotation: false })    // Attach to source token but do not rotate with it
+            .rotateTowards(target, { attachTo: true })      // Rotate towards target token
+            .scaleToObject(0.75)                            // Scale effect to fit token's size
+            .persist()                                      // Make it last forever
+            .spriteOffset({ x: 0.5 }, { gridUnits: true })  // Move above token by 1 grid unit
+            .spriteRotation(90)                             // Rotate the sprite itself 90 degrees
+            .name("arrow")                                  // Name it arrow so that the effect manager can find it
+            .fadeIn(500)                                    // When first created, fade it in
+            .fadeOut(500)                                   // When ending, fade it out
+        .play()
+}
+```
 
 ### Rotate
 
