@@ -937,7 +937,7 @@ new Sequence()
    .play()
 ```
 
-Creates a text element, attached to the sprite. The options for the text are available here:
+Creates a text element, attached to the effect. The options for the text are available here:
 
 https://pixijs.io/pixi-text-style/
 
