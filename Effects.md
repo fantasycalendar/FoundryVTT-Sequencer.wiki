@@ -55,7 +55,6 @@ new Sequence()
 - [Move Towards](#move-towards)
 - [Move Speed](#move-speed)
 - [Snap to Grid](#snap-to-grid)
-- [Offset](#offset)
 - [Sprite Offset](#sprite-offset)
 - [Zero Sprite Rotation](#zero-sprite-rotation)
 - [Persist](#persist)
@@ -72,6 +71,7 @@ new Sequence()
 - [Scale In](#scale-in)
 - [Scale Out](#scale-out)
 - [Scale To Object](#scale-to-object)
+- [Sprite Scale](#sprite-scale)
 - [Anchor](#anchor)
 - [Sprite Anchor](#sprite-anchor)
 - [Center](#center)
@@ -305,6 +305,10 @@ Create an effect based on the given object, effectively copying the object as an
 
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness, using the size of the object (or a single grid square/hex) as the multiplier.
+- `offset: object` (default `{ x: 0, y: 0 }`) - causes the location to be offset by a set amount
+- `local: boolean` - Used with `offset` to cause the location to be offset locally to the effect's rotation
+- `gridUnits: boolean` - Used with `offset` to make each whole number represent in `x` and `y` to represent the effect's scene's grid size
 
 ### At Location
 
@@ -320,7 +324,10 @@ A smart method that can take:
 
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
-- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness, using the size of the object (or a single grid square/hex) as the multiplier.
+- `offset: object` (default `{ x: 0, y: 0 }`) - causes the location to be offset by a set amount
+- `local: boolean` - Used with `offset` to cause the location to be offset locally to the effect's rotation
+- `gridUnits: boolean` - Used with `offset` to make each whole number represent in `x` and `y` to represent the effect's scene's grid size
 
 ### Attach To
 
@@ -342,7 +349,10 @@ In addition, a secondary options parameter can be given to this method, which ha
 - `bindVisibility: boolean` - (default `true`) - causes the effect to become hidden when the attached object is hidden
 - `bindAlpha: boolean` (default `true`) - causes the effect to share the same alpha as the attached object (not the same as above, hidden is on/off, alpha is a sliding scale of visibility)
 - `followRotation: boolean` (default `true`) - causes the effect to also rotate with the attached object
-- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness, using the size of the object (or a single grid square/hex) as the multiplier.
+- `offset: object` (default `{ x: 0, y: 0 }`) - causes the location to be offset by a set amount
+- `local: boolean` - Used with `offset` to cause the location to be offset locally to the effect's rotation
+- `gridUnits: boolean` - Used with `offset` to make each whole number represent in `x` and `y` to represent the effect's scene's grid size
 
 ### Rotate Towards
 
@@ -355,7 +365,11 @@ Causes the effect to be rotated towards the given token, template, coordinates, 
 Also supports a second options object that accepts:
 - `cacheLocation: boolean` (default `false`) - causes the given object's location to be cached immediately rather than retrieved during the Sequence's runtime
 - `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
-- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness, using the size of the object (or a single grid square/hex) as the multiplier.
+- `rotationOffset: number` - causes the rotation itself to be offset by a certain amount of degrees
+- `offset: object` (default `{ x: 0, y: 0 }`) - causes the location to be offset by a set amount
+- `local: boolean` - Used with `offset` to cause the location to be offset locally to the effect's rotation
+- `gridUnits: boolean` - Used with `offset` to make each whole number represent in `x` and `y` to represent the effect's scene's grid size
 
 ### Stretch To
 
@@ -370,7 +384,10 @@ Also supports a second options object that accepts:
 - `attachTo: boolean` (default `false`) - causes the effect to be attached to the target (combine with [`.attachTo()`](#attachTo) for two-way bindings!)
 - `onlyX: boolean` (default `false`) - causes the effect to only stretch the X axis of the sprite towards the target (keeping Y at 1.0, or your given scale)
 - `tiling: boolean` (default `false`) - causes the effect to tile its texture in the X axis of the effect. Combine with `attachTo` above to create the appearance of a rope binding two tokens together.
-- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness
+- `randomOffset: number|boolean` - causes the location to be offset by a random amount - if given a number, this acts as a multiplier for the randomness, using the size of the object (or a single grid square/hex) as the multiplier.
+- `offset: object` (default `{ x: 0, y: 0 }`) - causes the location to be offset by a set amount
+- `local: boolean` - Used with `offset` to cause the location to be offset locally to the effect's rotation
+- `gridUnits: boolean` - Used with `offset` to make each whole number represent in `x` and `y` to represent the effect's scene's grid size
 
 ### Move Towards
 
@@ -398,24 +415,6 @@ Sets the speed of the effect if [`.moveTowards()`](#move-towards) has been calle
 `.snapToGrid()` or `.snapToGrid(boolean)`
 
 Causes the effect's location (or target location, if using `.stretchTo()` or `.moveTowards()`) be snapped to the grid.
-
-### Offset
-
-`.offset(inOffset, options)`
-
-Examples:
-```js
-.offset({ x: 100, y: -50 })
-.offset({ y: 500 }, { local: true })
-.offset({ x: 50, y: -250 }, { local: true })
-.offset({ x: 1 }, { gridUnits: true })
-```
-
-Causes the effect to be offset relative to its location based on a given vector.
-
-A second options parameter accepts the following properties:
-- `local` - boolean (false) - Set whether the effect should take the rotation of the target into account
-- `gridUnits` - boolean (false) - Whether the given values in x and y should be treated as the number of grids
 
 ### Sprite Offset
 
@@ -625,6 +624,15 @@ A number be passed to the method, causing the effect to also scale uniformly (1.
 
 A secondary options parameter can be passed as well, which accepts the following parameters:
 - `uniform: boolean` (default `false`) - This causes the scaling to always be uniform, as it picks the largest dimension of the object
+
+### Sprite Scale
+
+`.spriteScale(0.5)` or `.spriteScale({ x: 0.5, y: 1.0 })` or `.spriteScale(0.2, 0.6)`
+
+A method that scales the sprite directly (independently from `.scale()`) that take the following:
+- A number to set the scale uniformly
+- An object with x and y for non-uniform scaling
+- Two numbers which the Sequencer will randomly pick a uniform scale between
 
 ### Anchor
 
@@ -993,3 +1001,10 @@ Causes the effect to ignore vision-based masking.
 `.mask()` or `.mask(token)` or `.mask([list, of, objects])`
 
 Masks the effect to the given object or objects. If no object is given, the effect will be masked to the source of the effect.
+
+
+### Tie To Documents
+
+`.tieToDocuments(token)` or `.tieToDocuments([ActiveEffect, Token])`
+
+Ties the effect to any number of documents in Foundry - if those get deleted, the effect is ended.
