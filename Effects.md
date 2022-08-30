@@ -99,6 +99,7 @@ new Sequence()
 - [Text](#text)
 - [XRay](#xray)
 - [Mask](#mask)
+- [Tie To Documents](#tie-to-documents)
 
 
 ## Generic Methods
