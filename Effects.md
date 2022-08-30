@@ -427,10 +427,12 @@ Examples:
 .spriteOffset({ x: 1 }, { gridUnits: true })
 ```
 
-Similar to `.offset()`, but this causes the effect's **sprite** to be offset relative to its container based on a given vector.
+This causes the effect's **sprite** to be offset relative to its container based on a given vector. Sprite Offset is independent from `.atLocation()` and other location's `offset` parameter.
 
 A second options parameter accepts the following properties:
 - `gridUnits` - boolean (false) - Whether the given values in x and y should be treated as the number of grids
+- `local: boolean` - Used with `offset` to cause the location to be offset locally to the effect's rotation
+- `gridUnits: boolean` - Used with `offset` to make each whole number represent in `x` and `y` to represent the effect's scene's grid size
 
 ### Zero Sprite Rotation
 
