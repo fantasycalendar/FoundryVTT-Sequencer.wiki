@@ -359,7 +359,18 @@ In addition, a secondary options parameter can be given to this method, which ha
 
 `.rotateTowards(object|string, object)`
 
-`.rotateTowards(token)` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
+Examples:
+```js
+.rotateTowards(token)
+.rotateTowards(template)
+.rotateTowards("stored_name")
+.rotateTowards({ x: 0, y: 0 })
+
+.rotateTowards(token, { rotationOffset: 90 })
+.rotateTowards(token, { attachTo: true })
+```
+
+`` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
 
 Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
 
