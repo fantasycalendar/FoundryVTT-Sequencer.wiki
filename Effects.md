@@ -369,8 +369,6 @@ Examples:
 .rotateTowards(token, { rotationOffset: 90, cacheLocation: true })
 ```
 
-`` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
-
 Causes the effect to be rotated towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This is useful if you want to play an effect on a token facing another token, like an explosion or a magical effect.
 
 Also supports a second options object that accepts:
