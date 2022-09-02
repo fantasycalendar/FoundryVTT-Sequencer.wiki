@@ -365,9 +365,8 @@ Examples:
 .rotateTowards(template)
 .rotateTowards("stored_name")
 .rotateTowards({ x: 0, y: 0 })
-
-.rotateTowards(token, { rotationOffset: 90 })
 .rotateTowards(token, { attachTo: true })
+.rotateTowards(token, { rotationOffset: 90, cacheLocation: true })
 ```
 
 `` or `.rotateTowards(template)` or `.rotateTowards("stored_name")` or `.rotateTowards({ x: 0, y: 0 })`
