@@ -300,7 +300,15 @@ Sequencer will pick the best file to play for the given distance between the sou
 
 ### From
 
-`.from(token|tile, options)`
+`.from(token|tile, object)`
+
+Examples:
+```js
+.from(token)
+.from(tile)
+.from(token, { cacheLocation: true })
+.from(token, { randomOffset: true })
+```
 
 Create an effect based on the given object, effectively copying the object as an effect. Useful when you want to do some effect magic on tokens or tiles. When used with a token or a tile, the effect will be placed at the exact same place as the object.
 
@@ -313,9 +321,16 @@ Also supports a second options object that accepts:
 
 ### At Location
 
-`.atLocation(object|string, options)`
+`.atLocation(object|string, object)`
 
-`.atLocation(token)` or `.atLocation(template)` or `.atLocation("stored_name")` or `.atLocation({ x: 0, y: 0 })`
+Examples:
+```js
+.atLocation(token)
+.atLocation("stored_name")
+.atLocation({ x: 0, y: 0 })
+.atLocation(token, { cacheLocation: true })
+.atLocation(token, { randomOffset: true })
+```
 
 A smart method that can take:
 - Reference to a token
@@ -332,13 +347,21 @@ Also supports a second options object that accepts:
 
 ### Attach To
 
-`.attachTo(token, options)` or `.attachTo(template, options)` or `.attachTo("stored_name", options)`
+`.attachTo(object|string, object)`
+
+Examples:
+```js
+.attachTo(token)
+.attachTo(template)
+.attachTo("stored_name")
+.attachTo(token, { align: "top-right", edge: "outer" })
+.attachTo(token, { bindVisibility: false, randomOffset: true })
+```
 
 This method makes the effect attached to an object. If the object cannot have attached effects, the effect will be created on the canvas.
 
 A smart method that can take:
-- Reference to a token
-- Reference to a template
+- Reference to a placeable object (tokens, templates, lights, etc)
 - String reference (see [`.name()`](#name))
 
 In addition, a secondary options parameter can be given to this method, which has the following options:
@@ -362,7 +385,6 @@ In addition, a secondary options parameter can be given to this method, which ha
 Examples:
 ```js
 .rotateTowards(token)
-.rotateTowards(template)
 .rotateTowards("stored_name")
 .rotateTowards({ x: 0, y: 0 })
 .rotateTowards(token, { attachTo: true })
@@ -384,7 +406,14 @@ Also supports a second options object that accepts:
 
 `.stretchTo(object|string, object)`
 
-`.stretchTo(token)` or `.stretchTo(template)` or `.stretchTo("stored_name")` or `.stretchTo({ x: 0, y: 0 })`
+Examples:
+```js
+.stretchTo(token)
+.stretchTo("stored_name")
+.stretchTo({ x: 0, y: 0 })
+.stretchTo(token, { tiling: true })
+.stretchTo(token, { onlyX: 90, cacheLocation: true })
+```
 
 Causes the effect to be rotated and stretched towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)). This effectively calculates the proper X scale for the effect to stretch to the target.
 
@@ -400,9 +429,15 @@ Also supports a second options object that accepts:
 
 ### Move Towards
 
-`.moveTowards(object, options)`
+`.moveTowards(object, object)`
 
-`.moveTowards(Token)` or `.moveTowards(Template)` or `.moveTowards("stored_name")` or `.moveTowards({ x: 0, y: 0 })`
+Examples:
+```js
+.moveTowards(token)
+.moveTowards("stored_name")
+.moveTowards({ x: 0, y: 0 })
+.moveTowards(token, { rotate: false })
+```
 
 Causes the effect to move towards the given token, template, coordinates, or a string reference (see [`.name()`](#name)).
 
