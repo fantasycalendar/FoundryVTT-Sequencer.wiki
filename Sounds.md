@@ -197,8 +197,6 @@ Accepts a single user ID or username (case-sensitive), or an array thereof.
 
 ## Specific methods
 
-### File
-
 ### Base folder
 
 `.baseFolder(inPath)`
